@@ -14,11 +14,11 @@
 #include <esp_lcd_panel_ops.h>
 #include <esp_lcd_panel_vendor.h>
 
-// Where the 640x172 picture sits on the 800x480 panel.
+// Where the 640x172 picture sits on the 800x480 panel: it and the controls under it are centered together.
 #define LCD7_STRIP_W 640
 #define LCD7_STRIP_H 172
 #define LCD7_STRIP_X ((800 - LCD7_STRIP_W) / 2)
-#define LCD7_STRIP_Y ((480 - LCD7_STRIP_H) / 2)
+#define LCD7_STRIP_Y 84
 
 // Pins. Most of the 3.49 board's pin numbers are picture data or sync lines on this board, so none may reach the chip.
 void lcd7_pinMode(int pin, int mode);
@@ -47,7 +47,25 @@ i2c_master_bus_handle_t lcd7_bus();
 #define LCD7_EXIO_TP_RST 1
 bool lcd7_set_exio(int bit, bool on);
 
-bool lcd7_lit();  // the backlight is on
+// 0 = the backlight is off, else how much of 32 the pixels are lit, as the backlight itself cannot be dimmed.
+int lcd7_light();
+uint16_t lcd7_dim(uint16_t color);
+// Draws beside the picture, at once.
+void lcd7_draw_below(const uint16_t *pixels, int x, int y, int w, int h);
+
 void lcd7_touch_begin();
 // Where a finger is on the picture (0..639, 0..171); false when there is none.
 bool lcd7_touch(int &x, int &y);
+
+// Controls.cpp: the buttons and the slider, in panel coordinates. down() is false where there is no control.
+bool lcd7_controls_down(int x, int y);
+void lcd7_controls_move(int x);
+void lcd7_controls_up();
+void lcd7_controls_tick();  // redraws them when needed
+int lcd7_key(int pin);      // level of the BOOT and PWR pins
+
+// What the motion sensor feels (Chips.cpp).
+void lcd7_set_tilt(int degrees);  // clockwise, -180..180
+int lcd7_tilt();
+void lcd7_shake();
+void lcd7_knock();

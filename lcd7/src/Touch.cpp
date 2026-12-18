@@ -73,25 +73,32 @@ static bool readPanel(int &x, int &y)
   return down;
 }
 
-// A touch counts if it starts on the picture, and then until the finger lifts, wherever it slides. With the screen off
-// there is no picture to aim at, so any touch counts (the firmware only wakes up on it).
+// A touch belongs to what it starts on, the picture or a control, until the finger lifts, wherever it slides. With the
+// screen off there is nothing to aim at, so any touch goes to the firmware, which only wakes up on it.
 bool lcd7_touch(int &x, int &y)
 {
-  static bool was_down = false, ours = false;
-  bool down = readPanel(x, y);
+  static bool was_down = false, picture = false, control = false;
+  const bool down = readPanel(x, y);
+  const int px = x, py = y;
   x -= LCD7_STRIP_X;
   y -= LCD7_STRIP_Y;
   if (down && !was_down) {
-    ours = !lcd7_lit() || (x >= 0 && x < LCD7_STRIP_W && y >= 0 && y < LCD7_STRIP_H);
+    picture = !lcd7_light() || (x >= 0 && x < LCD7_STRIP_W && y >= 0 && y < LCD7_STRIP_H);
+    control = !picture && lcd7_controls_down(px, py);
 #ifdef LCD7_STATS
-    Serial.printf("lcd7: touch %d,%d %s\n", x, y, ours ? "on the picture" : "beside it");
+    Serial.printf("lcd7: touch %d,%d on %s\n", px, py, picture ? "the picture" : control ? "a control" : "nothing");
+#endif
+  } else if (down && control) {
+    lcd7_controls_move(px);
+  } else if (!down && was_down) {
+    if (control) lcd7_controls_up();
+#ifdef LCD7_STATS
+    Serial.printf("lcd7: lift %d,%d\n", px, py);
 #endif
   }
-#ifdef LCD7_STATS
-  if (!down && was_down) Serial.printf("lcd7: lift %d,%d\n", x, y);
-#endif
   was_down = down;
+  lcd7_controls_tick();
   x = constrain(x, 0, LCD7_STRIP_W - 1);
   y = constrain(y, 0, LCD7_STRIP_H - 1);
-  return down && ours;
+  return down && picture;
 }

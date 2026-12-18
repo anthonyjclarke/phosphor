@@ -1,11 +1,26 @@
 # Phosphor on the ESP32-S3-Touch-LCD-7
 
 The firmware, running on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). As in the simulator, the sources in `firmware/`
-are compiled unchanged and only the hardware under them is replaced. The 640×172 picture is shown pixel for pixel in
-the middle of the panel.
+are compiled unchanged and only the hardware under them is replaced. The 640×172 picture is shown pixel for pixel, with
+buttons and a tilt slider under it.
 
-**State: picture and touch.** A touch counts when it starts on the picture: swipe left or right for the next page, up
-or down for the volume, tap and hold act on the page. Any touch wakes a dark screen. There are no buttons yet.
+---
+
+## Using it
+
+A touch counts when it starts on the picture: swipe left or right for the next page, up or down for the volume, tap and
+hold act on the page. Any touch wakes a dark screen. The controls under the picture stand for the rest of the board:
+
+| Control          | On the 3.49 board                             |
+|:-----------------|:----------------------------------------------|
+| SCREEN           | PWR tap: screen off                           |
+| LIGHT            | BOOT tap: next brightness; stops an alarm     |
+| KNOCK            | A knock on the desk                           |
+| SHAKE            | A shake                                       |
+| TILT and LEVEL   | Turning the board, and standing it up again   |
+
+SCREEN and LIGHT are always short presses. The long ones (power off, Wi-Fi reset) are left out, as a resting palm could
+set them off. The tilt stays where it is put until LEVEL or a restart.
 
 ---
 
@@ -35,7 +50,9 @@ overlay and the screen-off animation are therefore upstream's code.
 | `lcd7/src/Board.cpp`    | The firmware's board class, redirected    |
 | `lcd7/src/Panel.cpp`    | RGB panel, backlight, CH422G, pins        |
 | `lcd7/src/Touch.cpp`    | GT911 touch                               |
-| `lcd7/src/Chips.cpp`    | I2C replies, clock, battery, motion       |
+| `lcd7/src/Controls.cpp` | Buttons and tilt slider                   |
+| `lcd7/src/Motion.cpp`   | The firmware's motion code, redirected    |
+| `lcd7/src/Chips.cpp`    | I2C replies, clock, battery, sensor       |
 | `lcd7/src/Services.cpp` | Radio and update check, both off          |
 | `lcd7/pio_assets.py`    | Packs the assets, sets the version        |
 
@@ -46,7 +63,8 @@ through internal RAM. The pixel clock is 14 MHz, which gives 33 refreshes a seco
 
 - **Brightness** darkens the pixels, because the backlight is only on or off. A new level shows with the next picture.
 - **Sound:** there is no speaker. Every radio station reports a failure, and an alarm only blinks.
-- **Motion:** there is no sensor. Scenes behave as on a board standing still.
+- **Motion:** there is no sensor. The controls feed made-up samples to the firmware's own knock and shake detection, which
+  may count the start of a shake as a knock too.
 - **Clock:** there is no clock chip. After a power cut it shows the build time until the network is up.
 - **Battery** always reads full.
 - **Updates** are never offered, because the published releases are for the 3.49 board.
@@ -60,9 +78,3 @@ every touch and lift.
 
 Measured on the board: 33 refreshes a second, also with Wi-Fi saturated; 15 to 19 pictures a second in the ship, fish
 tank, fireplace and hourglass, where the firmware asks for 20; about 120 KB of internal RAM free.
-
----
-
-## Still to do
-
-On-screen buttons for BOOT, PWR, knock, shake and tilt in the free space around the picture.

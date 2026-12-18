@@ -9,7 +9,8 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 ### Added
 
 - `lcd7/` and the PlatformIO environment `phosphor-lcd7`: the firmware on the Waveshare ESP32-S3-Touch-LCD-7, with its
-  sources unchanged. Panel, backlight, Wi-Fi, touch and all pages; no on-screen buttons yet. See `lcd7/README.md`.
+  sources unchanged. All pages, touch, and on-screen controls for the buttons, knock, shake and tilt;
+  no sound. See `lcd7/README.md`.
 - `sim/`: a simulator that runs the firmware in a web browser, without a board. The firmware's own sources are
   compiled to WebAssembly unchanged; the panel, touch, buttons, motion sensor, storage, clock and radio are stood in
   for. Run `sim/run.sh` and open `http://localhost:8349`. See `sim/README.md`.

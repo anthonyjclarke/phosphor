@@ -40,6 +40,13 @@ static void *done_ctx = nullptr;
 static uint32_t duty_next = 256;
 static int light = 0;  // 0 = backlight off, else the pixel scale of 32
 
+uint16_t lcd7_dim(uint16_t color)
+{
+  const uint32_t w = light ? light : FULL_LIGHT;
+  if (w == FULL_LIGHT) return color;
+  return (uint16_t)((((color & 0xF81F) * w >> 5) & 0xF81F) | (((color & 0x07E0) * w >> 5) & 0x07E0));
+}
+
 // ---------- expander ----------
 
 i2c_master_bus_handle_t lcd7_bus()
@@ -193,15 +200,14 @@ esp_err_t lcd7_panel_draw(esp_lcd_panel_handle_t, int, int y0, int, int y1, cons
   if (y0 == 0) t0 = micros();
 #endif
   if (y0 == 0) xSemaphoreTake(frame_end, pdMS_TO_TICKS(100));
-  const uint32_t w = light ? light : FULL_LIGHT;
+  const bool full = !light || light == FULL_LIGHT;
   const int n = y1 - y0;
   for (int y = 0; y < LCD7_STRIP_H; y++) {
     const uint16_t *src = (const uint16_t *)pixels + (LCD7_STRIP_H - 1 - y);
     uint16_t *dst = fb[back] + (LCD7_STRIP_Y + y) * PANEL_W + LCD7_STRIP_X + y0;
     for (int i = 0; i < n; i++, src += LCD7_STRIP_H) {
-      uint32_t p = __builtin_bswap16(*src);
-      if (w != FULL_LIGHT) p = (((p & 0xF81F) * w >> 5) & 0xF81F) | (((p & 0x07E0) * w >> 5) & 0x07E0);
-      dst[i] = (uint16_t)p;
+      const uint16_t p = __builtin_bswap16(*src);
+      dst[i] = full ? p : lcd7_dim(p);
     }
   }
   if (y1 >= LCD7_STRIP_W) {
@@ -248,11 +254,19 @@ esp_err_t lcd7_ledc_update_duty(ledc_mode_t, ledc_channel_t)
   return ESP_OK;
 }
 
-bool lcd7_lit() { return light > 0; }
+int lcd7_light() { return light; }
+
+// Into both buffers: what lies beside the picture does not change with every swap.
+void lcd7_draw_below(const uint16_t *pixels, int x, int y, int w, int h)
+{
+  for (uint16_t *buf : fb) {
+    for (int i = 0; i < h; i++) memcpy(buf + (y + i) * PANEL_W + x, pixels + i * w, w * 2);
+  }
+}
 
 // ---------- pins ----------
 
 void lcd7_pinMode(int, int) {}
-int lcd7_digitalRead(int) { return HIGH; }  // BOOT and PWR: not pressed
+int lcd7_digitalRead(int pin) { return lcd7_key(pin); }
 void lcd7_digitalWrite(int, int) {}
 esp_err_t lcd7_gpio_set_level(gpio_num_t, uint32_t) { return ESP_OK; }

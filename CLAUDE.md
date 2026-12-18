@@ -51,6 +51,7 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 
 - The simulator's rule holds here too: no firmware edits. `Board.cpp` includes upstream's `Touch349Board.cpp` with its
   hardware calls renamed; a new hardware call upstream needs a new rename there.
+- On-screen BOOT and PWR are short presses only, never holds: a palm must not be able to wipe the Wi-Fi.
 - The 3.49 board's pin numbers are picture data on this one (GPIO 0 = BOOT = D6). Never let one reach the chip: a low
   BOOT for 5 s wipes the Wi-Fi.
 - Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.

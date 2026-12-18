@@ -1,16 +1,16 @@
-// The 3.49 board's I2C chips, clock, battery and motion sensor, which this board does not have. Replaces the firmware's
-// hw/i2c_bsp.cpp, hw/i2c_equipment.cpp, hw/adc_bsp.cpp and gadget/Motion.cpp.
+// The 3.49 board's I2C chips, clock and battery, which this board does not have. Replaces the firmware's
+// hw/i2c_bsp.cpp, hw/i2c_equipment.cpp and hw/adc_bsp.cpp.
 
 #include "lcd7.h"
 #include "../../firmware/src/hw/i2c_bsp.h"
 #include "../../firmware/src/hw/i2c_equipment.h"
 #include "../../firmware/src/hw/adc_bsp.h"
-#include "../../firmware/src/boards/touch349/gadget/Motion.h"
 
 // ---------- I2C ----------
 
 #define ADDR_EXPANDER 0x20
 #define ADDR_TOUCH 0x3b
+#define ADDR_MOTION 0x6b
 
 // Stands behind the handles the board code gets, which it only ever hands back to I2cMasterBus.
 struct FakeDevice {
@@ -37,10 +37,42 @@ int I2cMasterBus::i2c_write_buff(i2c_master_dev_handle_t dev, int reg, uint8_t *
   return ESP_OK;
 }
 
+// The accelerometer (QMI8658), +-2 g, as in the simulator: it points up, against gravity. Standing on the desk the bar
+// reads (0, -0.75, 0.62); turning it clockwise swings the in-plane part round. A shake is a 6 Hz swing of more than a g
+// for most of a second, a knock a few samples a third stronger. Read from the firmware's motion task.
+#define SHAKE_MS 900
+static volatile int tilt_deg = 0;
+static volatile uint32_t shake_t0 = 0;
+static volatile int knock_samples = 0;
+
+void lcd7_set_tilt(int degrees) { tilt_deg = degrees; }
+int lcd7_tilt() { return tilt_deg; }
+void lcd7_shake() { shake_t0 = millis() | 1; }
+void lcd7_knock() { knock_samples = 3; }
+
+static void motionSample(uint8_t *out)
+{
+  const float a = tilt_deg * DEG_TO_RAD;
+  float s[3] = { 0.75f * sinf(a), -0.75f * cosf(a), 0.62f };
+  const uint32_t shaking = millis() - shake_t0;
+  if (shake_t0 && shaking < SHAKE_MS) s[0] += 1.6f * sinf(shaking * TWO_PI * 6 / 1000);
+  if (knock_samples > 0) {
+    knock_samples = knock_samples - 1;
+    for (float &v : s) v *= 1.35f;
+  }
+  for (int i = 0; i < 3; i++) {
+    const int16_t raw = (int16_t)constrain(lroundf(s[i] * 16384.0f), -32768L, 32767L);
+    out[2 * i] = raw & 0xff;
+    out[2 * i + 1] = (raw >> 8) & 0xff;
+  }
+}
+
 int I2cMasterBus::i2c_read_buff(i2c_master_dev_handle_t dev, int reg, uint8_t *buf, uint8_t len)
 {
   memset(buf, 0, len);
   if (addressOf(dev) == ADDR_EXPANDER && reg >= 0 && reg < 4 && len) buf[0] = expander_reg[reg];
+  if (addressOf(dev) == ADDR_MOTION && reg == 0x00 && len) buf[0] = 0x05;  // WHO_AM_I
+  if (addressOf(dev) == ADDR_MOTION && reg == 0x35 && len >= 6) motionSample(buf);
   return ESP_OK;
 }
 
@@ -103,25 +135,3 @@ float Adc_GetBatteryVoltage(int *data)
 float Adc_GetSmoothedVoltage(void) { return 4.18f; }
 uint8_t Adc_GetBatteryLevel(void) { return 100; }
 bool Adc_IsCharging(void) { return true; }
-
-// ---------- motion: the board stands still on its desk stand ----------
-
-bool Motion_Begin(I2cMasterBus *) { return false; }
-bool Motion_Ok() { return false; }
-void Motion_Update() {}
-void Motion_Gravity(float &x, float &y, float &z)
-{
-  x = 0;
-  y = 0.75f;
-  z = -0.62f;
-}
-void Motion_Raw(float &x, float &y, float &z)
-{
-  x = 0;
-  y = -0.75f;
-  z = 0.62f;
-}
-float Motion_Shake() { return 0; }
-bool Motion_TakeKnock() { return false; }
-uint32_t Motion_KnockCount() { return 0; }
-float Motion_KnockPeak() { return 0; }
