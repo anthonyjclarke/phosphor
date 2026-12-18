@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phosphor simulator</title>
+<style>
+:root {
+  --bg: #07100f; --panel: #0d1a19; --line: #1c302e; --ghost: #2a4643;
+  --text: #cfe9e5; --dim: #7fa29d; --lit: #6ff3e0; --hot: #ff3ea5;
+  --r: 10px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; flex-direction: column; overflow-x: hidden; }
+header { display: flex; align-items: baseline; gap: 14px; padding: 16px 20px 0; flex-wrap: wrap; }
+h1 { font: 600 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .18em; color: var(--lit); margin: 0; text-transform: uppercase; }
+#link { font: 12px/1 ui-monospace, Menlo, monospace; color: var(--dim); }
+#link::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); margin-right: 7px; }
+#link.live::before { background: var(--lit); box-shadow: 0 0 8px var(--lit); }
+header nav { margin-left: auto; display: flex; gap: 8px; }
+
+/* The bar: the stage keeps room for it when it is turned */
+#stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 20px; min-height: 0; }
+#bar { width: min(100%, 1180px); background: linear-gradient(#1b1d1f, #0b0c0d); border-radius: 18px; padding: 2.4% 2.6%;
+  box-shadow: 0 0 0 1px #2c2f31, 0 30px 60px -20px #000, inset 0 1px 0 #3a3d40; transition: transform .25s ease-out; will-change: transform; }
+#glass { position: relative; background: #000; border-radius: 4px; overflow: hidden; aspect-ratio: 640 / 172; box-shadow: 0 0 0 1px #000, 0 0 0 2px #232527; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; cursor: pointer;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, #fff1 0%, #fff0 30%); }
+#finger { position: absolute; width: 5%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff9; background: #fff3; transform: translate(-50%, -50%);
+  pointer-events: none; display: none; }
+#note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%;
+  font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--dim); pointer-events: none; }
+#glass.live #note { display: none; }
+@keyframes shake { 0%, 100% { translate: 0 0; } 20% { translate: -14px 3px; } 40% { translate: 12px -4px; } 60% { translate: -9px 2px; } 80% { translate: 6px -1px; } }
+@keyframes knock { 0%, 100% { translate: 0 0; } 30% { translate: 0 5px; } }
+#bar.shake { animation: shake .45s 2; }
+#bar.knock { animation: knock .12s; }
+
+/* Controls: what the hands do to the real board */
+#deck { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; align-items: center; padding: 0 20px 14px; }
+.group { display: flex; gap: 8px; align-items: center; }
+.group > span { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-right: 2px; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--ghost); border-radius: var(--r); padding: 8px 14px; cursor: pointer; min-height: 40px;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:hover { border-color: var(--lit); }
+button:active, button.held { background: var(--line); border-color: var(--lit); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+header button { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+input[type=range] { width: 150px; accent-color: var(--lit); }
+#deg { font: 12px/1 ui-monospace, Menlo, monospace; color: var(--dim); width: 5ch; text-align: right; }
+footer { color: var(--dim); font-size: 12.5px; text-align: center; padding: 0 20px 18px; }
+kbd { font: 11px/1 ui-monospace, Menlo, monospace; border: 1px solid var(--ghost); border-radius: 4px; padding: 2px 5px; }
+
+/* The board's own settings page, in a sheet over the simulator */
+dialog { width: min(96vw, 760px); height: min(92vh, 900px); padding: 0; border: 1px solid var(--ghost); border-radius: 14px; background: var(--panel); color: var(--text);
+  overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: #000a; }
+dialog .top { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+dialog .top span { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-right: auto; }
+dialog iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+
+body.full header, body.full #deck, body.full footer { display: none; }
+body.full #stage { padding: 0; }
+body.full #bar { width: 100%; border-radius: 0; padding: 0; box-shadow: none; }
+@media (max-width: 640px) { #stage { padding: 18px 8px; } #bar { border-radius: 10px; } footer .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { #bar { transition: none; animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phosphor</h1>
+  <span id="link">starting</span>
+  <nav>
+    <button id="settings" title="The board's own settings page: city, radio stations, pages, alarm">Settings</button>
+    <button id="restart" title="Restart the firmware; what it saved stays">Restart</button>
+    <button id="wipe" title="Forget everything the firmware saved, as on a freshly flashed board">Erase</button>
+  </nav>
+</header>
+
+<div id="stage">
+  <div id="bar">
+    <div id="glass">
+      <canvas id="lcd" width="640" height="172" aria-label="The device screen. Swipe left or right for pages, up or down for the volume; tap and hold as on the glass."></canvas>
+      <div id="finger"></div>
+      <div id="note">Starting the firmware…</div>
+    </div>
+  </div>
+</div>
+
+<div id="deck">
+  <div class="group"><span>Back</span>
+    <button id="boot" title="Tap: next brightness level, stops a ringing alarm. Hold 5 s: restart (on the board, Wi-Fi reset)">BOOT</button>
+    <button id="pwr" title="Tap: screen off and on, stops a ringing alarm. Hold 3 s: power off">PWR</button>
+  </div>
+  <div class="group"><span>Hands</span>
+    <button id="knock" title="Knock on the desk: once to stand, twice to hit in 21">Knock</button>
+    <button id="shakeit" title="Shake the board: stirs the snow, flips the coin">Shake</button>
+  </div>
+  <div class="group"><span>Tilt</span>
+    <input type="range" id="tilt" min="-180" max="180" step="5" value="0" aria-label="Tilt the board, degrees">
+    <span id="deg">0°</span>
+    <button id="level" title="Back to how the board stands on the desk">Level</button>
+  </div>
+  <div class="group">
+    <button id="fs" title="Only the screen, as large as the window">Full screen</button>
+  </div>
+</div>
+
+<footer>
+  This is the firmware itself, running in your browser. Touch the picture as you would the glass.
+  <span class="keys"><kbd>←</kbd> <kbd>→</kbd> pages · <kbd>↑</kbd> <kbd>↓</kbd> volume · <kbd>Esc</kbd> leaves full screen</span>
+</footer>
+
+<dialog id="sheet">
+  <div class="top"><span>Settings page of the board</span><button id="sheet-close">Close</button></div>
+  <iframe id="sheet-frame" title="Settings"></iframe>
+</dialog>
+
+<script src="sim.js"></script>
+<script src="phosphor.js"></script>
+</body>
+</html>

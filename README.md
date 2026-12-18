@@ -170,6 +170,12 @@ changes brightness (hold 5 s to forget Wi-Fi and open the setup again), RESET re
   computer, or the board's IP address.
 - **A station does not play:** use Test on the settings page. MP3 and AAC streams are tested.
 
+## Trying it without a board
+
+`sim/` holds a simulator: the same firmware sources compiled to WebAssembly, running in a browser on your computer,
+with the touch screen, both buttons, knock, shake and tilt, the radio and the board's settings page. Run `sim/run.sh`
+and open `http://localhost:8349`; [sim/README.md](sim/README.md) has what it needs and how it differs from a board.
+
 ## Building it yourself
 
 Needs [arduino-cli](https://arduino.github.io/arduino-cli/) and the ESP32 core:

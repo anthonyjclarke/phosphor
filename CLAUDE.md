@@ -1,0 +1,53 @@
+# Phosphor (fork)
+
+Fork of `melihkoray/phosphor` (remote `upstream`) with a browser simulator added in `sim/`. The firmware targets the
+Waveshare ESP32-S3-Touch-LCD-3.49: ESP32-S3, 16 MB flash, 8 MB OPI PSRAM, AXS15231B 172×640 QSPI panel used as a
+640×172 landscape strip. Not a CYD: none of the TFT_eSPI or CYD rules apply here. I do not own this board, so
+nothing can be tried on hardware; the simulator is how changes are checked.
+
+---
+
+## Conventions that differ from my other projects
+
+This is upstream's code base, so follow its style, not the global rules: logging is plain `Serial.printf` (there is
+no `debug.h`), constants live as `#define` or `constexpr` at the top of each `.cpp` (no `config.h`), NTP is
+`configTzTime` (no ezTime), settings are a text file on FAT plus NVS. Comments explain why, in full sentences.
+
+`firmware/` is identical to upstream and should stay that way unless a firmware change is the task: the fork's own
+work lives in `sim/`, so merges from `upstream/main` stay trivial.
+
+---
+
+## Building
+
+`build.sh` (arduino-cli, core 3.3.12) is what CI and the web installer use. `platformio.ini` mirrors it; when one
+changes (defines, library versions, partitions), change the other. `pio run` does not build the asset pack.
+
+`sim/build.sh` builds the simulator with Emscripten, installed as the emsdk in `~/emsdk` (Homebrew's emscripten does
+not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; `.claude/launch.json` has it as
+`phosphor-sim`.
+
+---
+
+## Simulator: rules that are not obvious from the code
+
+- Never edit a firmware file to make it compile or behave in the simulator, and no `#ifdef` for it in `firmware/`.
+  A missing SDK name is declared in `sim/shim/sim.h` and implemented in `sim/src`.
+- Stand in for hardware at the lowest level that is practical (a chip's I2C reply, a pin level, the panel's
+  `esp_lcd_panel_draw_bitmap`), so the firmware's own driver, gesture and motion code runs. Only files that are all
+  hardware or server are replaced whole: `net.cpp`, `Audio.cpp`, `UpdateCheck.cpp`, `Improv.cpp`, `hw/*`,
+  `gadget/Radio.cpp`, `ExternLib`. A replacement keeps the firmware's header.
+- One thread. `delay()` is where the browser gets its turn (Asyncify) and where the firmware's tasks, which are
+  fibers, run. A task must wait with `delay`/`vTaskDelay`, never `emscripten_sleep`. JavaScript may call the
+  `sim_*` exports at any time, but they only set variables; anything that calls board or gadget code goes through
+  `Module.simCall` and is answered in `Net_Loop`.
+- The firmware's values keep their units across the boundary: radio levels are 0..10, the trace is -100..100, the
+  accelerometer is raw QMI8658 counts at ±2 g. Check the firmware file being replaced before inventing a range.
+- `localtime_r` is redirected in `sim.h`: the board's time zone is the configured city's, not the computer's.
+
+---
+
+## NVS
+
+Namespace `rlcd`: `name`, `tz`, `bright`, `inverted`, `volume`, plus the gadget's own keys in `Gadget.cpp`. In the
+simulator NVS and the settings file are `localStorage` entries under `phosphor/`.

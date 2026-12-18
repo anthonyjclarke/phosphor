@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "phosphor-sim",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["sim/run.sh"],
+      "port": 8349
+    }
+  ]
+}
