@@ -67,11 +67,15 @@ Reading PSRAM usually takes half of that, but up to 860 us while something else 
 has left to read up to 24 lines ahead into internal RAM, reads only the picture and the controls, and sends the rest as
 black. The processor always runs at 240 MHz, also with the firmware's battery saver on.
 
-| Late fills in 5 s        | Before   | Now    |
-|:-------------------------|:---------|:-------|
-| Clock or wave page       | 51–95    | 0–6    |
-| `/screen` read nonstop   | 876–908  | 17–39  |
-| Brightness changed often | 117      | 9–10   |
+| Late fills in 5 s        | No read-ahead | 330 us | 500 us |
+|:-------------------------|:--------------|:-------|:-------|
+| Clock page               | 51–95         | 0–6    | 0      |
+| Pages changing           | –             | 8–9    | 0      |
+| Brightness changed often | 117           | 9–12   | 0      |
+| `/screen` read nonstop   | 876–908       | 17–39  | 0      |
+
+The columns are how much of its 585 us the interrupt may use to read ahead (`AHEAD_US`). With 330 the reserve ran dry
+while pages changed, and as each line was cleared before it was filled, that showed as black lines.
 
 Larger buffers (16 and 20 lines), a faster pixel clock and copying by DMA were measured too, and were no better.
 

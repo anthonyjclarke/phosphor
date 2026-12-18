@@ -24,5 +24,7 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 
 ### Fixed
 
+- `lcd7/`: black lines while pages or the brightness change. The read-ahead gets more time, and a line is no longer
+  cleared before it is filled.
 - `lcd7/`: flicker on the 7" panel. Its line buffers were often filled too late from PSRAM; lines are now read ahead into
   internal RAM, and the battery saver no longer slows the processor on this board.

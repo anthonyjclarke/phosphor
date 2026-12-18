@@ -16,10 +16,11 @@
 // other is sent. That leaves BOUNCE_LINES * 59 us, and a fill that ends late shows as a flicker. Reading PSRAM takes half
 // of that on average but at times twice as much, when the cache has to write back what was just drawn. So the fills take
 // their lines from a reserve in internal RAM, and the interrupt uses up to AHEAD_US of what is left to top it up.
+// 330 us was not enough: while pages change it buys 5 lines where 10 are used, and the reserve runs dry.
 // (DMA copies, esp_async_memcpy, were tried and are slower than the processor.)
 #define BOUNCE_LINES 10
 #define AHEAD_LINES 24
-#define AHEAD_US 330
+#define AHEAD_US 500
 #define LINE_PX (PANEL_W + 4 + 8 + 8)
 
 // CH422G: two addresses, one byte each. Outputs are EXIO0..7.
@@ -111,9 +112,9 @@ static void beginExpander()
 
 // -DLCD7_STATS logs every 5 s: panel refreshes a second (33 at this clock), pictures a second, the longest time one
 // picture took to send, and how the buffer fills keep up: the longest fill, the longest from the moment it was due to
-// its end, how many ended too late, and how many lines were not in the reserve in time.
+// its end, how late one started, how many ended too late, and how many lines were not in the reserve in time.
 #ifdef LCD7_STATS
-static volatile uint32_t frames = 0, fills = 0, fill_sum = 0, fill_max = 0, done_max = 0, late = 0, misses = 0;
+static volatile uint32_t frames = 0, fills = 0, fill_sum = 0, fill_max = 0, start_max = 0, done_max = 0, late = 0, misses = 0;
 
 static void IRAM_ATTR timeFill(uint32_t t0, int index)
 {
@@ -128,6 +129,7 @@ static void IRAM_ATTR timeFill(uint32_t t0, int index)
   fill_sum = fill_sum + (now - t0) / 240;
   fills = fills + 1;
   if (now - t0 > fill_max) fill_max = now - t0;
+  if (t0 - due > start_max) start_max = t0 - due;
   if (now - due > done_max) done_max = now - due;
   if (now - due > period) late = late + 1;
 }
@@ -141,14 +143,14 @@ static void logStats(uint32_t took_us)
   if (ms < 5000) return;
   Serial.printf("lcd7: %.1f refreshes/s, %.1f pictures/s, longest %u us, ", (frames - f0) * 1000.0f / ms, shown * 1000.0f / ms,
                 (unsigned)longest);
-  Serial.printf("fill %u us (mean %u), done %u us of %u, late %u, misses %u, heap %u\n", (unsigned)fill_max / 240,
-                (unsigned)(fill_sum / (fills + 1)), (unsigned)done_max / 240,
+  Serial.printf("fill %u us (mean %u), start %u us late, done %u us of %u, late %u, misses %u, heap %u\n", (unsigned)fill_max / 240,
+                (unsigned)(fill_sum / (fills + 1)), (unsigned)start_max / 240, (unsigned)done_max / 240,
                 (unsigned)((uint64_t)BOUNCE_LINES * LINE_PX * 1000000 / PCLK_HZ), (unsigned)late, (unsigned)misses,
                 (unsigned)ESP.getFreeHeap());
   t0 = millis();
   f0 = frames;
   shown = longest = 0;
-  fills = fill_sum = fill_max = done_max = late = misses = 0;
+  fills = fill_sum = fill_max = start_max = done_max = late = misses = 0;
 }
 #endif
 
@@ -174,7 +176,7 @@ static inline void IRAM_ATTR readAhead()
 
 // Fills one buffer with the panel's lines from pixel pos on, then tops up the reserve. The pictures swap at the top of
 // the panel.
-static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int bytes, void *)
+static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int, void *)
 {
   const uint32_t t0 = esp_cpu_get_cycle_count();
   BaseType_t woken = pdFALSE;
@@ -187,17 +189,22 @@ static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int byt
     next_ahead = next_out = 0;
   }
   uint16_t *out = (uint16_t *)buf;
-  memset(out, 0, bytes);
   const int y0 = pos / PANEL_W;
   for (int y = y0; y < y0 + BOUNCE_LINES; y++, out += PANEL_W) {
     const int line = usedLine(y);
-    if (line < 0) continue;
+    if (line < 0) {
+      memset(out, 0, PANEL_W * 2);
+      continue;
+    }
     while (next_ahead <= line) {  // the reserve has run out
       readAhead();
 #ifdef LCD7_STATS
       misses = misses + 1;
 #endif
     }
+    // Never black first: a line that is late then shows an old picture line, not a black one.
+    memset(out, 0, LCD7_STRIP_X * 2);
+    memset(out + LCD7_STRIP_X + LCD7_STRIP_W, 0, (PANEL_W - LCD7_STRIP_X - LCD7_STRIP_W) * 2);
     memcpy(out + LCD7_STRIP_X, ahead + line % AHEAD_LINES * LCD7_STRIP_W, LCD7_STRIP_W * 2);
     next_out = line + 1;
   }
