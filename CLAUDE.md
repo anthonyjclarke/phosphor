@@ -49,6 +49,8 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 
 ## 7" board (`lcd7/`)
 
+- Pins, connectors and wiring are in `lcd7/BOARD.md`, from the V1.2 schematic. A change there needs the same change in the
+  `media/lcd7/*.svg` drawings and in the comment at the top of `lcd7.h`.
 - The simulator's rule holds here too: no firmware edits. `Board.cpp` includes upstream's `Touch349Board.cpp` with its
   hardware calls renamed; a new hardware call upstream needs a new rename there.
 - On-screen BOOT and PWR are short presses only, never holds: a palm must not be able to wipe the Wi-Fi.

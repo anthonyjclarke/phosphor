@@ -23,7 +23,9 @@
 #define AHEAD_US 500
 #define LINE_PX (PANEL_W + 4 + 8 + 8)
 
-// CH422G: two addresses, one byte each. Outputs are EXIO0..7.
+// CH422G: two addresses, one byte each. Outputs are EXIO0..7, and all start high:
+//   1 touch reset, 2 backlight (on or off, it cannot be dimmed), 3 panel reset, 4 TF card select (high = not selected),
+//   5 USB or CAN on GPIO 19 and 20 (high = CAN, so the USB socket carries no data), 6 panel power (high = on)
 #define CH422G_MODE_ADDR 0x24
 #define CH422G_OUT_ADDR 0x38
 #define EXIO_LCD_BL 2
@@ -251,6 +253,7 @@ static void beginPanel()
   cfg.de_gpio_num = 5;
   cfg.pclk_gpio_num = 7;
   cfg.disp_gpio_num = -1;
+  // B3..B7, G2..G7, R3..R7: the panel's lower bits are tied to ground on the board.
   static const int DATA[16] = { 14, 38, 18, 17, 10, 39, 0, 45, 48, 47, 21, 1, 2, 42, 41, 40 };
   for (int i = 0; i < 16; i++) cfg.data_gpio_nums[i] = DATA[i];
   cfg.flags.no_fb = 1;

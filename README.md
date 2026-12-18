@@ -188,7 +188,12 @@ It has a fifth look, **PANEL RAW**, with backgrounds in the panel's full resolut
 
 ![The snowy cabin, fish tank, fireplace, lighthouse, ship and hourglass in PANEL RAW](media/lcd7/scenes.webp)
 
-[lcd7/README.md](lcd7/README.md) shows every page and how to build, flash and use it.
+It needs one USB-C cable, in the socket marked **UART1**:
+
+![Computer or charger to the UART1 socket, the switch on UART1, an optional battery, Wi-Fi](media/lcd7/connect.svg)
+
+[lcd7/README.md](lcd7/README.md) shows every page and how to build, flash and use it. [lcd7/BOARD.md](lcd7/BOARD.md) is
+the guide to the board itself: specifications, connectors, wiring diagrams and pins.
 
 ## Building it yourself
 

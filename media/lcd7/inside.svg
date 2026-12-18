@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6" text-anchor="middle">
+  <title>What is wired to what</title>
+  <desc>ESP32-S3 connections to the display, shared I2C bus, touch interrupt, serial and USB / CAN switches, RS-485, TF card and sensor header. Amber outlines identify blocks used by Phosphor.</desc>
+  <defs>
+    <style>
+      .panel {fill:#1B1F2B;stroke:#3A4256;stroke-width:1.6}
+      .used {stroke:#FFB54A;stroke-width:2.3}
+      .board {fill:#123C33;stroke:#2E7D6B;stroke-width:1.6}
+      .heading {font-size:28px;font-weight:700}
+      .name {font-size:18px;font-weight:700}
+      .sub {fill:#A9B0C0}
+      .data,.aux,.bus {fill:none;stroke:#5AB0FF;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .aux {stroke:#7BE08A}
+      .bus {stroke-width:11}
+      .plate {fill:#1B1F2B;stroke:#3A4256}
+      .pin {fill:#5AB0FF;stroke:#12141C;stroke-width:2}
+      .green {fill:#7BE08A}
+    </style>
+    <g id="socket">
+      <rect x="-19" y="-9" width="38" height="18" rx="9" fill="#E8E4DA"/>
+      <rect x="-16" y="-6" width="32" height="12" rx="6" fill="#12141C"/>
+      <path d="M-10 0H10" stroke="#E8E4DA" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="header">
+      <rect x="-21" y="-8" width="42" height="16" rx="3" fill="#E8E4DA"/>
+      <path d="M-15 0H15" stroke="#1B1F2B" stroke-width="6" stroke-dasharray="6 6"/>
+    </g>
+    <g id="chip">
+      <path d="M-16-7H16M-16 0H16M-16 7H16M-7-16V16M0-16V16M7-16V16" stroke="#A9B0C0" stroke-width="3"/>
+      <rect x="-11" y="-11" width="22" height="22" rx="3" fill="#12141C" stroke="#69748A"/>
+      <circle cx="-5" cy="-5" r="2" fill="#E8E4DA"/>
+    </g>
+    <g id="switch" fill="none" stroke="#A9B0C0" stroke-width="2.5">
+      <circle cx="-15" cy="-6" r="3"/><circle cx="15" cy="-6" r="3"/>
+      <circle cy="7" r="3"/><path d="M-2 5L-12-4"/>
+    </g>
+  </defs>
+  <rect width="1280" height="900" rx="18" fill="#12141C"/>
+  <text class="heading" x="30" y="46" text-anchor="start">What is wired to what</text>
+  <rect class="panel used" x="1000" y="26" width="24" height="16" rx="4"/>
+  <text x="1038" y="40" text-anchor="start">Amber: used by Phosphor</text>
+  <path d="M30 66H1250" stroke="#3A4256"/>
+
+  <!-- Shared data trunk and independent touch interrupt -->
+  <path class="data" d="M582 240V296Q582 310 596 310H1116Q1130 310 1130 296V240"/>
+  <path class="data" d="M830 282V310M632 310V382"/>
+  <circle cx="830" cy="310" r="6" fill="#5AB0FF"/>
+  <circle cx="632" cy="310" r="6" fill="#5AB0FF"/>
+  <path class="aux" d="M506 240V382"/>
+  <!-- Serial and USB / CAN -->
+  <path class="data" d="M130 160V205M130 279V308Q130 322 144 322H200Q214 322 214 336V354M340 279V354M276 422V434Q276 448 290 448H470"/>
+  <path class="data" d="M176 511H289Q303 511 303 525V554M102 674V636M176 601H207M405 587H470"/>
+  <!-- Display and lower peripherals -->
+  <path class="bus" d="M758 468H1076Q1096 468 1096 488V514"/>
+  <path class="data" d="M524 648V685Q524 699 510 699H346Q332 699 332 713V790M240 830H200M608 648V790M704 648V685Q704 699 718 699H1000Q1014 699 1014 713V790"/>
+
+  <g>
+    <rect class="panel used" x="454" y="134" width="196" height="106" rx="13"/>
+    <text class="name" x="552" y="182">GT911 touch</text>
+    <text class="sub" x="552" y="210">0x5D</text>
+    <rect class="panel used" x="686" y="84" width="288" height="198" rx="13"/>
+    <text class="name" x="830" y="111">CH422G</text>
+    <text class="sub" x="830" y="133">I/O expander</text>
+    <path d="M706 144H954" stroke="#3A4256"/>
+    <text x="738" y="165" text-anchor="start">
+      <tspan x="738">EXIO1 touch reset</tspan>
+      <tspan x="738" dy="20">EXIO2 backlight</tspan>
+      <tspan x="738" dy="20">EXIO3 display reset</tspan>
+      <tspan x="738" dy="20">EXIO4 TF card select</tspan>
+      <tspan x="738" dy="20">EXIO5 USB / CAN</tspan>
+      <tspan x="738" dy="20">EXIO6 display power</tspan>
+    </text>
+    <path d="M719 157V266" stroke="#2E7D6B" stroke-width="6" stroke-dasharray="6 14"/>
+    <rect class="panel" x="1010" y="134" width="240" height="106" rx="13"/>
+    <use href="#header" x="1130" y="172"/>
+    <text class="name" x="1130" y="212">I2C header</text>
+  </g>
+  <g>
+    <rect class="panel used" x="30" y="92" width="200" height="68" rx="12"/>
+    <use href="#socket" x="130" y="113"/>
+    <text class="name" x="130" y="145">UART1 USB-C</text>
+    <rect class="panel used" x="30" y="205" width="200" height="74" rx="12"/>
+    <use href="#chip" x="130" y="229"/>
+    <text class="name" x="130" y="265">CH343 serial chip</text>
+    <rect class="panel" x="252" y="205" width="176" height="74" rx="12"/>
+    <use href="#header" x="340" y="230"/>
+    <text class="name" x="340" y="265">UART2 header</text>
+    <rect class="panel used" x="151" y="354" width="245" height="68" rx="12"/>
+    <use href="#switch" x="273" y="375"/>
+    <text class="name" x="273" y="406">UART1 / UART2 switch</text>
+    <rect class="panel" x="30" y="476" width="146" height="70" rx="12"/>
+    <use href="#socket" x="103" y="498"/>
+    <text class="name" x="103" y="531">USB USB-C</text>
+    <rect class="panel" x="207" y="554" width="198" height="76" rx="12"/>
+    <use href="#switch" x="306" y="578"/>
+    <text class="name" x="306" y="612">USB / CAN switch</text>
+    <rect class="panel" x="30" y="566" width="146" height="70" rx="12"/>
+    <use href="#chip" x="103" y="588"/>
+    <text class="name" x="103" y="623">CAN chip</text>
+    <rect class="panel" x="30" y="674" width="146" height="70" rx="12"/>
+    <use href="#header" x="103" y="697"/>
+    <text class="name" x="103" y="730">CAN header</text>
+  </g>
+
+  <rect class="panel used" x="470" y="382" width="288" height="266" rx="18"/>
+  <rect class="board" x="480" y="392" width="268" height="246" rx="11"/>
+  <g fill="#2E7D6B">
+    <circle cx="495" cy="407" r="4"/><circle cx="733" cy="407" r="4"/>
+    <circle cx="495" cy="623" r="4"/><circle cx="733" cy="623" r="4"/>
+  </g>
+  <use href="#chip" transform="translate(614 437) scale(1.5)"/>
+  <text class="heading" x="614" y="501">ESP32-S3</text>
+  <path d="M519 519H709" stroke="#2E7D6B"/>
+  <text x="614" y="548" font-size="18">16 MB flash</text>
+  <text x="614" y="577" font-size="18">8 MB PSRAM</text>
+  <text x="614" y="606" font-size="18">Wi-Fi, Bluetooth LE</text>
+
+  <rect class="panel used" x="942" y="514" width="308" height="154" rx="14"/>
+  <rect x="956" y="528" width="280" height="126" rx="6" fill="#12141C" stroke="#3A4256"/>
+  <text class="heading" x="1096" y="586">Display</text>
+  <text class="sub" font-size="18" x="1096" y="621">7 inch, 800 x 480, RGB</text>
+
+  <rect class="panel" x="30" y="790" width="170" height="80" rx="12"/>
+  <use href="#header" x="115" y="815"/>
+  <text x="115" y="853" font-weight="700">RS-485 header</text>
+  <rect class="panel" x="240" y="790" width="184" height="80" rx="12"/>
+  <use href="#chip" x="332" y="816"/>
+  <text class="name" x="332" y="853">RS-485 chip</text>
+  <rect class="panel" x="488" y="790" width="240" height="80" rx="12"/>
+  <path d="M589 826V806H621L627 812V826Z" fill="#E8E4DA"/>
+  <path d="M594 811H618" stroke="#1B1F2B" stroke-width="6" stroke-dasharray="3 3"/>
+  <text class="name" x="608" y="853">TF card slot</text>
+  <rect class="panel" x="894" y="790" width="240" height="80" rx="12"/>
+  <use href="#header" x="1014" y="815"/>
+  <text class="name" x="1014" y="853">Sensor AD header</text>
+
+  <!-- Signal captions sit beside their paths -->
+  <g class="plate">
+    <rect x="515" y="294" width="60" height="32" rx="7"/>
+    <rect x="684" y="324" width="188" height="32" rx="7"/>
+    <rect x="302" y="460" width="154" height="32" rx="7"/>
+    <rect x="315" y="512" width="147" height="32" rx="7"/>
+    <rect x="776" y="402" width="474" height="38" rx="8"/>
+    <rect x="163" y="749" width="154" height="30" rx="7"/>
+    <rect x="622" y="731" width="256" height="32" rx="7"/>
+    <rect x="1028" y="731" width="94" height="32" rx="7"/>
+  </g>
+  <text x="545" y="316" fill="#7BE08A">INT 4</text>
+  <text x="778" y="346">I2C: SDA 8, SCL 9</text>
+  <text x="379" y="482">TX 43, RX 44</text>
+  <text x="388" y="534">GPIO 19, 20</text>
+  <text x="1013" y="427">16 color lines, HSYNC 46, VSYNC 3, DE 5, PCLK 7</text>
+  <text x="240" y="770">TX 15, RX 16</text>
+  <text x="750" y="753">MOSI 11, SCK 12, MISO 13</text>
+  <text x="1075" y="753">GPIO 6</text>
+
+  <g class="pin">
+    <circle class="green" cx="506" cy="240" r="6"/><circle class="green" cx="506" cy="382" r="6"/>
+    <circle cx="582" cy="240" r="6"/><circle cx="830" cy="282" r="6"/><circle cx="1130" cy="240" r="6"/><circle cx="632" cy="382" r="6"/>
+    <circle cx="130" cy="160" r="6"/><circle cx="130" cy="205" r="6"/>
+    <circle cx="130" cy="279" r="6"/><circle cx="214" cy="354" r="6"/>
+    <circle cx="340" cy="279" r="6"/><circle cx="340" cy="354" r="6"/>
+    <circle cx="276" cy="422" r="6"/><circle cx="470" cy="448" r="6"/>
+    <circle cx="176" cy="511" r="6"/><circle cx="303" cy="554" r="6"/>
+    <circle cx="102" cy="674" r="6"/><circle cx="102" cy="636" r="6"/>
+    <circle cx="176" cy="601" r="6"/><circle cx="207" cy="601" r="6"/>
+    <circle cx="405" cy="587" r="6"/><circle cx="470" cy="587" r="6"/>
+    <circle cx="758" cy="468" r="9"/><circle cx="1096" cy="514" r="9"/>
+    <circle cx="524" cy="648" r="6"/><circle cx="332" cy="790" r="6"/>
+    <circle cx="240" cy="830" r="6"/><circle cx="200" cy="830" r="6"/>
+    <circle cx="608" cy="648" r="6"/><circle cx="608" cy="790" r="6"/>
+    <circle cx="704" cy="648" r="6"/><circle cx="1014" cy="790" r="6"/>
+  </g>
+</svg>

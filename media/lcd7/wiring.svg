@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 1180" width="1280" height="1180" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6">
+  <title>Wiring the headers</title>
+  <desc>Phosphor does not use these. They are for your own code. Five diagrams show I2C, Sensor AD, UART2, RS-485 and CAN connections. UART2 RXD and TXD cross without joining.</desc>
+  <defs>
+    <style>
+      .title {font-size:28px;font-weight:bold}
+      .device {font-size:18px;font-weight:bold;text-anchor:end}
+      .signal {font-size:18px;font-weight:bold}
+      .secondary {fill:#A9B0C0}
+      .wire {fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .blue {stroke:#5AB0FF}
+      .green {stroke:#7BE08A}
+      .power {stroke:#FF5C5C}
+      .ground {stroke:#8B93A7}
+    </style>
+    <g id="panel">
+      <rect x=".5" y=".5" width="597" height="329" rx="15" fill="#1B1F2B" stroke="#3A4256"/>
+      <rect x="21" y="21" width="5" height="26" rx="2.5" fill="#FFB54A"/>
+      <path d="M21 260H577" stroke="#3A4256"/>
+      <rect x="21" y="279" width="6" height="6" rx="1" fill="#FFB54A"/>
+    </g>
+    <g id="pin">
+      <rect x="-16" y="-19" width="32" height="38" rx="3" fill="#E8E4DA"/>
+      <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#12141C"/>
+      <circle r="6" fill="#FFB54A"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#pin" x="238"/>
+      <use xlink:href="#pin" x="412"/>
+    </g>
+    <g id="ends" fill="none" stroke="#12141C" stroke-width="2">
+      <circle cx="238" r="6"/>
+      <circle cx="412" r="6"/>
+    </g>
+    <g id="mount">
+      <circle r="6" stroke="#607084" stroke-width="2" fill="#12141C"/>
+    </g>
+    <g id="parts">
+      <rect x="21" y="65" width="241" height="178" rx="10" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+      <rect x="388" y="65" width="189" height="178" rx="10" fill="#252C3C" stroke="#48536B" stroke-width="2"/>
+      <path d="M36 77H77M36 231H77M83 77H94M83 231H94" stroke="#2E7D6B" stroke-width="3" stroke-linecap="round"/>
+      <use xlink:href="#mount" x="560" y="82"/>
+      <use xlink:href="#mount" x="560" y="226"/>
+      <g fill="none" stroke="#48536B" stroke-width="2">
+        <path d="M526 65V102L549 125V145M514 65V107L537 130V162L558 183V199M526 243V193L515 182V158"/>
+        <circle cx="549" cy="149" r="4"/><circle cx="558" cy="203" r="4"/><circle cx="515" cy="154" r="4"/>
+      </g>
+    </g>
+    <g id="four">
+      <use xlink:href="#parts"/>
+      <use xlink:href="#pair" y="97"/><use xlink:href="#pair" y="135"/>
+      <use xlink:href="#pair" y="173"/><use xlink:href="#pair" y="211"/>
+    </g>
+    <g id="bus">
+      <use xlink:href="#parts"/>
+      <use xlink:href="#pair" y="150"/><use xlink:href="#pair" y="188"/>
+      <path class="wire blue" d="M238 150H412"/>
+      <path class="wire green" d="M238 188H412"/>
+      <use xlink:href="#ends" y="150"/><use xlink:href="#ends" y="188"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="1180" rx="18" fill="#12141C"/>
+  <text class="title" x="33" y="51">Wiring the headers</text>
+  <text x="33" y="84" font-size="19" class="secondary">Phosphor does not use these. They are for your own code.</text>
+
+  <g transform="translate(32 116)">
+    <use xlink:href="#panel"/>
+    <text class="title" x="40" y="44">I2C</text>
+    <text class="device" x="577" y="42">I2C sensor</text>
+    <use xlink:href="#four"/>
+    <g class="signal">
+      <text x="37" y="103">SCL</text><text x="445" y="103">SCL</text>
+      <text x="37" y="141">SDA</text><text x="445" y="141">SDA</text>
+      <text x="37" y="179">GND</text><text x="445" y="179">GND</text>
+      <text x="37" y="217">VCC</text><text x="445" y="217">VCC</text>
+    </g>
+    <g class="secondary">
+      <text x="99" y="103">GPIO 9</text>
+      <text x="99" y="141">GPIO 8</text>
+      <text x="99" y="217">3V3 or 5V</text>
+    </g>
+    <path class="wire blue" d="M238 97H412"/>
+    <path class="wire green" d="M238 135H412"/>
+    <path class="wire ground" d="M238 173H412"/>
+    <path class="wire power" d="M238 211H412"/>
+    <use xlink:href="#ends" y="97"/><use xlink:href="#ends" y="135"/>
+    <use xlink:href="#ends" y="173"/><use xlink:href="#ends" y="211"/>
+    <text x="39" y="288">VCC follows the jumper: 3V3 unless moved.</text>
+    <text x="39" y="312">Taken addresses: 0x20-0x27, 0x30-0x3F, 0x5D</text>
+  </g>
+
+  <g transform="translate(650 116)">
+    <use xlink:href="#panel"/>
+    <text class="title" x="40" y="44">Sensor AD</text>
+    <text class="device" x="577" y="42">Potentiometer or light sensor</text>
+    <use xlink:href="#parts"/>
+    <use xlink:href="#pair" y="116"/><use xlink:href="#pair" y="154"/><use xlink:href="#pair" y="192"/>
+    <g class="signal">
+      <text x="37" y="122">AD</text><text x="445" y="122">OUT</text>
+      <text x="37" y="160">GND</text><text x="445" y="160">GND</text>
+      <text x="37" y="198">3V3</text><text x="445" y="198">VCC</text>
+    </g>
+    <text class="secondary" x="99" y="122">GPIO 6</text>
+    <path class="wire blue" d="M238 116H412"/>
+    <path class="wire ground" d="M238 154H412"/>
+    <path class="wire power" d="M238 192H412"/>
+    <use xlink:href="#ends" y="116"/><use xlink:href="#ends" y="154"/><use xlink:href="#ends" y="192"/>
+    <text x="39" y="288">Never more than 3.3 V on AD.</text>
+  </g>
+
+  <g transform="translate(32 466)">
+    <use xlink:href="#panel"/>
+    <text class="title" x="40" y="44">UART2</text>
+    <text class="device" x="577" y="42">Serial device, 3.3 V</text>
+    <use xlink:href="#four"/>
+    <g class="signal">
+      <text x="37" y="103">3V3</text><text x="445" y="103">VCC</text>
+      <text x="37" y="141">GND</text><text x="445" y="141">GND</text>
+      <text x="37" y="179">RXD</text><text x="445" y="179">RXD</text>
+      <text x="37" y="217">TXD</text><text x="445" y="217">TXD</text>
+    </g>
+    <text class="secondary" x="99" y="179">GPIO 44</text>
+    <text class="secondary" x="99" y="217">GPIO 43</text>
+    <path class="wire power" d="M238 97H412"/>
+    <path class="wire ground" d="M238 135H412"/>
+    <path class="wire blue" d="M238 173H317Q325 173 325 181V203Q325 211 333 211H412"/>
+    <path stroke="#1B1F2B" stroke-width="13" d="M315 192H335"/>
+    <path class="wire green" d="M238 211H277Q284 211 284 204V199Q284 192 291 192H359Q366 192 366 185V180Q366 173 373 173H412"/>
+    <use xlink:href="#ends" y="97"/><use xlink:href="#ends" y="135"/>
+    <use xlink:href="#ends" y="173"/><use xlink:href="#ends" y="211"/>
+    <text x="39" y="288">Switch on UART2. Back to UART1 to flash.</text>
+  </g>
+
+  <g transform="translate(650 466)">
+    <use xlink:href="#panel"/>
+    <text class="title" x="40" y="44">RS-485</text>
+    <text class="device" x="577" y="42">RS-485 device</text>
+    <use xlink:href="#bus"/>
+    <text class="secondary" x="37" y="111">TX GPIO 15, RX GPIO 16</text>
+    <g class="signal">
+      <text x="37" y="156">B</text><text x="445" y="156">B</text>
+      <text x="37" y="194">A</text><text x="445" y="194">A</text>
+    </g>
+    <text x="39" y="288">120R jumper on at both ends of the line, NC in between.</text>
+  </g>
+
+  <g transform="translate(341 816)">
+    <use xlink:href="#panel"/>
+    <text class="title" x="40" y="44">CAN</text>
+    <text class="device" x="577" y="42">CAN device</text>
+    <use xlink:href="#bus"/>
+    <text class="secondary" x="37" y="111">TX GPIO 20, RX GPIO 19</text>
+    <g class="signal">
+      <text x="37" y="156">H</text><text x="445" y="156">H</text>
+      <text x="37" y="194">L</text><text x="445" y="194">L</text>
+    </g>
+    <text x="39" y="288">Set EXIO5 high for CAN. The USB socket then has no data.</text>
+    <text x="39" y="312">120R jumper on at both ends of the line, NC in between.</text>
+  </g>
+</svg>

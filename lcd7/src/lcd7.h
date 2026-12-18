@@ -2,6 +2,18 @@
 
 // Phosphor on the Waveshare ESP32-S3-Touch-LCD-7 (800x480 RGB panel, GT911 touch, CH422G expander).
 //
+// The board: ESP32-S3 at 240 MHz, 16 MB flash, 8 MB OPI PSRAM, 7" IPS panel without a memory of its own, 5 V 450 mA.
+// Connect it by the USB-C socket marked UART1 (a CH343 on UART0), with the UART1 / UART2 switch on UART1. There is no
+// speaker, motion sensor or clock chip, and the battery cannot be measured. lcd7/BOARD.md has the wiring diagrams.
+//
+// Where every pin goes (schematic V1.2). None is free; GPIO 6 is the only one with nothing attached on the board.
+//   panel data  B3..B7 = 14 38 18 17 10, G2..G7 = 39 0 45 48 47 21, R3..R7 = 1 2 42 41 40
+//   panel sync  HSYNC 46, VSYNC 3, DE 5, PCLK 7
+//   I2C         SDA 8, SCL 9: GT911 (0x5D, INT 4), CH422G (0x24, 0x38) and the I2C header
+//   UART0       TX 43, RX 44: the UART1 socket or the UART2 header, by the switch
+//   not used    TF card 11 12 13, RS-485 TX 15 RX 16, CAN TX 20 RX 19 (or the USB socket), Sensor AD 6
+// GPIO 0 is also the BOOT button, so that cannot be read while the panel runs.
+//
 // The firmware's own board code (Touch349Board.cpp) runs here unchanged: Board.cpp compiles it with its hardware calls
 // renamed to the lcd7_* functions below, which stand in for the pins, panel and backlight of the 3.49 board. The I2C
 // chips are stood in for in Chips.cpp.

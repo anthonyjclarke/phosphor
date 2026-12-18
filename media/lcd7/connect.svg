@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6">
+  <title>Connecting it</title>
+  <desc>Component side of the board. The computer or charger connects to UART1. The slider is on the left at UART1. The optional battery connects positive to positive and negative to negative. Wi-Fi waves link the ESP32-S3 to the router.</desc>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#E8E4DA"/><stop offset="1" stop-color="#A9B0C0"/>
+    </linearGradient>
+    <linearGradient id="cell" x2="1" y2="0">
+      <stop stop-color="#A9B0C0"/><stop offset=".11" stop-color="#E8E4DA"/>
+      <stop offset=".82" stop-color="#D4D5D4"/><stop offset="1" stop-color="#9099AC"/>
+    </linearGradient>
+    <g id="button">
+      <rect x="-16" y="-12" width="32" height="24" rx="4" fill="url(#metal)"/>
+      <circle r="9" fill="#12141C"/><circle r="6" fill="#3A4256"/>
+    </g>
+    <g id="port">
+      <rect x="393" y="-23" width="30" height="46" rx="4" fill="currentColor"/>
+      <path d="M403 -22v44M416 -22v44" stroke="#12141C" opacity=".3"/>
+      <rect x="389" y="-20" width="11" height="40" rx="5" fill="#12141C" stroke="currentColor" stroke-width="3"/>
+      <path d="M394  -11v22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="760" rx="18" fill="#12141C"/>
+  <text x="32" y="54" font-size="28" font-weight="bold">Connecting it</text>
+  <path d="M250 45H1256" stroke="#3A4256"/>
+  <g fill="#1B1F2B" stroke="#3A4256">
+    <rect x="24" y="88" width="296" height="228" rx="18"/>
+    <rect x="24" y="385" width="296" height="235" rx="18"/>
+    <rect x="986" y="88" width="270" height="532" rx="18"/>
+    <rect x="24" y="654" width="1232" height="82" rx="18"/>
+  </g>
+
+  <!-- Computer -->
+  <rect x="88" y="112" width="168" height="101" rx="8" fill="#3A4256" stroke="#A9B0C0" stroke-width="2"/>
+  <rect x="95" y="119" width="154" height="87" rx="3" fill="#12141C"/>
+  <path d="M97 121h126l-83 83H97Z" fill="#202635"/>
+  <path d="M154 152l-11 11 11 11m36-22 11 11-11 11m-13-28-10 34" stroke="#FFB54A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M69 210H275V217Q272 225 261 225H83Q72 225 69 217Z" fill="url(#metal)"/>
+  <path d="M149 210h46l-5 5h-36Z" fill="#3A4256"/>
+  <rect x="257" y="212" width="20" height="8" rx="4" fill="#12141C"/>
+  <g text-anchor="middle">
+    <text x="172" y="263" font-size="20" font-weight="bold">Computer</text>
+    <text x="172" y="288" fill="#A9B0C0">(first time and updates)</text>
+  </g>
+
+  <!-- Charger -->
+  <path d="M89 458h49m-49 41h49" stroke="#A9B0C0" stroke-width="11" stroke-linecap="round"/>
+  <rect x="121" y="432" width="116" height="94" rx="16" fill="#E8E4DA"/>
+  <rect x="201" y="432" width="39" height="94" rx="15" fill="url(#metal)"/>
+  <rect x="213" y="460" width="16" height="38" rx="7" fill="#12141C"/>
+  <path d="M168 455l-19 27h13l-5 21 22-30h-14Z" fill="#3A4256"/>
+  <g text-anchor="middle">
+    <text x="172" y="567" font-size="20" font-weight="bold">5 V USB charger</text>
+    <text x="172" y="592" fill="#A9B0C0">(afterwards)</text>
+  </g>
+  <text x="172" y="357" text-anchor="middle" fill="#FFB54A" font-size="18" font-weight="bold">one of the two</text>
+
+  <!-- Back of board. Original coordinates mapped at 0.42 px per unit. -->
+  <rect x="394" y="103" width="540" height="372" rx="14" fill="#123C33" stroke="#2E7D6B" stroke-width="3"/>
+  <g fill="none" stroke="#2E7D6B" stroke-width="2" opacity=".52">
+    <path d="M410 122h96l56 56h140l51-51h100m-443 4h92l56 56h148l51-51h96"/>
+    <path d="M410 140h88l56 56h156l51-51h92m-443 4h84l56 56h164l51-51h88"/>
+    <path d="M502 357h23l88-88h142l54 54h68m-375 43h27l88-88h134l54 54h72m-375 43h31l88-88h126l54 54h76"/>
+    <path d="M501 390h40l69-69h69m-178 78h44l69-69h65m-178 78h48l69-69h61"/>
+    <path d="M529 458h55l22-22v-37l28-28h90m-195 78h51l17-17v-37l33-33h94"/>
+    <path d="M917 119v135l-34 34h-48l-44-44H621m287-125v131l-29 29h-40l-44-44H621"/>
+    <path d="M792 455h112l12-12v-64m-124 67h108l7-7v-60"/>
+  </g>
+  <g fill="#2E7D6B">
+    <circle cx="853" cy="127" r="4"/><circle cx="853" cy="136" r="4"/><circle cx="853" cy="145" r="4"/><circle cx="853" cy="154" r="4"/>
+    <circle cx="679" cy="321" r="4"/><circle cx="679" cy="330" r="4"/><circle cx="679" cy="339" r="4"/>
+    <circle cx="621" cy="244" r="4"/><circle cx="621" cy="235" r="4"/>
+    <circle cx="724" cy="371" r="4"/><circle cx="724" cy="362" r="4"/>
+  </g>
+  <use href="#port" y="216" color="#E8E4DA"/>
+  <text x="439" y="223" font-size="20" font-weight="bold" fill="#FFB54A">UART1</text>
+  <use href="#port" y="293" color="#8B93A7"/>
+  <g fill="#A9B0C0">
+    <text x="439" y="289" font-weight="bold">USB</text>
+    <text x="439" y="310">not needed</text>
+  </g>
+
+  <!-- Both cable options terminate at the same contact. -->
+  <g fill="none" stroke="#FFB54A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 216H394"/>
+    <path d="M221 479H338Q352 479 352 465V244Q352 232 364 232H386Q394 232 394 224V216" stroke-dasharray="10 10" stroke-dashoffset="7"/>
+  </g>
+  <g fill="#FFB54A">
+    <rect x="270" y="209" width="24" height="14" rx="4"/>
+    <rect x="220" y="472" width="28" height="14" rx="4"/>
+    <circle cx="394" cy="216" r="5"/>
+  </g>
+
+  <!-- Module and antenna -->
+  <rect x="406" y="345" width="92" height="130" rx="4" fill="#111821" stroke="#2E7D6B"/>
+  <path d="M409 352v81m86-81v81" stroke="#C5A770" stroke-width="6" stroke-dasharray="5 4"/>
+  <rect x="413" y="351" width="78" height="82" rx="4" fill="url(#metal)"/>
+  <circle cx="422" cy="360" r="3" fill="#8B93A7"/>
+  <text x="452" y="398" text-anchor="middle" fill="#12141C" font-weight="bold" textLength="72" lengthAdjust="spacingAndGlyphs">ESP32-S3</text>
+  <path d="M417 465v-20h11v17h12v-17h12v17h12v-17h12v17h11v-20" fill="none" stroke="#C5A770" stroke-width="3"/>
+
+  <use href="#button" x="639" y="462"/>
+  <use href="#button" x="695" y="462"/>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="635" y="503">RESET</text>
+    <text x="695" y="503">BOOT</text>
+    <text x="750" y="432">UART1 / UART2</text>
+  </g>
+  <rect x="726" y="448" width="47" height="20" rx="4" fill="#E8E4DA"/>
+  <rect x="729" y="451" width="41" height="14" rx="2" fill="#12141C"/>
+  <rect x="730" y="450" width="19" height="16" rx="2" fill="#FFB54A"/>
+  <path d="M736 454v8m6-8v8" stroke="#65451B" stroke-width="2"/>
+  <path d="M739 467v20q0 10 10 10h6" stroke="#FFB54A" stroke-width="2" fill="none"/>
+  <text x="764" y="503" fill="#FFB54A" font-weight="bold" font-size="18">Switch on UART1</text>
+
+  <!-- Router -->
+  <g fill="none" stroke="#5AB0FF" stroke-width="5" stroke-linecap="round">
+    <path d="M419 505Q452 479 485 505M430 517Q452 499 474 517M441 529Q452 520 463 529"/>
+  </g>
+  <circle cx="452" cy="539" r="3.5" fill="#5AB0FF"/>
+  <path d="M403 575v-38m98 38v-38" stroke="#A9B0C0" stroke-width="6" stroke-linecap="round"/>
+  <rect x="390" y="566" width="124" height="34" rx="9" fill="url(#metal)"/>
+  <rect x="398" y="578" width="108" height="15" rx="5" fill="#1B1F2B"/>
+  <g fill="#7BE08A"><circle cx="410" cy="585.5" r="3"/><circle cx="421" cy="585.5" r="3"/><circle cx="432" cy="585.5" r="3"/></g>
+  <text x="534" y="590" font-weight="bold" font-size="20">Wi-Fi 2.4 GHz</text>
+
+  <!-- Optional cell and polarized connector -->
+  <g text-anchor="middle">
+    <text x="1121" y="131" font-size="16" font-weight="bold">Optional: 3.7 V Li battery</text>
+    <text x="1121" y="160" fill="#A9B0C0">one cell, under 2000 mAh</text>
+  </g>
+  <rect x="1041" y="198" width="160" height="192" rx="8" fill="url(#cell)"/>
+  <rect x="1049" y="206" width="144" height="176" rx="10" fill="none" stroke="#8B93A7"/>
+  <path d="M1041 230v-24q0-8 8-8h144q8 0 8 8v24Z" fill="#FFB54A"/>
+  <path d="M1048 209h146m-146 9h146" stroke="#12141C" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M1129 251l-34 49h22l-8 35 37-53h-23Z" fill="#8B93A7"/>
+  <rect x="879" y="313" width="38" height="42" rx="4" fill="#E8E4DA"/>
+  <rect x="899" y="316" width="20" height="36" rx="3" fill="#A9B0C0"/>
+  <rect x="1032" y="314" width="17" height="40" rx="3" fill="#3A4256"/>
+  <g font-size="16" font-weight="bold" fill="#12141C" text-anchor="middle">
+    <text x="889" y="330">+</text><text x="889" y="350">-</text>
+    <text x="1065" y="330">+</text><text x="1065" y="350">-</text>
+  </g>
+  <g stroke="#12141C" stroke-width="2">
+    <circle cx="911" cy="324" r="6" fill="#FF5C5C"/><circle cx="1040" cy="324" r="6" fill="#FF5C5C"/>
+    <circle cx="911" cy="344" r="6" fill="#8B93A7"/><circle cx="1040" cy="344" r="6" fill="#8B93A7"/>
+  </g>
+  <path d="M1040 324H911" stroke="#FF5C5C" stroke-width="5"/>
+  <path d="M1040 344H911" stroke="#8B93A7" stroke-width="5"/>
+  <path d="M915 354q10 0 10 10v52q0 10 10 10h88" stroke="#A9B0C0" stroke-width="1.5" fill="none"/>
+  <text x="1034" y="432" font-weight="bold" font-size="18">PH2.0 plug</text>
+  <path d="M1008 465h226" stroke="#3A4256"/>
+  <text text-anchor="middle" font-size="18" fill="#FFB54A" font-weight="bold">
+    <tspan x="1121" y="511">Check + and - first:</tspan>
+    <tspan x="1121" y="540">plugs are not all</tspan>
+    <tspan x="1121" y="569">wired alike</tspan>
+  </text>
+
+  <!-- Setup sequence -->
+  <path d="M357 671v48m370-48v48" stroke="#3A4256"/>
+  <g fill="#FFB54A">
+    <circle cx="68" cy="695" r="20"/><circle cx="398" cy="695" r="20"/><circle cx="768" cy="695" r="20"/>
+  </g>
+  <g font-weight="bold" font-size="18">
+    <g text-anchor="middle" fill="#12141C">
+      <text x="68" y="701">1</text><text x="398" y="701">2</text><text x="768" y="701">3</text>
+    </g>
+    <text x="104" y="701">Data cable in UART1</text>
+    <text x="434" y="701">Flash from the computer</text>
+    <text x="804" y="701">Join Phosphor-Setup-XXXX with your phone</text>
+  </g>
+</svg>

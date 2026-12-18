@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1000" viewBox="0 0 1280 1000" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6">
+  <title>The back of the board</title>
+  <desc>Component side of the board with sixteen numbered callouts. The USB-C sockets are on the left, the sensor and bus headers on the right, and the buttons, switch and termination jumpers along the bottom.</desc>
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#F2EFE6"/><stop offset=".12" stop-color="#A9B0C0"/><stop offset=".46" stop-color="#DBDFE1"/><stop offset=".85" stop-color="#B4BAC5"/><stop offset="1" stop-color="#858FA2"/>
+    </linearGradient>
+    <linearGradient id="shield" x2="1" y2="1">
+      <stop stop-color="#A9B0C0"/><stop offset=".5" stop-color="#E8E4DA"/><stop offset="1" stop-color="#9FA9B6"/>
+    </linearGradient>
+    <g id="hole">
+      <circle r="23" fill="#D3AF69" stroke="#092922" stroke-width="3"/>
+      <circle r="17" fill="#12141C" stroke="#F0D49A" stroke-width="2"/>
+      <path d="M-14 2A14 14 0 0 1 12-7" fill="none" stroke="#3A4256" stroke-width="2"/>
+    </g>
+    <g id="usb">
+      <path d="M4 5H47V17H40V52H47V64H4Z" fill="#C7A567"/>
+      <rect width="43" height="69" rx="5" fill="url(#steel)" stroke="#092922" stroke-width="2"/>
+      <rect x="-2" y="1" width="9" height="67" rx="4" fill="#E8E4DA" stroke="#788395"/>
+      <path d="M2 8V61" stroke="#1B1F2B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M15 13H25M15 56H25" stroke="#596476" stroke-width="5" stroke-linecap="round"/>
+      <path d="M34 6V63" stroke="#838E9F"/>
+    </g>
+    <g id="pin">
+      <rect x="-8" y="-7" width="16" height="14" rx="3" fill="#343B46"/>
+      <circle r="4.5" fill="currentColor"/>
+    </g>
+    <g id="button">
+      <rect x="-25" y="-18" width="50" height="36" rx="4" fill="url(#steel)" stroke="#092922" stroke-width="2"/>
+      <path d="M-19-12H-14M14-12H19M-19 12H-14M14 12H19" stroke="#596476" stroke-width="4"/>
+      <circle r="12" fill="#12141C" stroke="#596476" stroke-width="2"/>
+      <circle r="8" fill="#313745"/>
+    </g>
+    <g id="jumper">
+      <rect width="60" height="89" rx="5" fill="#0B2926" stroke="#2E7D6B"/>
+      <rect x="5" y="7" width="50" height="75" rx="3" fill="#1B1F2B"/>
+      <path d="M14 33V82M30 33V82M46 33V82" stroke="#D3AF69" stroke-width="7" stroke-dasharray="9 15"/>
+      <path d="M9 48H51M9 72H51" stroke="#3A4256" stroke-width="2"/>
+    </g>
+    <g id="led">
+      <rect width="26" height="10" x="-13" y="-5" rx="2" fill="#E8E4DA"/>
+      <rect width="14" height="10" x="-7" y="-5" fill="#B9B591"/>
+      <path d="M-4 0H4" stroke="#E8E4DA" stroke-width="3"/>
+    </g>
+    <circle id="badge" r="15" fill="#FFB54A" stroke="#12141C" stroke-width="2"/>
+  </defs>
+  <rect width="1280" height="1000" rx="18" fill="#12141C"/>
+  <path d="M38 34V65" stroke="#FFB54A" stroke-width="5" stroke-linecap="round"/>
+  <text x="57" y="59" font-size="28" font-weight="bold">The back of the board</text>
+  <path d="M420 49H1244" stroke="#3A4256"/>
+  <g fill="#1B1F2B" stroke="#3A4256">
+    <rect x="254" y="99" width="266" height="56" rx="12"/>
+    <rect x="646" y="99" width="266" height="56" rx="12"/>
+    <rect x="14" y="210" width="204" height="504" rx="14"/>
+    <rect x="1084" y="215" width="182" height="477" rx="14"/>
+    <rect x="356" y="837" width="144" height="82" rx="12"/>
+    <rect x="518" y="837" width="144" height="82" rx="12"/>
+    <rect x="680" y="837" width="242" height="82" rx="12"/>
+    <rect x="940" y="837" width="302" height="82" rx="12"/>
+    <path d="M30 309H202M30 419H202M30 537H202M1100 307H1250M1100 368H1250M1100 433H1250M1100 499H1250M1100 577H1250" fill="none"/>
+  </g>
+  <!-- Board origin (11,18) maps to (240,190). -->
+  <rect x="240" y="190" width="822.4" height="566.4" rx="12" fill="#123C33" stroke="#2E7D6B" stroke-width="3"/>
+  <g fill="none" stroke="#2E7D6B" stroke-width="1.5">
+    <rect x="435" y="410" width="42" height="102" rx="3"/>
+    <rect x="524" y="535" width="274" height="68" rx="4"/>
+    <rect x="653" y="274" width="77" height="60" rx="4"/>
+    <path d="M250 756V552H406V756M323 190V305H451V190M881 756V658H1046V756"/>
+  </g>
+  <use xlink:href="#hole" x="493" y="227"/>
+  <use xlink:href="#hole" x="942" y="227"/>
+  <use xlink:href="#hole" x="493" y="607"/>
+  <use xlink:href="#hole" x="942" y="607"/>
+  <!-- UART2 and USB-C sockets -->
+  <rect x="246" y="222" width="40" height="78" rx="4" fill="#E8E4DA"/>
+  <path d="M249 227V295" stroke="#B2ADA3" stroke-width="3"/>
+  <use xlink:href="#pin" x="258" y="232" color="#FF5C5C"/>
+  <use xlink:href="#pin" x="258" y="251" color="#8B93A7"/>
+  <use xlink:href="#pin" x="258" y="271" color="#5AB0FF"/>
+  <use xlink:href="#pin" x="258" y="290" color="#7BE08A"/>
+  <g>
+    <text x="292" y="237">3V3</text><text x="292" y="256">GND</text>
+    <text x="292" y="276">RXD</text><text x="292" y="295">TXD</text>
+  </g>
+  <use xlink:href="#usb" x="241" y="328"/>
+  <use xlink:href="#usb" x="241" y="445"/>
+  <text x="308" y="368">UART1</text><text x="308" y="485">USB</text>
+  <!-- TF card slot -->
+  <rect x="330" y="190" width="113" height="108" rx="4" fill="url(#steel)" stroke="#092922" stroke-width="2"/>
+  <path d="M338 194H435" stroke="#1B1F2B" stroke-width="7"/>
+  <path d="M342 207V282H431V207M352 216H421V264H352Z" fill="none" stroke="#828E9F" stroke-width="2"/>
+  <path d="M362 225V248M411 225V248" stroke="#596476" stroke-width="5" stroke-linecap="round"/>
+  <path d="M351 290H425" stroke="#815F30" stroke-width="8" stroke-dasharray="5 4"/>
+  <!-- Module and antenna -->
+  <rect x="259" y="559" width="140" height="197" rx="3" fill="#102A29" stroke="#092922" stroke-width="2"/>
+  <path d="M262 568V709M396 568V709M270 562H389" stroke="#D3AF69" stroke-width="7" stroke-dasharray="5 5"/>
+  <rect x="271" y="571" width="116" height="134" rx="6" fill="url(#shield)" stroke="#788395" stroke-width="2"/>
+  <rect x="277" y="577" width="104" height="122" rx="4" fill="none" stroke="#8994A3"/>
+  <circle cx="287" cy="587" r="3" fill="#596476"/>
+  <path d="M276 711V746H293V720H310V746H327V720H344V746H361V720H380V745" stroke="#D3AF69" stroke-width="5" fill="none"/>
+  <!-- Touch, voltage selector and display -->
+  <rect x="660" y="281" width="63" height="46" rx="3" fill="#E8E4DA"/>
+  <path d="M667 289H717" stroke="#B18E51" stroke-width="9" stroke-dasharray="3 3"/>
+  <rect x="663" y="305" width="57" height="17" rx="2" fill="#292E39"/>
+  <text x="692" y="356" text-anchor="middle">Touch</text>
+  <rect x="758" y="263" width="42" height="42" rx="4" fill="#1B1F2B" stroke="#092922" stroke-width="2"/>
+  <path d="M763 292H798" stroke="#D3AF69" stroke-width="8" stroke-dasharray="8 5"/>
+  <text x="779" y="328" text-anchor="middle">I2C 3V3 5V</text>
+  <rect x="532" y="543" width="258" height="52" rx="4" fill="#E8E4DA"/>
+  <path d="M541 553H782" stroke="#B18E51" stroke-width="13" stroke-dasharray="3 3"/>
+  <rect x="538" y="570" width="246" height="19" rx="2" fill="#292E39"/>
+  <path d="M545 575H777" stroke="#596476" stroke-width="2"/>
+  <text x="661" y="626" text-anchor="middle">Display</text>
+  <path d="M438 427V498M474 427V498" stroke="#C9CDD2" stroke-width="10" stroke-dasharray="4 4"/>
+  <rect x="442" y="422" width="28" height="78" rx="3" fill="#161A23" stroke="#092922" stroke-width="2"/>
+  <circle cx="449" cy="430" r="3" fill="#596476"/>
+  <text x="490" y="466">CH422G</text>
+  <!-- Right-side headers -->
+  <g fill="#E8E4DA">
+    <rect x="1018" y="267" width="34" height="46" rx="3"/>
+    <rect x="1018" y="328" width="34" height="36" rx="3"/>
+    <rect x="1018" y="372" width="34" height="75" rx="3"/>
+    <rect x="1018" y="455" width="34" height="35" rx="3"/>
+    <rect x="980" y="509" width="57" height="63" rx="5"/>
+  </g>
+  <use xlink:href="#pin" x="1029" y="275" color="#5AB0FF"/>
+  <use xlink:href="#pin" x="1029" y="290" color="#8B93A7"/>
+  <use xlink:href="#pin" x="1029" y="305" color="#FF5C5C"/>
+  <use xlink:href="#pin" x="1029" y="337" color="#5AB0FF"/>
+  <use xlink:href="#pin" x="1029" y="355" color="#7BE08A"/>
+  <use xlink:href="#pin" x="1029" y="382" color="#5AB0FF"/>
+  <use xlink:href="#pin" x="1029" y="400" color="#7BE08A"/>
+  <use xlink:href="#pin" x="1029" y="419" color="#8B93A7"/>
+  <use xlink:href="#pin" x="1029" y="437" color="#FF5C5C"/>
+  <use xlink:href="#pin" x="1029" y="464" color="#5AB0FF"/>
+  <use xlink:href="#pin" x="1029" y="481" color="#7BE08A"/>
+  <path d="M1014 515V566" stroke="#B2ADA3" stroke-width="5"/>
+  <use xlink:href="#pin" x="997" y="526" color="#FF5C5C"/>
+  <use xlink:href="#pin" x="997" y="555" color="#8B93A7"/>
+  <use xlink:href="#led" x="1040" y="596"/>
+  <use xlink:href="#led" x="1040" y="612"/>
+  <use xlink:href="#led" x="1040" y="629"/>
+  <g text-anchor="end">
+    <text x="1009" y="278">AD</text><text x="1009" y="295">GND</text><text x="1009" y="312">3V3</text>
+    <text x="1009" y="342">H</text><text x="1009" y="360">L</text>
+    <text x="1009" y="387">SCL</text><text x="1009" y="405">SDA</text>
+    <text x="1009" y="424">GND</text><text x="1009" y="442">VCC</text>
+    <text x="1009" y="469">B</text><text x="1009" y="486">A</text>
+    <text x="970" y="531">+</text><text x="970" y="560">-</text>
+    <text x="945" y="295">Sensor AD</text><text x="945" y="351">CAN</text>
+    <text x="945" y="415">I2C</text><text x="945" y="478">RS-485</text>
+  </g>
+  <!-- Controls -->
+  <use xlink:href="#button" x="613" y="738"/>
+  <use xlink:href="#button" x="699" y="738"/>
+  <rect x="746" y="716" width="71" height="29" rx="3" fill="url(#steel)" stroke="#092922" stroke-width="2"/>
+  <rect x="752" y="721" width="59" height="19" rx="3" fill="#12141C"/>
+  <path d="M759 725V736M764 725V736M769 725V736M794 725V736M799 725V736M804 725V736" stroke="#596476" stroke-width="3"/>
+  <text x="782" y="701" text-anchor="middle">UART1 / UART2</text>
+  <use xlink:href="#jumper" x="888" y="665"/>
+  <use xlink:href="#jumper" x="979" y="665"/>
+  <g text-anchor="middle">
+    <rect x="873" y="668" width="86" height="25" rx="4" fill="#0B2926"/><rect x="965" y="668" width="86" height="25" rx="4" fill="#0B2926"/>
+    <text x="916" y="686">120R / NC</text><text x="1008" y="686">120R / NC</text>
+    <text x="915" y="650">RS-485</text><text x="1010" y="650">CAN</text>
+  </g>
+  <!-- Mechanical callout leaders -->
+  <g fill="none" stroke="#FFB54A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M387 155V207M779 155V269"/>
+    <path d="M218 258H230V207H268V209M218 362H266M218 479H266M218 629H278"/>
+    <path d="M1084 261H1076V290H1052M1084 346H1052M1084 409H1052M1084 473H1052M1084 541H1034"/>
+    <path d="M1084 612H1059"/>
+    <path d="M613 738V773L428 812V837M699 738V780L590 814V837M782 731V782L801 814V837"/>
+    <path d="M930 747V767H998V747M964 767V786L1091 815V837"/>
+  </g>
+  <g>
+    <use xlink:href="#badge" x="266" y="362"/>
+    <use xlink:href="#badge" x="266" y="479"/>
+    <use xlink:href="#badge" x="268" y="209"/>
+    <use xlink:href="#badge" x="387" y="217"/>
+    <use xlink:href="#badge" x="282" y="629"/>
+    <use xlink:href="#badge" x="779" y="269"/>
+    <use xlink:href="#badge" x="1053" y="290"/>
+    <use xlink:href="#badge" x="1053" y="346"/>
+    <use xlink:href="#badge" x="1053" y="409"/>
+    <use xlink:href="#badge" x="1053" y="473"/>
+    <use xlink:href="#badge" x="1034" y="541"/>
+    <use xlink:href="#badge" x="1059" y="612"/>
+    <use xlink:href="#badge" x="613" y="738"/>
+    <use xlink:href="#badge" x="699" y="738"/>
+    <use xlink:href="#badge" x="782" y="731"/>
+    <use xlink:href="#badge" x="964" y="755"/>
+  </g>
+  <g fill="#12141C" font-weight="bold" text-anchor="middle">
+    <text x="266" y="368">1</text><text x="266" y="485">2</text>
+    <text x="268" y="215">3</text><text x="387" y="223">4</text>
+    <text x="282" y="635">5</text><text x="779" y="275">6</text>
+    <text x="1053" y="296">7</text><text x="1053" y="352">8</text>
+    <text x="1053" y="415">9</text><text x="1053" y="479">10</text>
+    <text x="1034" y="547">11</text><text x="1059" y="618">12</text>
+    <text x="613" y="744">13</text><text x="699" y="744">14</text>
+    <text x="782" y="737">15</text><text x="964" y="761">16</text>
+  </g>
+  <g font-weight="bold">
+    <g text-anchor="middle" font-size="18">
+      <text x="387" y="133">TF card slot</text>
+      <text x="779" y="133">I2C voltage jumper</text>
+      <text x="428" y="884">RESET</text>
+      <text x="590" y="884">BOOT</text>
+      <text x="801" y="884">UART1 / UART2 switch</text>
+      <text x="1091" y="884">RS-485 and CAN 120R jumpers</text>
+    </g>
+    <text x="29" y="264">UART2 header</text>
+    <text x="29" y="343">UART1 USB-C:</text>
+    <text x="29" y="451">USB USB-C:</text>
+    <text x="29" y="613">ESP32-S3 module,</text>
+    <text x="1097" y="267">Sensor AD header</text>
+    <text x="1097" y="352">CAN header</text>
+    <text x="1097" y="415">I2C header</text>
+    <text x="1097" y="479">RS-485 header</text>
+    <text x="1097" y="533">Battery socket,</text>
+    <text x="1097" y="612">LEDs:</text>
+  </g>
+  <g fill="#A9B0C0">
+    <text x="29" y="368">flashing, log,</text>
+    <text x="29" y="390">power, charging</text>
+    <text x="29" y="476">the ESP32-S3's</text>
+    <text x="29" y="498">own USB, power</text>
+    <text x="29" y="638">antenna at the</text>
+    <text x="29" y="660">edge</text>
+    <text x="1097" y="556">3.7 V</text>
+    <text x="1097" y="636">DONE, CHARGE,</text>
+    <text x="1097" y="658">POWER</text>
+  </g>
+</svg>

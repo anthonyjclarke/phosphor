@@ -123,7 +123,10 @@ void Rtc_GetTime(rtcTimeStruct_t *out)
   *out = { t.tm_year + 1900, t.tm_mon + 1, t.tm_mday, t.tm_hour, t.tm_min, t.tm_sec, t.tm_wday };
 }
 
-// ---------- battery: none, always on the cable ----------
+// ---------- battery ----------
+
+// The board has a battery socket and a charger, but its voltage goes to a test point and not to a pin, so there is nothing
+// to read: always full and on the cable.
 
 void Adc_PortInit(float) {}
 void Adc_Update(void) {}

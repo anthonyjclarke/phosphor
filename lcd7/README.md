@@ -4,6 +4,8 @@ The firmware, running on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). As in th
 are compiled unchanged and only the hardware under them is replaced. The 640×172 picture is shown pixel for pixel, with
 buttons and a tilt slider under it.
 
+New to the board? [BOARD.md](BOARD.md) has its specifications, how to connect it, wiring diagrams and all the pins.
+
 ![The whole 7" display: the picture in the middle, the buttons and the tilt slider under it](../media/lcd7/display.webp)
 
 ---
