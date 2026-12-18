@@ -182,7 +182,8 @@ and open `http://localhost:8349`; [sim/README.md](sim/README.md) has what it nee
 
 `lcd7/` runs the same sources on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). The picture keeps its 640×172 pixels.
 Under it are buttons for what that board lacks: screen, light, knock, shake and tilt. There is no sound, so the radio
-does not play and an alarm only blinks.
+does not play and an alarm only blinks; [the board guide](lcd7/BOARD.md#adding-what-it-lacks) shows how to wire up a speaker.
+Phosphor does not use one there yet.
 
 It has a fifth look, **PANEL RAW**, with backgrounds in the panel's full resolution and colors:
 

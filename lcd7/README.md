@@ -151,6 +151,9 @@ Each picture takes 215 KB, and the asset partition is now 82% full: there is roo
 
 ### Differences from the 3.49 board
 
+The missing parts can be added: [BOARD.md](BOARD.md#adding-what-it-lacks) says which to buy and how to wire them. Phosphor does
+not use them yet.
+
 - **Brightness** darkens the pixels, because the backlight is only on or off. A new level shows with the next picture.
 - **Sound:** there is no speaker. Every radio station reports a failure, and an alarm only blinks.
 - **Motion:** there is no sensor. The controls feed made-up samples to the firmware's own knock and shake detection, which

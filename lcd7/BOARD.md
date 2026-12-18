@@ -29,7 +29,7 @@ headers are described from the documents and have not been tried.
 | Size             | 192.96 × 110.76 mm with the touch glass       |
 | Temperature      | 0–65 °C                                       |
 
-It has no speaker, microphone, motion sensor or clock chip. The README says what Phosphor does instead.
+It has no speaker, microphone, motion sensor or clock chip: see [Adding what it lacks](#adding-what-it-lacks).
 
 ---
 
@@ -61,8 +61,8 @@ Optional; it keeps the board running without a cable. Use a single 3.7 V lithium
 > socket before you plug it in. Reversed, it can destroy the board.
 
 Going by the schematic, it charges only from the UART1 socket: the USB socket powers the board but not the charger. The
-CHARGE light is on while it charges, DONE when it is full. The processor has no way to measure the battery, which is why
-Phosphor always shows it as full.
+CHARGE light is on while it charges, DONE when it is full. The processor has no way to measure the battery, so Phosphor
+always shows it as full; [one wire](#battery-level) can change that.
 
 ---
 
@@ -100,7 +100,8 @@ The small trimmer marked VCOM sets a display voltage. Leave it alone.
 
 ![I2C, Sensor AD, UART2, RS-485 and CAN, each wired to a device](../media/lcd7/wiring.svg)
 
-Phosphor uses none of these, so nothing you connect will show on its pages: they are for your own code. Unplug the
+Phosphor uses none of these yet, so nothing you connect will show on its pages: they are for your own code, and for the
+parts in the next section. Unplug the
 power, battery included, before wiring. The colors are the drawing's; a ready-made cable may have others.
 
 | Header    | Pins, top to bottom   | GPIO                                  |
@@ -120,6 +121,92 @@ power, battery included, before wiring. The colors are the drawing's; a ready-ma
 - **CAN** shares its two pins with the USB socket. The expander's EXIO5 chooses: high for CAN, low for USB. Phosphor sets
   it high, so while it runs the USB socket gives power but no data.
 - **120R jumpers:** the resistor belongs at the two ends of a line. Move the jumper to NC on every board in between.
+
+---
+
+## Adding what it lacks
+
+![Where the sound, motion, clock and battery parts connect](../media/lcd7/add-map.svg)
+
+Phosphor was written for a board with more on it. This is what is missing here, and what can be done about it:
+
+| On the 3.49 board        | Here, without it                       | Part to add              |
+|:-------------------------|:---------------------------------------|:-------------------------|
+| Sound chip and speaker   | No radio, beeps or alarm sound         | I2S amplifier, speaker   |
+| Motion sensor            | KNOCK, SHAKE and TILT on the glass     | QMI8658 module           |
+| Clock chip               | Wrong time until the network is up     | PCF85063A, coin cell     |
+| Battery measurement      | Always shown as full                   | One soldered wire        |
+| PWR and BOOT on the back | SCREEN and LIGHT on the glass          | Nothing                  |
+| Backlight that dims      | Pixels are darkened instead            | Nothing                  |
+| Battery power-off        | Unplug it                              | Switch in the red wire   |
+| Microphones              | Nothing: Phosphor has no code for them | Nothing                  |
+
+> [!IMPORTANT]
+> **The parts do nothing yet.** Phosphor's build for this board answers for the missing chips in software
+> (`lcd7/src/Services.cpp` and `Chips.cpp`) and has to be taught to use real ones. The wiring below was worked out from
+> the schematic and the makers' documents and has not been built.
+
+The amplifier, the sensor and the clock can be fitted on their own, in any order. Unplug USB and the battery first.
+
+### What to buy
+
+| Part                     | Example                                                                | Check when buying another    |
+|:-------------------------|:-----------------------------------------------------------------------|:-----------------------------|
+| Amplifier                | [Adafruit MAX98357A, 3006](https://www.adafruit.com/product/3006)      | MAX98357A, with 3.3 V input  |
+| Speaker                  | Any small one                                                          | 8 Ω, 1 W or more             |
+| Way into the card slot   | [SparkFun microSD Sniffer](https://www.sparkfun.com/products/9419)     | Brings out CLK, CMD and DAT0 |
+| Motion sensor            | [CIC QMI8658 breakout][qmi]                                            | QMI8658 at address 0x6B      |
+| Clock                    | [Soldered PCF85063A][rtc]                                              | PCF85063A, battery holder    |
+| Cables                   | 2.0 mm 4-pin plug to loose wires, for I2C and UART2                    | Pin order: see above         |
+
+[qmi]: https://www.analoglamb.com/products/cic-qmi8658-breakout-six-axis-imu-sensor-breakout
+[rtc]: https://thepihut.com/products/real-time-clock-rtc-pcf85063a-breakout
+
+Modules often come with loose pins, so expect a little soldering. Take the same two chips as the 3.49 board, the QMI8658
+and the PCF85063A: the firmware already has the code for them. The common MPU6050 and DS3231 would each need a driver.
+
+### Sound
+
+![TF card contacts and UART2 power to a MAX98357A amplifier and a speaker](../media/lcd7/add-sound.svg)
+
+An I2S amplifier needs three signals, and the display leaves no pin free. The TF card slot has exactly three, and
+Phosphor does not use a card. A sniffer goes into the slot like a card and brings its contacts out to pins.
+
+| Amplifier | Connect to                    | GPIO  |
+|:----------|:------------------------------|:------|
+| BCLK      | Card contact 5, CLK           | 12    |
+| LRC       | Card contact 3, CMD           | 11    |
+| DIN       | Card contact 7, DAT0          | 13    |
+| GND       | Card contact 6 and UART2 GND  | –     |
+| Vin       | UART2 3V3                     | –     |
+| GAIN, SD  | Leave open                    | –     |
+
+- Go by the contact numbers if the adapter is labelled differently. Leave the slot of the sniffer empty.
+- The speaker goes between **+** and **−** of the amplifier. Neither wire may touch ground.
+- At 3.3 V an 8 Ω speaker gets about 0.6 W, enough for a desk. That supply also feeds the processor, so do not use a 4 Ω
+  speaker, which draws twice as much.
+- For more volume the amplifier can run on 5 V (1.4 W): take Vin from VCC on the I2C header with its jumper on **5V**. Only
+  do this with **nothing else** on that header, as the jumper raises its signals to 5 V too.
+- Keep the three signal wires short, 10 cm or so.
+
+The other pins that reach a header are worse: GPIO 43 and 44 carry the log and flashing, 15 and 16 end in the RS-485 chip,
+and 19 and 20 are only two.
+
+### Motion and clock
+
+![Clock and motion modules side by side on the I2C header, the battery wire, and how the sensor sits](../media/lcd7/add-sensors.svg)
+
+Both modules share the four wires of the I2C header. Leave its jumper on **3V3**: the motion sensor takes 3.6 V at most.
+Their addresses, 0x51 and 0x6B, are free. Leave the modules' other pins open, and put a coin cell in the clock.
+
+The motion sensor must be fixed to the board or its case, with its X, Y and Z arrows as in the drawing: the chip faces the
+glass and Y points down. On loose wires it feels neither a knock nor the tilt.
+
+### Battery level
+
+Only useful with a battery. The test point **TP1**, in the middle of the right half of the board, carries a third of the
+battery's voltage, 1.4 V when full. Solder a thin wire from it to the **AD** pin of the Sensor AD header (GPIO 6). It is
+the same ratio as on the 3.49 board.
 
 ---
 
@@ -175,6 +262,8 @@ unplug it.
 - [Waveshare documentation](https://docs.waveshare.com/ESP32-S3-Touch-LCD-7) and [wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-7)
 - [Schematic V1.2 (PDF)](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-7/ESP32-S3-Touch-LCD-7-Sch.pdf), with the
   layout of the back on page 2
+- Add-on parts: [MAX98357A pins](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts),
+  [PCF85063A module](https://docs.soldered.com/pcf85063a/overview/), and the QMI8658 module's shop page above
 
 The wiki's table says 8 MB of flash; the rest of their pages say 16 MB, and so does the board this was written with. The
 drawings were made with an AI model from those pins (the prompts are in [art/wiring/](art/wiring)) and checked against

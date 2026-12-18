@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="900" viewBox="0 0 1280 900" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#F2EFE6">
+  <title>Motion, clock and battery level</title>
+  <desc>Back of the board. The I2C header supplies the clock and motion sensor with the jumper on 3V3. Dots mark connections and bridges mark crossings. TP1 connects to Sensor AD. Viewed from the front, X points left, Y down and Z out of the glass.</desc>
+  <defs>
+    <linearGradient id="metal" x2=".8" y2="1">
+      <stop stop-color="#929EA9"/><stop offset=".38" stop-color="#F1EFE4"/>
+      <stop offset=".72" stop-color="#BDC6CA"/><stop offset="1" stop-color="#808C99"/>
+    </linearGradient>
+    <g id="socket">
+      <rect x="-17" y="-14" width="34" height="28" rx="4" fill="#B8B6B0"/>
+      <rect x="-14" y="-11" width="28" height="22" rx="3" fill="#262C38"/>
+      <circle r="7" fill="#E8E4DA"/>
+    </g>
+    <g id="four">
+      <rect x="-24" y="-24" width="48" height="162" rx="6" fill="#E8E4DA"/>
+      <use xlink:href="#socket"/><use xlink:href="#socket" y="38"/>
+      <use xlink:href="#socket" y="76"/><use xlink:href="#socket" y="114"/>
+    </g>
+    <g id="hole">
+      <circle r="10" fill="#70998C"/><circle r="6" fill="#12141C"/>
+    </g>
+    <g id="module">
+      <rect width="496" height="178" rx="15" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+      <path d="M105 14V164 M129 146H234L258 122H297 M129 155H239L263 131H297" fill="none" stroke="#235E50" stroke-width="2"/>
+      <use xlink:href="#hole" x="472" y="24"/>
+      <use xlink:href="#four" x="34" y="32"/>
+      <g font-weight="bold">
+        <text x="65" y="38">SCL</text>
+        <text x="65" y="76">SDA</text>
+        <text x="65" y="114">GND</text>
+      </g>
+    </g>
+    <g id="post">
+      <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#101B21" stroke="#517569"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#DDC38F"/>
+    </g>
+    <path id="blue" d="M692 184V212a10 10 0 0 1 0 20V250a10 10 0 0 1 0 20V288a10 10 0 0 1 0 20V370q0 12 12 12H754"/>
+    <path id="green" d="M634 222V250a10 10 0 0 1 0 20V288a10 10 0 0 1 0 20V408q0 12 12 12H754"/>
+    <path id="grey" d="M576 260V288a10 10 0 0 1 0 20V446q0 12 12 12H754"/>
+    <path id="legs" d="M-21 -30V-39M-7 -30V-39M7 -30V-39M21 -30V-39" stroke="#C4CBC5" stroke-width="7"/>
+  </defs>
+  <rect width="1280" height="900" rx="18" fill="#12141C"/>
+  <g fill="#1B1F2B" stroke="#3A4256" stroke-width="1.5">
+    <rect x="32" y="78" width="1216" height="477" rx="18"/>
+    <rect x="32" y="575" width="1216" height="301" rx="18"/>
+    <path d="M751 599V852"/>
+  </g>
+  <rect x="34" y="25" width="6" height="31" rx="3" fill="#FFB54A"/>
+  <g font-size="28" font-weight="bold">
+    <text x="55" y="50">Motion, clock and battery level</text>
+    <text x="64" y="122">Motion and clock, on the I2C header</text>
+    <text x="64" y="620">Battery level, one wire</text>
+    <text x="999" y="620" text-anchor="middle">How the motion sensor sits</text>
+  </g>
+  <!-- Component side -->
+  <rect x="64" y="152" width="382" height="376" rx="16" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+  <use xlink:href="#hole" x="89" y="177"/>
+  <use xlink:href="#hole" x="421" y="503"/>
+  <path d="M86 343H424 M168 173V316" stroke="#2E7D6B" stroke-width="1.5"/>
+  <text x="116" y="249" font-weight="bold" font-size="24" text-anchor="middle">I2C</text>
+  <use xlink:href="#four" x="405" y="184"/>
+  <g font-weight="bold" text-anchor="end">
+    <text x="363" y="190">SCL</text><text x="363" y="228">SDA</text>
+    <text x="363" y="266">GND</text><text x="363" y="304">VCC</text>
+  </g>
+  <g fill="#A9B0C0">
+    <text x="194" y="190">GPIO 9</text><text x="194" y="228">GPIO 8</text>
+  </g>
+  <text x="110" y="407" font-size="21" font-weight="bold">I2C</text>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="231" y="378">3V3</text><text x="343" y="378">5V</text>
+    <text x="255" y="486" font-size="21" fill="#FFB54A">Jumper on 3V3</text>
+  </g>
+  <rect x="207" y="390" width="160" height="48" rx="6" fill="#0C2423"/>
+  <use xlink:href="#post" x="343" y="414"/>
+  <rect x="211" y="394" width="96" height="40" rx="6" fill="#FFB54A"/>
+  <path d="M224 405H294M224 414H294M224 423H294" stroke="#B77021" stroke-width="3" stroke-linecap="round"/>
+  <!-- Modules -->
+  <use xlink:href="#module" x="720" y="152"/>
+  <use xlink:href="#module" x="720" y="350"/>
+  <g font-weight="bold">
+    <text x="785" y="304">VCC</text><text x="785" y="502">VDD</text>
+    <g font-size="28">
+      <text x="842" y="202">PCF85063A clock</text>
+      <text x="842" y="413">QMI8658 motion sensor</text>
+    </g>
+  </g>
+  <g fill="#A9B0C0">
+    <text x="842" y="239">address 0x51</text>
+    <text x="842" y="447">address 0x6B</text>
+  </g>
+  <g transform="translate(1139 267)">
+    <circle r="52" fill="#102824"/><circle r="47" fill="url(#metal)" stroke="#E8E4DA" stroke-width="2"/>
+    <circle r="41" fill="none" stroke="#8D989F"/>
+    <path d="M-52 -13H-35V13H-52M52 -13H35V13H52" fill="#E8E4DA" stroke="#747F86" stroke-width="2"/>
+  </g>
+  <g transform="translate(1139 470)">
+    <use xlink:href="#legs"/><use xlink:href="#legs" transform="rotate(90)"/>
+    <use xlink:href="#legs" transform="rotate(180)"/><use xlink:href="#legs" transform="rotate(270)"/>
+    <rect x="-31" y="-31" width="62" height="62" rx="5" fill="#12141C" stroke="#56616F" stroke-width="2"/>
+    <circle cx="-19" cy="-19" r="4" fill="#A9B0C0"/>
+  </g>
+  <!-- A dark clearance beneath each raised crossing separates the signals. -->
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#5AB0FF" d="M405 184H754"/>
+    <path stroke="#7BE08A" d="M405 222H754"/>
+    <path stroke="#8B93A7" d="M405 260H754"/>
+    <path stroke="#FF5C5C" d="M405 298H754M518 298V484q0 12 12 12H754"/>
+    <g stroke="#1B1F2B" stroke-width="12" stroke-linecap="butt">
+      <path d="M692 201V212a10 10 0 0 1 0 20V250a10 10 0 0 1 0 20V288a10 10 0 0 1 0 20V321"/>
+      <path d="M634 239V250a10 10 0 0 1 0 20V288a10 10 0 0 1 0 20V321"/>
+      <path d="M576 277V288a10 10 0 0 1 0 20V321"/>
+    </g>
+    <use xlink:href="#blue" stroke="#5AB0FF"/>
+    <use xlink:href="#green" stroke="#7BE08A"/>
+    <use xlink:href="#grey" stroke="#8B93A7"/>
+  </g>
+  <circle cx="692" cy="184" r="7" fill="#5AB0FF"/>
+  <circle cx="634" cy="222" r="7" fill="#7BE08A"/>
+  <circle cx="576" cy="260" r="7" fill="#8B93A7"/>
+  <circle cx="518" cy="298" r="7" fill="#FF5C5C"/>
+  <!-- Battery connection -->
+  <rect x="64" y="644" width="654" height="161" rx="15" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+  <text x="118" y="680" text-anchor="middle" font-weight="bold">TP1</text>
+  <circle cx="118" cy="711" r="19" fill="#0D2924" stroke="#2E7D6B" stroke-width="2"/>
+  <circle cx="118" cy="711" r="14" fill="url(#metal)"/>
+  <text x="94" y="773" fill="#A9B0C0">a third of the battery voltage</text>
+  <text x="466" y="678" font-size="21" font-weight="bold">Sensor AD</text>
+  <rect x="466" y="692" width="48" height="102" rx="6" fill="#E8E4DA"/>
+  <use xlink:href="#socket" x="490" y="711"/>
+  <use xlink:href="#socket" x="490" y="743"/>
+  <use xlink:href="#socket" x="490" y="775"/>
+  <g font-weight="bold">
+    <text x="533" y="717">AD</text><text x="533" y="749">GND</text><text x="533" y="781">3V3</text>
+  </g>
+  <text x="603" y="717" fill="#A9B0C0">GPIO 6</text>
+  <path d="M118 711H490" stroke="#FFB54A" stroke-width="5" stroke-linecap="round"/>
+  <text x="64" y="846">Needs a soldering iron. Only useful with a battery.</text>
+  <!-- Display, viewed from the front -->
+  <rect x="851" y="644" width="296" height="161" rx="13" fill="#10121A" stroke="#596379" stroke-width="2"/>
+  <rect x="863" y="656" width="272" height="137" rx="6" fill="#232F41" stroke="#3A4256"/>
+  <g fill="#FFB54A">
+    <path d="M980 694H919V688L901 697L919 706V700H980Z"/>
+    <path d="M996 716V760H990L999 778L1008 760H1002V716Z"/>
+    <circle cx="999" cy="697" r="13" fill="none" stroke="#FFB54A" stroke-width="3"/>
+    <circle cx="999" cy="697" r="5"/>
+    <g font-size="21" font-weight="bold">
+      <text x="877" y="704">X</text><text x="1017" y="775">Y</text><text x="1024" y="704">Z</text>
+    </g>
+  </g>
+  <text x="999" y="846" text-anchor="middle">Fix it firmly, or it will not feel a knock.</text>
+</svg>

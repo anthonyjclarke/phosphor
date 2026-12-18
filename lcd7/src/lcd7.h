@@ -6,6 +6,9 @@
 // Connect it by the USB-C socket marked UART1 (a CH343 on UART0), with the UART1 / UART2 switch on UART1. There is no
 // speaker, motion sensor or clock chip, and the battery cannot be measured. lcd7/BOARD.md has the wiring diagrams.
 //
+// It also shows how to add those parts, which the code does not use yet: an I2S amplifier on the TF card pins (BCLK 12,
+// LRC 11, DIN 13), a QMI8658 (0x6B) and a PCF85063A (0x51) on I2C, and a third of the battery voltage on GPIO 6.
+//
 // Where every pin goes (schematic V1.2). None is free; GPIO 6 is the only one with nothing attached on the board.
 //   panel data  B3..B7 = 14 38 18 17 10, G2..G7 = 39 0 45 48 47 21, R3..R7 = 1 2 42 41 40
 //   panel sync  HSYNC 46, VSYNC 3, DE 5, PCLK 7

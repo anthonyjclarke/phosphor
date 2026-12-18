@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6">
+  <title>Adding what the board lacks</title>
+  <desc>Back of the board. Sound uses TF card slot signals and UART2 power. Motion and Clock share I2C. One wire runs from TP1 to Sensor AD pin AD.</desc>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#E8E4DA"/><stop offset=".48" stop-color="#B8BDC3"/><stop offset="1" stop-color="#929BA9"/>
+    </linearGradient>
+    <radialGradient id="cone">
+      <stop stop-color="#12141C"/><stop offset=".73" stop-color="#303747"/><stop offset="1" stop-color="#191D28"/>
+    </radialGradient>
+    <g id="hole">
+      <circle r="18" fill="#12141C" stroke="#2E7D6B" stroke-width="2"/>
+      <circle r="15" stroke="#A9B0C0" stroke-width="2" fill="none"/>
+    </g>
+    <g id="usb">
+      <rect width="34" height="54" rx="4" fill="url(#metal)"/>
+      <rect x="3" y="4" width="8" height="46" rx="4" fill="#12141C"/>
+      <path d="M7 12V42" stroke="#A9B0C0" stroke-width="2"/>
+      <path d="M18 8h10M18 46h10" stroke="#586175" stroke-width="4"/>
+    </g>
+    <g id="pin">
+      <circle r="5.5" fill="#303544"/><circle r="2.7" fill="#E8C37D"/>
+    </g>
+    <g id="chip">
+      <path d="M-15-24v48M-5-24v48M5-24v48M15-24v48M-24-15h48M-24-5h48M-24 5h48M-24 15h48" stroke="#BEC3C7" stroke-width="5"/>
+      <rect x="-20" y="-20" width="40" height="40" rx="4" fill="#12141C" stroke="#50596F"/>
+      <circle cx="-12" cy="-12" r="2.5" fill="#8B93A7"/>
+    </g>
+    <g id="port">
+      <circle r="7" fill="#12141C" stroke="currentColor" stroke-width="2"/>
+      <circle r="3.5" fill="currentColor"/>
+    </g>
+    <g id="badge">
+      <circle r="20" fill="#FFB54A"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="820" rx="18" fill="#12141C"/>
+  <text x="32" y="44" font-size="28" font-weight="bold">Adding what the board lacks</text>
+  <text x="33" y="76" font-size="19" fill="#A9B0C0">Four parts, and where each one connects</text>
+  <path d="M24 96H1256" stroke="#3A4256"/>
+
+  <g fill="#1B1F2B" stroke="#3A4256" stroke-width="1.5">
+    <rect x="16" y="114" width="266" height="584" rx="16"/>
+    <rect x="996" y="114" width="268" height="164" rx="16"/>
+    <rect x="996" y="294" width="268" height="194" rx="16"/>
+    <rect x="996" y="504" width="268" height="194" rx="16"/>
+    <rect x="16" y="724" width="1248" height="76" rx="16"/>
+  </g>
+  <g font-size="28" font-weight="bold">
+    <text x="86" y="161">Sound</text>
+    <text x="1058" y="158" textLength="184" lengthAdjust="spacingAndGlyphs">Battery level</text>
+    <text x="1064" y="338">Motion</text>
+    <text x="1064" y="548">Clock</text>
+  </g>
+  <g fill="#A9B0C0">
+    <text x="33" y="194">I2S amplifier and speaker</text>
+    <text x="1060" y="189">one wire</text>
+    <text x="1016" y="370">QMI8658 sensor</text>
+    <text x="1016" y="580">PCF85063A with coin cell</text>
+  </g>
+  <use href="#badge" x="53" y="151"/>
+  <use href="#badge" x="1030" y="148"/>
+  <use href="#badge" x="1030" y="328"/>
+  <use href="#badge" x="1030" y="538"/>
+  <g text-anchor="middle" fill="#12141C" font-size="24" font-weight="bold">
+    <text x="53" y="159">1</text>
+    <text x="1030" y="156">4</text>
+    <text x="1030" y="336">2</text>
+    <text x="1030" y="546">3</text>
+  </g>
+
+  <!-- Board origin (11,18) maps to (318,202), at half scale. -->
+  <rect x="318" y="202" width="642.5" height="442.5" rx="12" fill="#123C33" stroke="#2E7D6B" stroke-width="3"/>
+  <use href="#hole" x="515.5" y="231"/>
+  <use href="#hole" x="866.5" y="231"/>
+  <use href="#hole" x="515.5" y="527.5"/>
+  <use href="#hole" x="866.5" y="527.5"/>
+  <g fill="none" stroke="#2E7D6B" stroke-width="2" opacity=".46">
+    <path d="M455 343H555L594 382H686L714 354H763M455 352H551L590 391H690L718 363H763M455 361H547L586 400H694L722 372H763"/>
+    <path d="M453 550H595L625 520H705M453 559H599L629 529H705M453 568H603L633 538H705"/>
+    <path d="M554 246H671L700 275H751M554 255H667L696 284H751"/>
+  </g>
+  <g fill="#2E7D6B">
+    <circle cx="763" cy="354" r="3"/><circle cx="763" cy="363" r="3"/><circle cx="763" cy="372" r="3"/>
+    <circle cx="705" cy="520" r="3"/><circle cx="705" cy="529" r="3"/><circle cx="705" cy="538" r="3"/>
+    <circle cx="751" cy="275" r="3"/><circle cx="751" cy="284" r="3"/>
+  </g>
+  <!-- TF slot and UART2 -->
+  <rect x="388.5" y="202" width="88" height="84.5" rx="4" fill="url(#metal)"/>
+  <path d="M395 222H470V275H454L447 281H395Z" fill="#343C4B"/>
+  <path d="M402 234H463V267H449L443 273H402Z" fill="#1B1F2B"/>
+  <path d="M407 248H457" stroke="#E8C37D" stroke-width="12" stroke-dasharray="4 3"/>
+  <rect x="322.5" y="227" width="31.5" height="61" rx="4" fill="#E8E4DA"/>
+  <use href="#pin" x="338" y="250"/>
+  <use href="#pin" x="338" y="265"/>
+  <use href="#pin" x="338" y="280"/>
+  <use href="#usb" x="318.5" y="310"/>
+  <use href="#usb" x="318.5" y="401"/>
+  <g font-weight="bold">
+    <text x="397" y="308">TF card slot</text>
+    <text x="326" y="305">UART2</text>
+    <text x="364" y="342">UART1</text>
+    <text x="364" y="433">USB</text>
+  </g>
+  <!-- Module and switch -->
+  <rect x="332.5" y="490.5" width="109.5" height="154" rx="3" fill="#12141C"/>
+  <path d="M336 498V599M438 498V599" stroke="#E8C37D" stroke-width="6" stroke-dasharray="5 4"/>
+  <rect x="342" y="497" width="90" height="99" rx="5" fill="url(#metal)"/>
+  <text x="387" y="552" text-anchor="middle" font-weight="bold" fill="#12141C">ESP32-S3</text>
+  <path d="M345 608V634H361V610H377V634H393V610H409V634H429V608" fill="none" stroke="#E8C37D" stroke-width="3"/>
+  <rect x="713" y="613" width="55.5" height="22.5" rx="3" fill="url(#metal)"/>
+  <rect x="718" y="617" width="45" height="14" rx="2" fill="#12141C"/>
+  <rect x="720" y="618" width="19" height="12" rx="2" fill="#8B93A7"/>
+  <path d="M725 620V628M730 620V628M735 620V628" stroke="#303747" stroke-width="2"/>
+  <text x="741" y="601" text-anchor="middle" font-weight="bold">UART1 / UART2</text>
+  <!-- Right edge -->
+  <g fill="#E8E4DA">
+    <rect x="925.5" y="262" width="26.5" height="36" rx="3"/>
+    <rect x="925.5" y="344.5" width="26.5" height="58.5" rx="3"/>
+    <rect x="896" y="451.5" width="44.5" height="49" rx="4"/>
+  </g>
+  <use href="#pin" x="939" y="280"/>
+  <use href="#pin" x="939" y="292"/>
+  <use href="#pin" x="939" y="367"/>
+  <use href="#pin" x="939" y="381"/>
+  <use href="#pin" x="939" y="396"/>
+  <rect x="912" y="456" width="24" height="40" rx="3" fill="#363C49"/>
+  <path d="M918 466H930" stroke="#FF5C5C" stroke-width="6"/>
+  <path d="M918 486H930" stroke="#8B93A7" stroke-width="6"/>
+  <path d="M899 466H909M904 461V471M899 486H909" stroke="#12141C" stroke-width="2"/>
+  <g font-weight="bold">
+    <text x="916" y="257" text-anchor="end">AD</text>
+    <text x="912" y="295" text-anchor="end">Sensor AD</text>
+    <text x="912" y="375" text-anchor="end">I2C</text>
+    <text x="948" y="439" text-anchor="end">battery socket</text>
+    <text x="755" y="501">TP1</text>
+  </g>
+
+  <!-- Amplifier and speaker -->
+  <g fill="#123C33" stroke="#2E7D6B" stroke-width="2">
+    <rect x="46" y="226" width="120" height="132" rx="9"/>
+    <rect x="1030" y="388" width="198" height="82" rx="9"/>
+    <rect x="1030" y="596" width="198" height="86" rx="9"/>
+  </g>
+  <use href="#chip" x="100" y="283"/>
+  <use href="#pin" x="60" y="241"/><use href="#pin" x="60" y="343"/>
+  <path d="M80 241H121M80 325H121" stroke="#E8C37D" stroke-width="8" stroke-dasharray="9 7"/>
+  <rect x="117" y="337" width="40" height="21" rx="3" fill="#E8E4DA"/>
+  <text x="184" y="240" fill="#5AB0FF">signals</text>
+  <text x="184" y="311" fill="#FF5C5C">power</text>
+  <rect x="56" y="436" width="186" height="186" rx="22" fill="#303747" stroke="#50596F" stroke-width="2"/>
+  <rect x="117" y="424" width="40" height="20" rx="3" fill="#E8E4DA"/>
+  <path d="M127 348V434" stroke="#A9B0C0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M147 348V434" stroke="#A9B0C0" stroke-width="4" stroke-linecap="round"/>
+  <use href="#pin" x="127" y="348"/><use href="#pin" x="147" y="348"/>
+  <use href="#pin" x="127" y="434"/><use href="#pin" x="147" y="434"/>
+  <g fill="#12141C">
+    <circle cx="72" cy="452" r="6"/><circle cx="226" cy="452" r="6"/>
+    <circle cx="72" cy="606" r="6"/><circle cx="226" cy="606" r="6"/>
+  </g>
+  <circle cx="149" cy="529" r="80" fill="#12141C" stroke="#596176" stroke-width="2"/>
+  <circle cx="149" cy="529" r="68" fill="url(#cone)" stroke="#41495C" stroke-width="7"/>
+  <circle cx="149" cy="529" r="29" fill="#252B39" stroke="#12141C" stroke-width="4"/>
+  <path d="M131 520Q142 502 161 512" fill="none" stroke="#50596F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wire sample, motion sensor, clock -->
+  <path d="M1054 242H1206" stroke="#E8C37D" stroke-width="5"/>
+  <path d="M1070 242H1190" stroke="#7BE08A" stroke-width="9"/>
+  <use href="#chip" x="1129" y="429"/>
+  <use href="#chip" x="1100" y="639"/>
+  <g stroke="#E8C37D" stroke-width="9" stroke-dasharray="7 6">
+    <path d="M1074 410V450M1183 410V450M1050 642V670"/>
+  </g>
+  <use href="#pin" x="1213" y="403"/><use href="#pin" x="1213" y="455"/>
+  <use href="#pin" x="1213" y="611"/><use href="#pin" x="1213" y="667"/>
+  <circle cx="1168" cy="639" r="35" fill="#12141C"/>
+  <circle cx="1168" cy="639" r="30" fill="url(#metal)" stroke="#E8E4DA" stroke-width="2"/>
+  <path d="M1158 639H1178M1168 629V649" stroke="#50596F" stroke-width="3"/>
+  <path d="M1146 614V664" stroke="#E8E4DA" stroke-width="7"/>
+
+  <!-- Connections -->
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M154 249H284Q296 249 296 237V160Q296 148 308 148H420.5Q432.5 148 432.5 160V212" stroke="#5AB0FF"/>
+    <path d="M154 321H296Q306 321 306 311V245.5Q306 235.5 316 235.5H338" stroke="#FF5C5C"/>
+    <path d="M765 473H788Q800 473 800 461V280Q800 268 812 268H939" stroke="#7BE08A"/>
+    <path d="M939 352H968Q978 352 978 362V612Q978 622 988 622H1046M978 414H1046" stroke="#5AB0FF"/>
+    <path d="M1018 222H986Q972 222 972 236V254Q972 268 958 268H946" stroke="#FFB54A" stroke-width="2.5" stroke-dasharray="5 6"/>
+  </g>
+  <circle cx="978" cy="414" r="5" fill="#5AB0FF"/>
+  <circle cx="1018" cy="222" r="4" fill="#FFB54A"/>
+  <g color="#5AB0FF">
+    <use href="#port" x="154" y="249"/><use href="#port" x="432.5" y="212"/>
+    <use href="#port" x="939" y="352"/><use href="#port" x="1046" y="414"/><use href="#port" x="1046" y="622"/>
+  </g>
+  <g color="#FF5C5C">
+    <use href="#port" x="154" y="321"/><use href="#port" x="338" y="235.5"/>
+  </g>
+  <g color="#7BE08A">
+    <use href="#port" x="765" y="473"/><use href="#port" x="939" y="268"/>
+  </g>
+  <rect x="40" y="746" width="4" height="32" rx="2" fill="#FFB54A"/>
+  <text x="63" y="769" font-size="20"><tspan fill="#FFB54A" font-weight="bold">Not needed:</tspan> a microphone. Phosphor has no code for one.</text>
+</svg>
