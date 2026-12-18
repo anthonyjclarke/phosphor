@@ -55,6 +55,9 @@ uint16_t lcd7_dim(uint16_t color);
 // Shows the controls, LCD7_BELOW_H rows as wide as the picture.
 void lcd7_draw_below(const uint16_t *pixels);
 
+// The PANEL RAW theme is on (Theme.cpp).
+bool lcd7_raw();
+
 void lcd7_touch_begin();
 // Where a finger is on the picture (0..639, 0..171); false when there is none.
 bool lcd7_touch(int &x, int &y);

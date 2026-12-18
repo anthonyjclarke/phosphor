@@ -54,6 +54,8 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 - On-screen BOOT and PWR are short presses only, never holds: a palm must not be able to wipe the Wi-Fi.
 - The 3.49 board's pin numbers are picture data on this one (GPIO 0 = BOOT = D6). Never let one reach the chip: a low
   BOOT for 5 s wipes the Wi-Fi.
+- PANEL RAW (`Theme.cpp`, `Scenes.cpp`) reports itself as `theme::AMIGA`, as about 150 places draw by theme. Do not add an
+  id to the enum: some tables are indexed by it. Its flag is NVS `theme`/`raw`.
 - Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.
 - Flicker is a bounce buffer filled late. Keep the pixel clock at 14 MHz, the CPU at 240 and the read-ahead in
   `Panel.cpp` (`AHEAD_US` 500). After a change there `late` must stay 0 with `-DLCD7_STATS` while pages and brightness

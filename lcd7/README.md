@@ -54,6 +54,9 @@ overlay and the screen-off animation are therefore upstream's code.
 | `lcd7/src/Motion.cpp`   | The firmware's motion code, redirected    |
 | `lcd7/src/Chips.cpp`    | I2C replies, clock, battery, sensor       |
 | `lcd7/src/Services.cpp` | Radio and update check, both off          |
+| `lcd7/src/Theme.cpp`    | Adds PANEL RAW to the themes              |
+| `lcd7/src/Scenes.cpp`   | Puts its pictures under the effects       |
+| `lcd7/art/make_raw.py`  | Makes the pictures in `lcd7/assets/`      |
 | `lcd7/pio_assets.py`    | Packs the assets, sets the version        |
 
 The picture is drawn into one of two buffers in PSRAM, swapped at the top of a refresh so that nothing tears. The pixel
@@ -78,6 +81,18 @@ The columns are how much of its 585 us the interrupt may use to read ahead (`AHE
 while pages changed, and as each line was cleared before it was filled, that showed as black lines.
 
 Larger buffers (16 and 20 lines), a faster pixel clock and copying by DMA were measured too, and were no better.
+
+### PANEL RAW
+
+A fifth theme, after AMIGA-STYLE in Settings → Theme, or `POST /cmd` with `name=theme` and `arg=raw`. Its pictures are
+640×172 pixels in the panel's own 16-bit color, where the Amiga theme's are 320×86 in 32 colors. Snow, aquarium,
+fireplace and sea have one so far; every other page shows the Amiga theme's picture. Digits, text and everything that
+moves are drawn as in the Amiga theme, in 2×2 blocks; the figures in the four scenes have more colors.
+
+To the firmware PANEL RAW is the Amiga theme, so `/cmd` also reports it as `amiga`.
+
+To add a picture for another scene, put its original art in `design/retro-proto/`, add its name to `make_raw.py` and run
+`python3 lcd7/art/make_raw.py` (needs numpy and Pillow). Each takes 215 KB of the 6 MB asset partition.
 
 ### Differences from the 3.49 board
 
