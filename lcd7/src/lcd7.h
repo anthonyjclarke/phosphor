@@ -19,6 +19,8 @@
 #define LCD7_STRIP_H 172
 #define LCD7_STRIP_X ((800 - LCD7_STRIP_W) / 2)
 #define LCD7_STRIP_Y 84
+#define LCD7_BELOW_Y (LCD7_STRIP_Y + LCD7_STRIP_H + 24)
+#define LCD7_BELOW_H 116
 
 // Pins. Most of the 3.49 board's pin numbers are picture data or sync lines on this board, so none may reach the chip.
 void lcd7_pinMode(int pin, int mode);
@@ -50,8 +52,8 @@ bool lcd7_set_exio(int bit, bool on);
 // 0 = the backlight is off, else how much of 32 the pixels are lit, as the backlight itself cannot be dimmed.
 int lcd7_light();
 uint16_t lcd7_dim(uint16_t color);
-// Draws beside the picture, at once.
-void lcd7_draw_below(const uint16_t *pixels, int x, int y, int w, int h);
+// Shows the controls, LCD7_BELOW_H rows as wide as the picture.
+void lcd7_draw_below(const uint16_t *pixels);
 
 void lcd7_touch_begin();
 // Where a finger is on the picture (0..639, 0..171); false when there is none.

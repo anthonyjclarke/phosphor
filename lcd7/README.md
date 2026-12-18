@@ -56,8 +56,24 @@ overlay and the screen-off animation are therefore upstream's code.
 | `lcd7/src/Services.cpp` | Radio and update check, both off          |
 | `lcd7/pio_assets.py`    | Packs the assets, sets the version        |
 
-The panel has two frame buffers in PSRAM, swapped at the end of a refresh so that no picture tears, and sends its lines
-through internal RAM. The pixel clock is 14 MHz, which gives 33 refreshes a second.
+The picture is drawn into one of two buffers in PSRAM, swapped at the top of a refresh so that nothing tears. The pixel
+clock is 14 MHz, which gives 33 refreshes a second.
+
+### Flicker
+
+The panel has no memory: it must be sent every line, all the time, and a line that is late shows as a flicker. Lines go
+out from two small buffers of 10 lines in internal RAM, and an interrupt has 585 us to fill one while the other is sent.
+Reading PSRAM usually takes half of that, but up to 860 us while something else draws. So the interrupt uses the time it
+has left to read up to 24 lines ahead into internal RAM, reads only the picture and the controls, and sends the rest as
+black. The processor always runs at 240 MHz, also with the firmware's battery saver on.
+
+| Late fills in 5 s        | Before   | Now    |
+|:-------------------------|:---------|:-------|
+| Clock or wave page       | 51–95    | 0–6    |
+| `/screen` read nonstop   | 876–908  | 17–39  |
+| Brightness changed often | 117      | 9–10   |
+
+Larger buffers (16 and 20 lines), a faster pixel clock and copying by DMA were measured too, and were no better.
 
 ### Differences from the 3.49 board
 
@@ -73,8 +89,8 @@ through internal RAM. The pixel clock is 14 MHz, which gives 33 refreshes a seco
 
 ## Measuring
 
-`PLATFORMIO_BUILD_FLAGS=-DLCD7_STATS pio run -e phosphor-lcd7 -t upload` logs refreshes and pictures a second every 5 s, and
-every touch and lift.
+`PLATFORMIO_BUILD_FLAGS=-DLCD7_STATS pio run -e phosphor-lcd7 -t upload` logs refreshes and pictures a second and late
+fills every 5 s, and every touch and lift.
 
 Measured on the board: 33 refreshes a second, also with Wi-Fi saturated; 15 to 19 pictures a second in the ship, fish
-tank, fireplace and hourglass, where the firmware asks for 20; about 120 KB of internal RAM free.
+tank, fireplace and hourglass, where the firmware asks for 20; about 87 KB of internal RAM free.

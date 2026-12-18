@@ -6,9 +6,9 @@
 #include "../../firmware/src/boards/touch349/Touch349Board.h"
 
 #define AREA_W LCD7_STRIP_W
-#define AREA_H 116
+#define AREA_H LCD7_BELOW_H
 #define AREA_X LCD7_STRIP_X
-#define AREA_Y (LCD7_STRIP_Y + LCD7_STRIP_H + 24)
+#define AREA_Y LCD7_BELOW_Y
 
 #define BUTTON_W 148
 #define BUTTON_STEP 164  // 4 of them fill the width
@@ -153,7 +153,7 @@ static void draw()
   labels(false);
   layer(Touch349Board::DIM);
 
-  lcd7_draw_below(canvas, AREA_X, AREA_Y, AREA_W, AREA_H);
+  lcd7_draw_below(canvas);
 }
 
 void lcd7_controls_tick()

@@ -21,3 +21,8 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 
 - `README.md`: a short section pointing to the simulator.
 - `.gitignore`: PlatformIO's build folder and editor files.
+
+### Fixed
+
+- `lcd7/`: flicker on the 7" panel. Its line buffers were often filled too late from PSRAM; lines are now read ahead into
+  internal RAM, and the battery saver no longer slows the processor on this board.

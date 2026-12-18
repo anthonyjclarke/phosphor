@@ -55,7 +55,8 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 - The 3.49 board's pin numbers are picture data on this one (GPIO 0 = BOOT = D6). Never let one reach the chip: a low
   BOOT for 5 s wipes the Wi-Fi.
 - Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.
-- Pixel clock 14 MHz, not 16, and the bounce buffer stays (drift). The USB port is UART0, so `CDC_ON_BOOT=0`.
+- Flicker is a bounce buffer filled late. Keep the pixel clock at 14 MHz, the CPU at 240 and the read-ahead in
+  `Panel.cpp`; check changes there with `-DLCD7_STATS` (`late`), as refreshes/s does not show it. The USB port is UART0, so `CDC_ON_BOOT=0`.
 
 ---
 

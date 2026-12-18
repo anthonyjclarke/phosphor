@@ -12,8 +12,15 @@
 
 // 14 MHz and not the vendor's 16: with Wi-Fi busy the faster clock starves on PSRAM (found in the Pong Clock project).
 #define PCLK_HZ (14 * 1000 * 1000)
-// Lines go out through internal RAM; straight from PSRAM the picture drifts sideways.
+// The panel is fed from two small buffers in internal RAM; each time one is out, an interrupt fills it again while the
+// other is sent. That leaves BOUNCE_LINES * 59 us, and a fill that ends late shows as a flicker. Reading PSRAM takes half
+// of that on average but at times twice as much, when the cache has to write back what was just drawn. So the fills take
+// their lines from a reserve in internal RAM, and the interrupt uses up to AHEAD_US of what is left to top it up.
+// (DMA copies, esp_async_memcpy, were tried and are slower than the processor.)
 #define BOUNCE_LINES 10
+#define AHEAD_LINES 24
+#define AHEAD_US 330
+#define LINE_PX (PANEL_W + 4 + 8 + 8)
 
 // CH422G: two addresses, one byte each. Outputs are EXIO0..7.
 #define CH422G_MODE_ADDR 0x24
@@ -30,9 +37,13 @@ static i2c_master_dev_handle_t ch422g_out = nullptr;
 static uint8_t exio = 0xff;
 
 static esp_lcd_panel_handle_t rgb = nullptr;
-static uint16_t *fb[2] = {};
-static int back = 1;
-static SemaphoreHandle_t frame_end = nullptr;
+// What is drawn on, in PSRAM: the picture on the panel, the one being drawn, and the controls.
+static uint16_t *picture[2] = {};
+static uint16_t *below = nullptr;
+static uint16_t *ahead = nullptr;  // the reserve: line n is in row n % AHEAD_LINES
+static volatile int front = 0;
+static volatile bool swap_wanted = false;
+static SemaphoreHandle_t swapped = nullptr;
 
 static esp_lcd_panel_io_color_trans_done_cb_t done_cb = nullptr;
 static void *done_ctx = nullptr;
@@ -98,10 +109,28 @@ static void beginExpander()
 
 // ---------- panel ----------
 
-// -DLCD7_STATS logs every 5 s: panel refreshes a second (33 at this clock; fewer means the bus starves), pictures a
-// second, and the longest time one picture took to send.
+// -DLCD7_STATS logs every 5 s: panel refreshes a second (33 at this clock), pictures a second, the longest time one
+// picture took to send, and how the buffer fills keep up: the longest fill, the longest from the moment it was due to
+// its end, how many ended too late, and how many lines were not in the reserve in time.
 #ifdef LCD7_STATS
-static volatile uint32_t frames = 0;
+static volatile uint32_t frames = 0, fills = 0, fill_sum = 0, fill_max = 0, done_max = 0, late = 0, misses = 0;
+
+static void IRAM_ATTR timeFill(uint32_t t0, int index)
+{
+  static uint32_t due = 0;
+  const uint32_t period = (uint64_t)BOUNCE_LINES * LINE_PX * F_CPU / PCLK_HZ;  // in CPU cycles
+  const uint32_t now = esp_cpu_get_cycle_count();
+  if (index == 0) frames = frames + 1;
+  if (index < 2) return;  // made ahead, in the pause between two refreshes
+  // From the third on they are due one period apart; one that starts early moves the schedule.
+  due += period;
+  if (index == 2 || (int32_t)(t0 - due) < 0) due = t0;
+  fill_sum = fill_sum + (now - t0) / 240;
+  fills = fills + 1;
+  if (now - t0 > fill_max) fill_max = now - t0;
+  if (now - due > done_max) done_max = now - due;
+  if (now - due > period) late = late + 1;
+}
 
 static void logStats(uint32_t took_us)
 {
@@ -110,27 +139,90 @@ static void logStats(uint32_t took_us)
   longest = max(longest, took_us);
   uint32_t ms = millis() - t0;
   if (ms < 5000) return;
-  Serial.printf("lcd7: %.1f refreshes/s, %.1f pictures/s, longest %u us, heap %u, least %u\n", (frames - f0) * 1000.0f / ms,
-                shown * 1000.0f / ms, (unsigned)longest, (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap());
+  Serial.printf("lcd7: %.1f refreshes/s, %.1f pictures/s, longest %u us, ", (frames - f0) * 1000.0f / ms, shown * 1000.0f / ms,
+                (unsigned)longest);
+  Serial.printf("fill %u us (mean %u), done %u us of %u, late %u, misses %u, heap %u\n", (unsigned)fill_max / 240,
+                (unsigned)(fill_sum / (fills + 1)), (unsigned)done_max / 240,
+                (unsigned)((uint64_t)BOUNCE_LINES * LINE_PX * 1000000 / PCLK_HZ), (unsigned)late, (unsigned)misses,
+                (unsigned)ESP.getFreeHeap());
   t0 = millis();
   f0 = frames;
   shown = longest = 0;
+  fills = fill_sum = fill_max = done_max = late = misses = 0;
 }
 #endif
 
-static bool IRAM_ATTR onFrameEnd(esp_lcd_panel_handle_t, const esp_lcd_rgb_panel_event_data_t *, void *)
+// The lines that are not black count on from the picture (0..171) into the controls; -1 for a black one.
+#define USED_LINES (LCD7_STRIP_H + LCD7_BELOW_H)
+static inline int IRAM_ATTR usedLine(int y)
 {
-#ifdef LCD7_STATS
-  frames = frames + 1;
-#endif
+  if (y >= LCD7_STRIP_Y && y < LCD7_STRIP_Y + LCD7_STRIP_H) return y - LCD7_STRIP_Y;
+  if (y >= LCD7_BELOW_Y && y < LCD7_BELOW_Y + LCD7_BELOW_H) return y - LCD7_BELOW_Y + LCD7_STRIP_H;
+  return -1;
+}
+
+static int next_ahead = 0;  // the first line not yet in the reserve
+static int next_out = 0;    // the first line not yet sent
+
+static inline void IRAM_ATTR readAhead()
+{
+  const uint16_t *src =
+    next_ahead < LCD7_STRIP_H ? picture[front] + next_ahead * LCD7_STRIP_W : below + (next_ahead - LCD7_STRIP_H) * LCD7_STRIP_W;
+  memcpy(ahead + next_ahead % AHEAD_LINES * LCD7_STRIP_W, src, LCD7_STRIP_W * 2);
+  next_ahead = next_ahead + 1;
+}
+
+// Fills one buffer with the panel's lines from pixel pos on, then tops up the reserve. The pictures swap at the top of
+// the panel.
+static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int bytes, void *)
+{
+  const uint32_t t0 = esp_cpu_get_cycle_count();
   BaseType_t woken = pdFALSE;
-  xSemaphoreGiveFromISR(frame_end, &woken);
+  if (pos == 0) {
+    if (swap_wanted) {
+      front = front ^ 1;
+      swap_wanted = false;
+      xSemaphoreGiveFromISR(swapped, &woken);
+    }
+    next_ahead = next_out = 0;
+  }
+  uint16_t *out = (uint16_t *)buf;
+  memset(out, 0, bytes);
+  const int y0 = pos / PANEL_W;
+  for (int y = y0; y < y0 + BOUNCE_LINES; y++, out += PANEL_W) {
+    const int line = usedLine(y);
+    if (line < 0) continue;
+    while (next_ahead <= line) {  // the reserve has run out
+      readAhead();
+#ifdef LCD7_STATS
+      misses = misses + 1;
+#endif
+    }
+    memcpy(out + LCD7_STRIP_X, ahead + line % AHEAD_LINES * LCD7_STRIP_W, LCD7_STRIP_W * 2);
+    next_out = line + 1;
+  }
+#ifdef LCD7_STATS
+  timeFill(t0, y0 / BOUNCE_LINES);
+#endif
+  const uint32_t budget = AHEAD_US * (uint32_t)(F_CPU / 1000000);
+  while (next_ahead < USED_LINES && next_ahead < next_out + AHEAD_LINES && esp_cpu_get_cycle_count() - t0 < budget) readAhead();
   return woken == pdTRUE;
 }
 
+// The firmware's battery saver slows the processor to 80 MHz, too slow for the fills, and there is no battery to save.
+// The linker sends its calls here (--wrap in platformio.ini).
+extern "C" bool __wrap_setCpuFrequencyMhz(uint32_t) { return true; }
+
 static void beginPanel()
 {
-  frame_end = xSemaphoreCreateBinary();
+  swapped = xSemaphoreCreateBinary();
+  for (auto &p : picture) p = (uint16_t *)ps_calloc(LCD7_STRIP_W * LCD7_STRIP_H, 2);
+  below = (uint16_t *)ps_calloc(LCD7_STRIP_W * LCD7_BELOW_H, 2);
+  ahead = (uint16_t *)heap_caps_malloc(LCD7_STRIP_W * AHEAD_LINES * 2, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+  if (!picture[0] || !picture[1] || !below || !ahead) {
+    Serial.println("lcd7: out of memory for the picture");
+    return;
+  }
 
   esp_lcd_rgb_panel_config_t cfg = {};
   cfg.clk_src = LCD_CLK_SRC_DEFAULT;
@@ -146,7 +238,6 @@ static void beginPanel()
   cfg.timings.flags.pclk_active_neg = 1;
   cfg.data_width = 16;
   cfg.bits_per_pixel = 16;
-  cfg.num_fbs = 2;
   cfg.bounce_buffer_size_px = PANEL_W * BOUNCE_LINES;
   cfg.hsync_gpio_num = 46;
   cfg.vsync_gpio_num = 3;
@@ -155,17 +246,14 @@ static void beginPanel()
   cfg.disp_gpio_num = -1;
   static const int DATA[16] = { 14, 38, 18, 17, 10, 39, 0, 45, 48, 47, 21, 1, 2, 42, 41, 40 };
   for (int i = 0; i < 16; i++) cfg.data_gpio_nums[i] = DATA[i];
-  cfg.flags.fb_in_psram = 1;
+  cfg.flags.no_fb = 1;
   ESP_ERROR_CHECK(esp_lcd_new_rgb_panel(&cfg, &rgb));
 
   esp_lcd_rgb_panel_event_callbacks_t cbs = {};
-  cbs.on_frame_buf_complete = onFrameEnd;
+  cbs.on_bounce_empty = onFill;
   ESP_ERROR_CHECK(esp_lcd_rgb_panel_register_event_callbacks(rgb, &cbs, nullptr));
   ESP_ERROR_CHECK(esp_lcd_panel_reset(rgb));
   ESP_ERROR_CHECK(esp_lcd_panel_init(rgb));
-  ESP_ERROR_CHECK(esp_lcd_rgb_panel_get_frame_buffer(rgb, 2, (void **)&fb[0], (void **)&fb[1]));
-  memset(fb[0], 0, PANEL_W * PANEL_H * 2);
-  memset(fb[1], 0, PANEL_W * PANEL_H * 2);
   Serial.printf("lcd7: panel on, %d MHz, free heap %u\n", PCLK_HZ / 1000000, (unsigned)ESP.getFreeHeap());
 }
 
@@ -190,30 +278,30 @@ esp_err_t lcd7_new_panel(esp_lcd_panel_io_handle_t, const esp_lcd_panel_dev_conf
 
 esp_err_t lcd7_panel_init(esp_lcd_panel_handle_t) { return ESP_OK; }  // runs in lcd7_new_panel
 
-// One chunk of portrait rows, turned back to landscape in the hidden frame buffer and dimmed as the backlight cannot be.
-// After the last one the two buffers swap. The swap shows at the end of the running frame; only then is the other
-// buffer free, so the next picture waits for that.
+// One chunk of portrait rows, turned back to landscape in the hidden picture and dimmed as the backlight cannot be. After
+// the last one the two pictures swap, at the top of the next refresh; the next one waits for that.
 esp_err_t lcd7_panel_draw(esp_lcd_panel_handle_t, int, int y0, int, int y1, const void *pixels)
 {
 #ifdef LCD7_STATS
   static uint32_t t0;
   if (y0 == 0) t0 = micros();
 #endif
-  if (y0 == 0) xSemaphoreTake(frame_end, pdMS_TO_TICKS(100));
+  if (!rgb) return ESP_FAIL;
+  if (y0 == 0 && swap_wanted) xSemaphoreTake(swapped, pdMS_TO_TICKS(100));
+  uint16_t *back = picture[front ^ 1];
   const bool full = !light || light == FULL_LIGHT;
   const int n = y1 - y0;
   for (int y = 0; y < LCD7_STRIP_H; y++) {
     const uint16_t *src = (const uint16_t *)pixels + (LCD7_STRIP_H - 1 - y);
-    uint16_t *dst = fb[back] + (LCD7_STRIP_Y + y) * PANEL_W + LCD7_STRIP_X + y0;
+    uint16_t *dst = back + y * LCD7_STRIP_W + y0;
     for (int i = 0; i < n; i++, src += LCD7_STRIP_H) {
       const uint16_t p = __builtin_bswap16(*src);
       dst[i] = full ? p : lcd7_dim(p);
     }
   }
   if (y1 >= LCD7_STRIP_W) {
-    esp_lcd_panel_draw_bitmap(rgb, 0, 0, PANEL_W, PANEL_H, fb[back]);
-    back ^= 1;
-    xSemaphoreTake(frame_end, 0);  // an end that came before the swap does not count
+    xSemaphoreTake(swapped, 0);
+    swap_wanted = true;
 #ifdef LCD7_STATS
     logStats(micros() - t0);
 #endif
@@ -256,12 +344,9 @@ esp_err_t lcd7_ledc_update_duty(ledc_mode_t, ledc_channel_t)
 
 int lcd7_light() { return light; }
 
-// Into both buffers: what lies beside the picture does not change with every swap.
-void lcd7_draw_below(const uint16_t *pixels, int x, int y, int w, int h)
+void lcd7_draw_below(const uint16_t *pixels)
 {
-  for (uint16_t *buf : fb) {
-    for (int i = 0; i < h; i++) memcpy(buf + (y + i) * PANEL_W + x, pixels + i * w, w * 2);
-  }
+  if (below) memcpy(below, pixels, LCD7_STRIP_W * LCD7_BELOW_H * 2);
 }
 
 // ---------- pins ----------
