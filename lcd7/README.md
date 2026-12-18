@@ -4,6 +4,8 @@ The firmware, running on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). As in th
 are compiled unchanged and only the hardware under them is replaced. The 640×172 picture is shown pixel for pixel, with
 buttons and a tilt slider under it.
 
+![The whole 7" display: the picture in the middle, the buttons and the tilt slider under it](../media/lcd7/display.webp)
+
 ---
 
 ## Using it
@@ -21,6 +23,53 @@ hold act on the page. Any touch wakes a dark screen. The controls under the pict
 
 SCREEN and LIGHT are always short presses. The long ones (power off, Wi-Fi reset) are left out, as a resting palm could
 set them off. The tilt stays where it is put until LEVEL or a restart.
+
+---
+
+## The screens
+
+Shown here in PANEL RAW, the look made for this display. The pictures were read from the board with `GET /screen`, which
+returns the picture without the controls. In the one at the top, the controls were added by running their drawing code on
+a computer.
+
+| | |
+|---|---|
+| ![Clock](../media/lcd7/clock.webp) | **Clock.** Hold it to switch the alarm on or off. The alarm blinks, as there is no speaker: tap for ten more minutes, hold or press LIGHT to stop it. |
+| ![Timer](../media/lcd7/timer.webp) | **Timer.** Tap the buttons for 1, 5 or 10 minutes, tap elsewhere to start or pause, hold to reset. The rocket takes off at zero. |
+| ![Focus timer](../media/lcd7/study.webp) | **Focus timer.** Pomodoro rounds. Tap to start or pause, hold to reset. |
+| ![Sitting](../media/lcd7/move.webp) | **Move, sitting.** 25 minutes at the desk. |
+| ![Walking](../media/lcd7/walk.webp) | **Move, walking.** Then 5 minutes through the park. |
+| ![Radio](../media/lcd7/radio.webp) | **Radio.** Shows the stations, but cannot play them on this board. |
+| ![Tools](../media/lcd7/tools.webp) | **Tools.** Level and coin flip take their motion from TILT and SHAKE. |
+| ![Settings](../media/lcd7/settings.webp) | **Settings.** PANEL RAW is in the list of themes. |
+
+### Weather
+
+![Clear day and night, partly cloudy day and night, cloudy, drizzle, snow and storm](../media/lcd7/skies.webp)
+
+The sky follows the weather and the time of day. To see one without waiting for it:
+`curl -d name=sky -d arg=9 http://phosphor-XXXX.local/cmd`, with 1 (clear) to 9 (storm), an `n` after it for night, and
+`-1` for the real sky.
+
+### Scenes
+
+![Snowy cabin, fish tank, fireplace, lighthouse, ship and hourglass](../media/lcd7/scenes.webp)
+
+SHAKE stirs the snow, TILT leans the sea under the ship, rolls a ball of yarn to the cat and turns the hourglass over.
+Tap and hold work as on the 3.49 board.
+
+### Play
+
+![Lighthouse Keeper, 21, Runner and the coin flip](../media/lcd7/play.webp)
+
+In 21, KNOCK is the knuckle on the table: once to stand, twice to hit. Lighthouse Keeper and Runner need only the touch
+screen. These have no pictures of their own in PANEL RAW and look as in the Amiga theme.
+
+### One page, five looks
+
+![A storm in the VFD, C64, Amiga and 2600 looks and in PANEL RAW](../media/lcd7/looks.webp)
+
+The four looks of the 3.49 board, and PANEL RAW last.
 
 ---
 
@@ -84,15 +133,19 @@ Larger buffers (16 and 20 lines), a faster pixel clock and copying by DMA were m
 
 ### PANEL RAW
 
-A fifth theme, after AMIGA-STYLE in Settings → Theme, or `POST /cmd` with `name=theme` and `arg=raw`. Its pictures are
-640×172 pixels in the panel's own 16-bit color, where the Amiga theme's are 320×86 in 32 colors. Snow, aquarium,
-fireplace and sea have one so far; every other page shows the Amiga theme's picture. Digits, text and everything that
-moves are drawn as in the Amiga theme, in 2×2 blocks; the figures in the four scenes have more colors.
+A fifth theme, after AMIGA-STYLE in Settings → Theme, or `POST /cmd` with `name=theme` and `arg=raw`. Its backgrounds
+are 640×172 pixels in the panel's own 16-bit color, where the Amiga theme's are 320×86 in 32 colors. Every background
+has one. Digits, text, the ship, the blackjack dealer and everything that moves are drawn as in the Amiga theme, in 2×2
+blocks; the figures in the snow, aquarium, fire and sea scenes have more colors.
 
 To the firmware PANEL RAW is the Amiga theme, so `/cmd` also reports it as `amiga`.
 
-To add a picture for another scene, put its original art in `design/retro-proto/`, add its name to `make_raw.py` and run
-`python3 lcd7/art/make_raw.py` (needs numpy and Pillow). Each takes 215 KB of the 6 MB asset partition.
+Snow, aquarium, fire and sea come from upstream's original art. The others were made by an image model; `lcd7/art/` has
+each with its prompt. Most were repainted from the Amiga picture, with its top and bottom rows repeated to fill 3:1, so
+that the steam, the rocket and the walker still land in the right places. `world`, `sky_clear` and `sky_stars` were made
+from the prompt alone. `python3 lcd7/art/make_raw.py` (needs numpy and Pillow) turns the art into the pictures.
+
+Each picture takes 215 KB, and the asset partition is now 82% full: there is room for about five more.
 
 ### Differences from the 3.49 board
 
