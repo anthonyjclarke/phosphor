@@ -11,8 +11,7 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 - `lcd7/` and the PlatformIO environment `phosphor-lcd7`: the firmware on the Waveshare ESP32-S3-Touch-LCD-7, with its
   sources unchanged. All pages, touch, and on-screen controls for the buttons, knock, shake and tilt;
   no sound. See `lcd7/README.md`.
-- `lcd7/`: a fifth theme, PANEL RAW, with the snow, aquarium, fireplace and sea pictures at the panel's full resolution
-  and colors. The other pages show the Amiga theme's pictures.
+- `lcd7/`: a fifth theme, PANEL RAW: the Amiga theme with every background at the panel's full resolution and colors.
 - `sim/`: a simulator that runs the firmware in a web browser, without a board. The firmware's own sources are
   compiled to WebAssembly unchanged; the panel, touch, buttons, motion sensor, storage, clock and radio are stood in
   for. Run `sim/run.sh` and open `http://localhost:8349`. See `sim/README.md`.
