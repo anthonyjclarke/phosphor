@@ -176,6 +176,11 @@ changes brightness (hold 5 s to forget Wi-Fi and open the setup again), RESET re
 with the touch screen, both buttons, knock, shake and tilt, the radio and the board's settings page. Run `sim/run.sh`
 and open `http://localhost:8349`; [sim/README.md](sim/README.md) has what it needs and how it differs from a board.
 
+## On the 7" board
+
+`lcd7/` runs the same sources on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). It shows every page but has no touch yet;
+see [lcd7/README.md](lcd7/README.md).
+
 ## Building it yourself
 
 Needs [arduino-cli](https://arduino.github.io/arduino-cli/) and the ESP32 core:

@@ -1,0 +1,39 @@
+#pragma once
+
+// Phosphor on the Waveshare ESP32-S3-Touch-LCD-7 (800x480 RGB panel, GT911 touch, CH422G expander).
+//
+// The firmware's own board code (Touch349Board.cpp) runs here unchanged: Board.cpp compiles it with its hardware calls
+// renamed to the lcd7_* functions below, which stand in for the pins, panel and backlight of the 3.49 board. The I2C
+// chips are stood in for in Chips.cpp.
+
+#include <Arduino.h>
+#include <driver/i2c_master.h>
+#include <driver/ledc.h>
+#include <driver/spi_master.h>
+#include <esp_lcd_panel_io.h>
+#include <esp_lcd_panel_ops.h>
+#include <esp_lcd_panel_vendor.h>
+
+// Pins. Most of the 3.49 board's pin numbers are picture data or sync lines on this board, so none may reach the chip.
+void lcd7_pinMode(int pin, int mode);
+int lcd7_digitalRead(int pin);
+void lcd7_digitalWrite(int pin, int level);
+esp_err_t lcd7_gpio_set_level(gpio_num_t pin, uint32_t level);
+
+// Panel: the firmware sends 172 wide rows of a 640 tall portrait panel, high byte first.
+esp_err_t lcd7_spi_bus_initialize(spi_host_device_t host, const spi_bus_config_t *cfg, spi_dma_chan_t dma);
+esp_err_t lcd7_new_panel_io(esp_lcd_spi_bus_handle_t bus, const esp_lcd_panel_io_spi_config_t *cfg, esp_lcd_panel_io_handle_t *io);
+esp_err_t lcd7_new_panel(esp_lcd_panel_io_handle_t io, const esp_lcd_panel_dev_config_t *cfg, esp_lcd_panel_handle_t *panel);
+esp_err_t lcd7_panel_init(esp_lcd_panel_handle_t panel);
+esp_err_t lcd7_panel_draw(esp_lcd_panel_handle_t panel, int x0, int y0, int x1, int y1, const void *pixels);
+
+// Backlight: the 3.49 board's PWM duty (active low, dark from about 165 of 256).
+esp_err_t lcd7_ledc_timer_config(const ledc_timer_config_t *cfg);
+esp_err_t lcd7_ledc_channel_config(const ledc_channel_config_t *cfg);
+esp_err_t lcd7_ledc_set_duty(ledc_mode_t mode, ledc_channel_t channel, uint32_t duty);
+esp_err_t lcd7_ledc_update_duty(ledc_mode_t mode, ledc_channel_t channel);
+
+esp_err_t lcd7_i2c_add_device(i2c_master_bus_handle_t bus, const i2c_device_config_t *cfg, i2c_master_dev_handle_t *dev);
+
+// The real I2C bus (SDA 8, SCL 9) with the CH422G and the GT911 on it.
+i2c_master_bus_handle_t lcd7_bus();

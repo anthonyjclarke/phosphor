@@ -3,7 +3,7 @@
 Fork of `melihkoray/phosphor` (remote `upstream`) with a browser simulator added in `sim/`. The firmware targets the
 Waveshare ESP32-S3-Touch-LCD-3.49: ESP32-S3, 16 MB flash, 8 MB OPI PSRAM, AXS15231B 172×640 QSPI panel used as a
 640×172 landscape strip. Not a CYD: none of the TFT_eSPI or CYD rules apply here. I do not own this board, so
-nothing can be tried on hardware; the simulator is how changes are checked.
+changes to it are checked in the simulator. I do own an ESP32-S3-Touch-LCD-7, which `lcd7/` runs the firmware on.
 
 ---
 
@@ -14,7 +14,7 @@ no `debug.h`), constants live as `#define` or `constexpr` at the top of each `.c
 `configTzTime` (no ezTime), settings are a text file on FAT plus NVS. Comments explain why, in full sentences.
 
 `firmware/` is identical to upstream and should stay that way unless a firmware change is the task: the fork's own
-work lives in `sim/`, so merges from `upstream/main` stay trivial.
+work lives in `sim/` and `lcd7/`, so merges from `upstream/main` stay trivial.
 
 ---
 
@@ -44,6 +44,17 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 - The firmware's values keep their units across the boundary: radio levels are 0..10, the trace is -100..100, the
   accelerometer is raw QMI8658 counts at ±2 g. Check the firmware file being replaced before inventing a range.
 - `localtime_r` is redirected in `sim.h`: the board's time zone is the configured city's, not the computer's.
+
+---
+
+## 7" board (`lcd7/`)
+
+- The simulator's rule holds here too: no firmware edits. `Board.cpp` includes upstream's `Touch349Board.cpp` with its
+  hardware calls renamed; a new hardware call upstream needs a new rename there.
+- The 3.49 board's pin numbers are picture data on this one (GPIO 0 = BOOT = D6). Never let one reach the chip: a low
+  BOOT for 5 s wipes the Wi-Fi.
+- Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.
+- Pixel clock 14 MHz, not 16, and the bounce buffer stays (drift). The USB port is UART0, so `CDC_ON_BOOT=0`.
 
 ---
 
