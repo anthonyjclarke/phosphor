@@ -14,6 +14,12 @@
 #include <esp_lcd_panel_ops.h>
 #include <esp_lcd_panel_vendor.h>
 
+// Where the 640x172 picture sits on the 800x480 panel.
+#define LCD7_STRIP_W 640
+#define LCD7_STRIP_H 172
+#define LCD7_STRIP_X ((800 - LCD7_STRIP_W) / 2)
+#define LCD7_STRIP_Y ((480 - LCD7_STRIP_H) / 2)
+
 // Pins. Most of the 3.49 board's pin numbers are picture data or sync lines on this board, so none may reach the chip.
 void lcd7_pinMode(int pin, int mode);
 int lcd7_digitalRead(int pin);
@@ -37,3 +43,11 @@ esp_err_t lcd7_i2c_add_device(i2c_master_bus_handle_t bus, const i2c_device_conf
 
 // The real I2C bus (SDA 8, SCL 9) with the CH422G and the GT911 on it.
 i2c_master_bus_handle_t lcd7_bus();
+// An output of the CH422G.
+#define LCD7_EXIO_TP_RST 1
+bool lcd7_set_exio(int bit, bool on);
+
+bool lcd7_lit();  // the backlight is on
+void lcd7_touch_begin();
+// Where a finger is on the picture (0..639, 0..171); false when there is none.
+bool lcd7_touch(int &x, int &y);

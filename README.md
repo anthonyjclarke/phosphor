@@ -178,7 +178,7 @@ and open `http://localhost:8349`; [sim/README.md](sim/README.md) has what it nee
 
 ## On the 7" board
 
-`lcd7/` runs the same sources on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). It shows every page but has no touch yet;
+`lcd7/` runs the same sources on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). It shows every page and takes touches;
 see [lcd7/README.md](lcd7/README.md).
 
 ## Building it yourself

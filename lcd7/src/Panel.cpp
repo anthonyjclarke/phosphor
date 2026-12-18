@@ -6,10 +6,6 @@
 
 #define PANEL_W 800
 #define PANEL_H 480
-#define STRIP_W 640
-#define STRIP_H 172
-#define STRIP_X ((PANEL_W - STRIP_W) / 2)
-#define STRIP_Y ((PANEL_H - STRIP_H) / 2)
 
 #define I2C_SDA_PIN 8
 #define I2C_SCL_PIN 9
@@ -73,7 +69,7 @@ static i2c_master_dev_handle_t addDevice(uint16_t address)
   return dev;
 }
 
-static bool setExio(int bit, bool on)
+bool lcd7_set_exio(int bit, bool on)
 {
   exio = on ? exio | (1 << bit) : exio & ~(1 << bit);
   return i2c_master_transmit(ch422g_out, &exio, 1, 100) == ESP_OK;
@@ -85,10 +81,10 @@ static void beginExpander()
   ch422g_out = addDevice(CH422G_OUT_ADDR);
   uint8_t outputs = 0x01;
   bool ok = i2c_master_transmit(mode, &outputs, 1, 100) == ESP_OK;
-  ok &= setExio(EXIO_LCD_BL, false);
-  ok &= setExio(EXIO_LCD_RST, false);
+  ok &= lcd7_set_exio(EXIO_LCD_BL, false);
+  ok &= lcd7_set_exio(EXIO_LCD_RST, false);
   delay(10);
-  ok &= setExio(EXIO_LCD_RST, true);
+  ok &= lcd7_set_exio(EXIO_LCD_RST, true);
   delay(100);
   Serial.printf("lcd7: CH422G %s\n", ok ? "on" : "not answering");
 }
@@ -180,6 +176,7 @@ esp_err_t lcd7_new_panel(esp_lcd_panel_io_handle_t, const esp_lcd_panel_dev_conf
 {
   beginExpander();
   beginPanel();
+  lcd7_touch_begin();
   *panel = rgb;
   return ESP_OK;
 }
@@ -198,16 +195,16 @@ esp_err_t lcd7_panel_draw(esp_lcd_panel_handle_t, int, int y0, int, int y1, cons
   if (y0 == 0) xSemaphoreTake(frame_end, pdMS_TO_TICKS(100));
   const uint32_t w = light ? light : FULL_LIGHT;
   const int n = y1 - y0;
-  for (int y = 0; y < STRIP_H; y++) {
-    const uint16_t *src = (const uint16_t *)pixels + (STRIP_H - 1 - y);
-    uint16_t *dst = fb[back] + (STRIP_Y + y) * PANEL_W + STRIP_X + y0;
-    for (int i = 0; i < n; i++, src += STRIP_H) {
+  for (int y = 0; y < LCD7_STRIP_H; y++) {
+    const uint16_t *src = (const uint16_t *)pixels + (LCD7_STRIP_H - 1 - y);
+    uint16_t *dst = fb[back] + (LCD7_STRIP_Y + y) * PANEL_W + LCD7_STRIP_X + y0;
+    for (int i = 0; i < n; i++, src += LCD7_STRIP_H) {
       uint32_t p = __builtin_bswap16(*src);
       if (w != FULL_LIGHT) p = (((p & 0xF81F) * w >> 5) & 0xF81F) | (((p & 0x07E0) * w >> 5) & 0x07E0);
       dst[i] = (uint16_t)p;
     }
   }
-  if (y1 >= STRIP_W) {
+  if (y1 >= LCD7_STRIP_W) {
     esp_lcd_panel_draw_bitmap(rgb, 0, 0, PANEL_W, PANEL_H, fb[back]);
     back ^= 1;
     xSemaphoreTake(frame_end, 0);  // an end that came before the swap does not count
@@ -247,9 +244,11 @@ esp_err_t lcd7_ledc_update_duty(ledc_mode_t, ledc_channel_t)
   if (next == light) return ESP_OK;
   bool switched = !next != !light;
   light = next;
-  if (switched) setExio(EXIO_LCD_BL, light > 0);
+  if (switched) lcd7_set_exio(EXIO_LCD_BL, light > 0);
   return ESP_OK;
 }
+
+bool lcd7_lit() { return light > 0; }
 
 // ---------- pins ----------
 

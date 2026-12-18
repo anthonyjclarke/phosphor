@@ -10,6 +10,7 @@
 // ---------- I2C ----------
 
 #define ADDR_EXPANDER 0x20
+#define ADDR_TOUCH 0x3b
 
 // Stands behind the handles the board code gets, which it only ever hands back to I2cMasterBus.
 struct FakeDevice {
@@ -43,10 +44,19 @@ int I2cMasterBus::i2c_read_buff(i2c_master_dev_handle_t dev, int reg, uint8_t *b
   return ESP_OK;
 }
 
-// The touch controller's answer: no finger. The GT911 is not read yet.
-int I2cMasterBus::i2c_master_write_read_dev(i2c_master_dev_handle_t, uint8_t *, uint8_t, uint8_t *buf, uint8_t len)
+// The 3.49 board's touch controller: the number of fingers, then the first one along the long edge and across the short
+// one, both mirrored (Touch349Board::readTouch turns them back).
+int I2cMasterBus::i2c_master_write_read_dev(i2c_master_dev_handle_t dev, uint8_t *, uint8_t, uint8_t *buf, uint8_t len)
 {
   memset(buf, 0, len);
+  int x, y;
+  if (addressOf(dev) != ADDR_TOUCH || len < 6 || !lcd7_touch(x, y)) return ESP_OK;
+  const int along = LCD7_STRIP_W - 1 - x, across = LCD7_STRIP_H - 1 - y;
+  buf[1] = 1;
+  buf[2] = along >> 8;
+  buf[3] = along & 0xff;
+  buf[4] = across >> 8;
+  buf[5] = across & 0xff;
   return ESP_OK;
 }
 
