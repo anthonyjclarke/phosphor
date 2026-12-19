@@ -6,15 +6,18 @@
 // Connect it by the USB-C socket marked UART1 (a CH343 on UART0), with the UART1 / UART2 switch on UART1. There is no
 // speaker, motion sensor or clock chip, and the battery cannot be measured. lcd7/BOARD.md has the wiring diagrams.
 //
-// It also shows how to add those parts, which the code does not use yet: an I2S amplifier on the TF card pins (BCLK 12,
-// LRC 11, DIN 13), a QMI8658 (0x6B) and a PCF85063A (0x51) on I2C, and a third of the battery voltage on GPIO 6.
+// Those parts can be added: an I2S amplifier on the TF card pins (Radio.cpp), a QMI8658 (0x6B) and a PCF85063A (0x51) on
+// I2C (Chips.cpp, Clock.cpp) and a third of the battery voltage on GPIO 6 (Battery.cpp). Each is looked for at the start,
+// but for the amplifier, which cannot be told apart from an empty card slot.
 //
 // Where every pin goes (schematic V1.2). None is free; GPIO 6 is the only one with nothing attached on the board.
 //   panel data  B3..B7 = 14 38 18 17 10, G2..G7 = 39 0 45 48 47 21, R3..R7 = 1 2 42 41 40
 //   panel sync  HSYNC 46, VSYNC 3, DE 5, PCLK 7
 //   I2C         SDA 8, SCL 9: GT911 (0x5D, INT 4), CH422G (0x24, 0x38) and the I2C header
 //   UART0       TX 43, RX 44: the UART1 socket or the UART2 header, by the switch
-//   not used    TF card 11 12 13, RS-485 TX 15 RX 16, CAN TX 20 RX 19 (or the USB socket), Sensor AD 6
+//   amplifier   BCLK 12, LRC 11, DIN 13: the TF card slot
+//   battery     Sensor AD 6, if wired to TP1
+//   not used    RS-485 TX 15 RX 16, CAN TX 20 RX 19 (or the USB socket)
 // GPIO 0 is also the BOOT button, so that cannot be read while the panel runs.
 //
 // The firmware's own board code (Touch349Board.cpp) runs here unchanged: Board.cpp compiles it with its hardware calls
@@ -56,6 +59,8 @@ esp_err_t lcd7_ledc_channel_config(const ledc_channel_config_t *cfg);
 esp_err_t lcd7_ledc_set_duty(ledc_mode_t mode, ledc_channel_t channel, uint32_t duty);
 esp_err_t lcd7_ledc_update_duty(ledc_mode_t mode, ledc_channel_t channel);
 
+// I2C: the 3.49 board's chips, real where they are wired to the I2C header and made up where not (Chips.cpp).
+bool lcd7_i2c_fitted(uint16_t address);
 esp_err_t lcd7_i2c_add_device(i2c_master_bus_handle_t bus, const i2c_device_config_t *cfg, i2c_master_dev_handle_t *dev);
 
 // The real I2C bus (SDA 8, SCL 9) with the CH422G and the GT911 on it.

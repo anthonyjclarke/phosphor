@@ -36,7 +36,7 @@ a computer.
 
 | | |
 |---|---|
-| ![Clock](../media/lcd7/clock.webp) | **Clock.** Hold it to switch the alarm on or off. The alarm blinks, as there is no speaker: tap for ten more minutes, hold or press LIGHT to stop it. |
+| ![Clock](../media/lcd7/clock.webp) | **Clock.** Hold it to switch the alarm on or off. The alarm blinks, and sounds if you [add a speaker](BOARD.md#sound): tap for ten more minutes, hold or press LIGHT to stop it. |
 | ![Timer](../media/lcd7/timer.webp) | **Timer.** Tap the buttons for 1, 5 or 10 minutes, tap elsewhere to start or pause, hold to reset. The rocket takes off at zero. |
 | ![Focus timer](../media/lcd7/study.webp) | **Focus timer.** Pomodoro rounds. Tap to start or pause, hold to reset. |
 | ![Sitting](../media/lcd7/move.webp) | **Move, sitting.** 25 minutes at the desk. |
@@ -103,8 +103,11 @@ overlay and the screen-off animation are therefore upstream's code.
 | `lcd7/src/Touch.cpp`    | GT911 touch                               |
 | `lcd7/src/Controls.cpp` | Buttons and tilt slider                   |
 | `lcd7/src/Motion.cpp`   | The firmware's motion code, redirected    |
-| `lcd7/src/Chips.cpp`    | I2C replies, clock, battery, sensor       |
-| `lcd7/src/Services.cpp` | Radio and update check, both off          |
+| `lcd7/src/Chips.cpp`    | I2C chips, real or made up                |
+| `lcd7/src/Clock.cpp`    | Clock chip, or a count of seconds         |
+| `lcd7/src/Battery.cpp`  | Battery voltage, or always full           |
+| `lcd7/src/Radio.cpp`    | The firmware's radio, on the card's pins  |
+| `lcd7/src/Services.cpp` | Update check, off                         |
 | `lcd7/src/Theme.cpp`    | Adds PANEL RAW to the themes              |
 | `lcd7/src/Scenes.cpp`   | Puts its pictures under the effects       |
 | `lcd7/art/make_raw.py`  | Makes the pictures in `lcd7/assets/`      |
@@ -151,15 +154,17 @@ Each picture takes 215 KB, and the asset partition is now 82% full: there is roo
 
 ### Differences from the 3.49 board
 
-The missing parts can be added: [BOARD.md](BOARD.md#adding-what-it-lacks) says which to buy and how to wire them. Phosphor does
-not use them yet.
+The missing parts can be added: [BOARD.md](BOARD.md#adding-what-it-lacks) says which to buy and how to wire them. Phosphor
+uses them when they are there.
 
 - **Brightness** darkens the pixels, because the backlight is only on or off. A new level shows with the next picture.
-- **Sound:** there is no speaker. Every radio station reports a failure, and an alarm only blinks.
+- **Sound** needs an amplifier and a speaker on the TF card slot. Without them the radio still plays, unheard, as nothing
+  can tell that they are missing. Stations at 128 kbit/s play without gaps. One at 320 kbit/s (NIGHTRIDE FM) breaks up when
+  its server is far away: this core accepts only 5.7 KB before it has to answer.
 - **Motion:** there is no sensor. The controls feed made-up samples to the firmware's own knock and shake detection, which
   may count the start of a shake as a knock too.
-- **Clock:** there is no clock chip. After a power cut it shows the build time until the network is up.
-- **Battery** always reads full.
+- **Clock:** there is no clock chip. After a power cut it counts from 1 January 1970 until the network is up.
+- **Battery** always reads full, unless it is wired to be measured.
 - **Updates** are never offered, because the published releases are for the 3.49 board.
 
 ---
@@ -170,4 +175,5 @@ not use them yet.
 fills every 5 s, and every touch and lift.
 
 Measured on the board: 33 refreshes a second, also with Wi-Fi saturated; 15 to 19 pictures a second in the ship, fish
-tank, fireplace and hourglass, where the firmware asks for 20; about 87 KB of internal RAM free.
+tank, fireplace and hourglass, where the firmware asks for 20; about 30 KB of internal RAM free,
+while the radio plays too. No fill was late while the radio played and the station, page or brightness changed.

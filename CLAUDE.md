@@ -58,6 +58,10 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
   BOOT for 5 s wipes the Wi-Fi.
 - PANEL RAW (`Theme.cpp`, `Scenes.cpp`) reports itself as `theme::AMIGA`, as about 150 places draw by theme. Do not add an
   id to the enum: some tables are indexed by it. Its flag is NVS `theme`/`raw`.
+- Sound: `Radio.cpp` sends upstream's radio to GPIO 12/11/13. Keep its smaller I2S buffers (with the library's own, Wi-Fi
+  has no RAM to start), Wi-Fi sleep off (stations starve) and the paced `memset` (a late line at every connect).
+- Motion, clock and battery are detected at boot (`Chips.cpp`, `Clock.cpp`, `Battery.cpp`). I have none of the parts yet, so
+  every change must keep working with nothing fitted.
 - Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.
 - Flicker is a bounce buffer filled late. Keep the pixel clock at 14 MHz, the CPU at 240 and the read-ahead in
   `Panel.cpp` (`AHEAD_US` 500). After a change there `late` must stay 0 with `-DLCD7_STATS` while pages and brightness

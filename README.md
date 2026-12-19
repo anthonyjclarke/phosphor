@@ -181,9 +181,8 @@ and open `http://localhost:8349`; [sim/README.md](sim/README.md) has what it nee
 ![Phosphor on the 7" display: the picture in the middle, buttons and a tilt slider under it](media/lcd7/display.webp)
 
 `lcd7/` runs the same sources on the Waveshare ESP32-S3-Touch-LCD-7 (800×480). The picture keeps its 640×172 pixels.
-Under it are buttons for what that board lacks: screen, light, knock, shake and tilt. There is no sound, so the radio
-does not play and an alarm only blinks; [the board guide](lcd7/BOARD.md#adding-what-it-lacks) shows how to wire up a speaker.
-Phosphor does not use one there yet.
+Under it are buttons for what that board lacks: screen, light, knock, shake and tilt. It has no speaker: until you
+[wire one up](lcd7/BOARD.md#adding-what-it-lacks), the radio plays unheard and an alarm only blinks.
 
 It has a fifth look, **PANEL RAW**, with backgrounds in the panel's full resolution and colors:
 

@@ -4,13 +4,18 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 
 ---
 
-## [Unreleased] 18-12-2026
+## [Unreleased] 19-12-2026
 
 ### Added
 
 - `lcd7/` and the PlatformIO environment `phosphor-lcd7`: the firmware on the Waveshare ESP32-S3-Touch-LCD-7, with its
-  sources unchanged. All pages, touch, and on-screen controls for the buttons, knock, shake and tilt;
-  no sound. See `lcd7/README.md`.
+  sources unchanged. All pages, touch, and on-screen controls for the buttons, knock, shake and tilt.
+  See `lcd7/README.md`.
+- `lcd7/`: sound. The radio, alarms and beeps play on an I2S amplifier (MAX98357A) wired to the TF card slot. Wi-Fi no
+  longer sleeps, as stations then arrive too slowly.
+- `lcd7/`: a QMI8658 motion sensor, a PCF85063A clock and the battery voltage are used when they are wired to the board, and
+  made up as before when not.
+- `lcd7/BOARD.md`: how to buy and wire the parts this board lacks: sound, motion, clock and battery level.
 - `lcd7/`: a fifth theme, PANEL RAW: the Amiga theme with every background at the panel's full resolution and colors.
 - `sim/`: a simulator that runs the firmware in a web browser, without a board. The firmware's own sources are
   compiled to WebAssembly unchanged; the panel, touch, buttons, motion sensor, storage, clock and radio are stood in

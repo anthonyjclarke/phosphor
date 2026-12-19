@@ -1,4 +1,4 @@
-// The firmware's motion code, unchanged; the sensor it reads is in Chips.cpp. See Board.cpp for how this works.
+// The firmware's motion code, unchanged; the sensor it reads, real or made up, is in Chips.cpp. See Board.cpp for how this works.
 
 #include "lcd7.h"
 #include "../../firmware/src/boards/touch349/gadget/Motion.h"
