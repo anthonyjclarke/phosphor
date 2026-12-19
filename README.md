@@ -188,12 +188,53 @@ It has a fifth look, **PANEL RAW**, with backgrounds in the panel's full resolut
 
 ![The snowy cabin, fish tank, fireplace, lighthouse, ship and hourglass in PANEL RAW](media/lcd7/scenes.webp)
 
-It needs one USB-C cable, in the socket marked **UART1**:
+[lcd7/README.md](lcd7/README.md) shows every page and how to build, flash and use it. [lcd7/BOARD.md](lcd7/BOARD.md) is
+the full guide to the board itself; the wiring below is its short form.
+
+### Wiring the 7" board
+
+To run Phosphor it needs one USB-C cable, in the socket marked **UART1**, with the **UART1 / UART2** switch on **UART1**:
 
 ![Computer or charger to the UART1 socket, the switch on UART1, an optional battery, Wi-Fi](media/lcd7/connect.svg)
 
-[lcd7/README.md](lcd7/README.md) shows every page and how to build, flash and use it. [lcd7/BOARD.md](lcd7/BOARD.md) is
-the guide to the board itself: specifications, connectors, wiring diagrams and pins.
+Everything else connects on the back:
+
+![Map of the back of the board, with the parts numbered](media/lcd7/board-map.svg)
+
+The board has no speaker, motion sensor or clock chip, and cannot measure its battery. You can add any of these; Phosphor
+has the code for all four:
+
+![Where the sound, motion, clock and battery parts connect](media/lcd7/add-map.svg)
+
+| To add        | Part                               | Connect from    | Steps                                          |
+|:--------------|:-----------------------------------|:----------------|:-----------------------------------------------|
+| Sound         | MAX98357A amplifier, 8 Ω speaker   | TF card slot    | [Sound](lcd7/BOARD.md#sound)                   |
+| Motion        | QMI8658 module                     | I2C header      | [Motion](lcd7/BOARD.md#motion-and-clock)       |
+| Clock         | PCF85063A module, CR2032 cell      | I2C header      | [Clock](lcd7/BOARD.md#motion-and-clock)        |
+| Battery level | One soldered wire, 3.7 V Li cell   | Sensor AD, TP1  | [Battery level](lcd7/BOARD.md#battery-level)   |
+
+![All wires, board on the left, added parts on the right](media/lcd7/add-wires.svg)
+
+| From the board             | GPIO  | To                          |
+|:---------------------------|:------|:----------------------------|
+| TF card slot, CMD          | 11    | Amplifier LRC               |
+| TF card slot, CLK          | 12    | Amplifier BCLK              |
+| TF card slot, DAT0         | 13    | Amplifier DIN               |
+| TF card slot, VCC (3.3 V)  | –     | Amplifier Vin               |
+| TF card slot, GND          | –     | Amplifier GND               |
+| I2C header, SCL            | 9     | Clock and motion SCL        |
+| I2C header, SDA            | 8     | Clock and motion SDA        |
+| I2C header, VCC (3.3 V)    | –     | Clock VCC, motion VDD       |
+| I2C header, GND            | –     | Clock and motion GND        |
+| Sensor AD header, AD       | 6     | TP1 on the board            |
+
+> [!WARNING]
+> Unplug USB **and** the battery before you connect anything. Keep the I2C jumper on **3V3**. Neither speaker wire may touch
+> ground. Check the battery's **+** and **−** against the print on the board: reversed, it can destroy it.
+
+**No added part has been tried yet:** the wiring comes from the schematic and the makers' documents.
+[What to buy](lcd7/BOARD.md#what-to-buy) lists the parts, and [Wiring the headers](lcd7/BOARD.md#wiring-the-headers) covers
+UART2, RS-485 and CAN, which Phosphor does not use.
 
 ## Building it yourself
 
