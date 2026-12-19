@@ -136,6 +136,12 @@ while pages changed, and as each line was cleared before it was filled, that sho
 
 Larger buffers (16 and 20 lines), a faster pixel clock and copying by DMA were measured too, and were no better.
 
+Saving a setting was a second cause. While flash is erased or written the core blocks every interrupt, for up to 16 ms, and
+three saves made 85 fills late. So each one now waits for the pause between two refreshes, and that pause is made longer,
+from 2.7 to 32 ms, by giving the panel more empty lines to count. The panel keeps its picture meanwhile. With that no fill
+was late in any test, also with saves, pages, themes, stations and brightness changing together. A save takes about a
+quarter of a second. Firmware and asset updates are not held, and flicker.
+
 ### PANEL RAW
 
 A fifth theme, after AMIGA-STYLE in Settings → Theme, or `POST /cmd` with `name=theme` and `arg=raw`. Its backgrounds
@@ -172,7 +178,7 @@ uses them when they are there.
 ## Measuring
 
 `PLATFORMIO_BUILD_FLAGS=-DLCD7_STATS pio run -e phosphor-lcd7 -t upload` logs refreshes and pictures a second and late
-fills every 5 s, and every touch and lift.
+fills every 5 s, how often and how long the pause was held for flash, and every touch and lift.
 
 Measured on the board: 33 refreshes a second, also with Wi-Fi saturated; 15 to 19 pictures a second in the ship, fish
 tank, fireplace and hourglass, where the firmware asks for 20; about 30 KB of internal RAM free,

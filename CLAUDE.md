@@ -65,7 +65,8 @@ not install on this Intel Mac). `sim/run.sh` builds and serves it on port 8349; 
 - Keep `UpdateCheck.cpp` replaced: upstream's releases are for the other board.
 - Flicker is a bounce buffer filled late. Keep the pixel clock at 14 MHz, the CPU at 240 and the read-ahead in
   `Panel.cpp` (`AHEAD_US` 500). After a change there `late` must stay 0 with `-DLCD7_STATS` while pages and brightness
-  change, not only on a still page. The USB port is UART0, so `CDC_ON_BOOT=0`.
+  change and settings are saved, not only on a still page. Flash writes block the fills, so they wait for a lengthened pause
+  between refreshes (`waitForPause`, the `esp_flash_*` wraps). Opening the USB port restarts the board. The USB port is UART0, so `CDC_ON_BOOT=0`.
 
 ---
 

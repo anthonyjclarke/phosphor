@@ -2,6 +2,8 @@
 
 #include "lcd7.h"
 #include <esp_lcd_panel_rgb.h>
+#include <esp_flash.h>
+#include <soc/lcd_cam_struct.h>
 #include <freertos/semphr.h>
 
 #define PANEL_W 800
@@ -22,6 +24,15 @@
 #define AHEAD_LINES 24
 #define AHEAD_US 500
 #define LINE_PX (PANEL_W + 4 + 8 + 8)
+#define FRAME_LINES (PANEL_H + 4 + 16 + 16)
+
+// While flash is erased or written the core blocks all interrupts, the fills' too, for up to 16 ms: every saved setting
+// showed as a flicker. So flash waits for the pause between two refreshes, and that one pause is made longer, by as many
+// lines as the LCD's 10-bit line counter allows: 30 ms, which the panel bridges with the picture it has.
+#define HOLD_LINES 1024
+#define HOLD_US 30000
+#define ERASE_US 20000          // one 4 KB sector; 16 ms was the longest seen
+#define WRITE_US(n) (1000 + (n) / 256 * 700)
 
 // CH422G: two addresses, one byte each. Outputs are EXIO0..7, and all start high:
 //   1 touch reset, 2 backlight (on or off, it cannot be dimmed), 3 panel reset, 4 TF card select (high = not selected),
@@ -50,6 +61,9 @@ static SemaphoreHandle_t swapped = nullptr;
 
 static esp_lcd_panel_io_color_trans_done_cb_t done_cb = nullptr;
 static void *done_ctx = nullptr;
+
+static volatile bool hold_wanted = false;
+static volatile uint32_t hold_end = 0;  // until when flash may be busy (micros), 0 = not at all
 
 static uint32_t duty_next = 256;
 static int light = 0;  // 0 = backlight off, else the pixel scale of 32
@@ -117,13 +131,22 @@ static void beginExpander()
 // its end, how late one started, how many ended too late, and how many lines were not in the reserve in time.
 #ifdef LCD7_STATS
 static volatile uint32_t frames = 0, fills = 0, fill_sum = 0, fill_max = 0, start_max = 0, done_max = 0, late = 0, misses = 0;
+static volatile uint32_t holds = 0, held_max = 0, pause_max = 0;  // the pause between two refreshes, held for flash or not
 
 static void IRAM_ATTR timeFill(uint32_t t0, int index)
 {
   static uint32_t due = 0;
   const uint32_t period = (uint64_t)BOUNCE_LINES * LINE_PX * F_CPU / PCLK_HZ;  // in CPU cycles
   const uint32_t now = esp_cpu_get_cycle_count();
+  static uint32_t paused = 0;
   if (index == 0) frames = frames + 1;
+  if (index == 1) paused = t0;
+  if (index == 2) {
+    const bool held = LCD_CAM.lcd_ctrl.lcd_vt_height != FRAME_LINES - 1;
+    if (held) holds = holds + 1;
+    volatile uint32_t &most = held ? held_max : pause_max;
+    if (t0 - paused > most) most = t0 - paused;
+  }
   if (index < 2) return;  // made ahead, in the pause between two refreshes
   // From the third on they are due one period apart; one that starts early moves the schedule.
   due += period;
@@ -149,6 +172,8 @@ static void logStats(uint32_t took_us)
                 (unsigned)(fill_sum / (fills + 1)), (unsigned)start_max / 240, (unsigned)done_max / 240,
                 (unsigned)((uint64_t)BOUNCE_LINES * LINE_PX * 1000000 / PCLK_HZ), (unsigned)late, (unsigned)misses,
                 (unsigned)ESP.getFreeHeap());
+  Serial.printf("lcd7: held %u times, pause %u us, held %u us\n", (unsigned)holds, (unsigned)pause_max / 240, (unsigned)held_max / 240);
+  holds = held_max = pause_max = 0;
   t0 = millis();
   f0 = frames;
   shown = longest = 0;
@@ -174,6 +199,12 @@ static inline void IRAM_ATTR readAhead()
     next_ahead < LCD7_STRIP_H ? picture[front] + next_ahead * LCD7_STRIP_W : below + (next_ahead - LCD7_STRIP_H) * LCD7_STRIP_W;
   memcpy(ahead + next_ahead % AHEAD_LINES * LCD7_STRIP_W, src, LCD7_STRIP_W * 2);
   next_ahead = next_ahead + 1;
+}
+
+static inline void IRAM_ATTR setFrameLines(int lines)
+{
+  LCD_CAM.lcd_ctrl.lcd_vt_height = lines - 1;
+  LCD_CAM.lcd_user.lcd_update = 1;
 }
 
 // Fills one buffer with the panel's lines from pixel pos on, then tops up the reserve. The pictures swap at the top of
@@ -213,6 +244,16 @@ static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int, vo
 #ifdef LCD7_STATS
   timeFill(t0, y0 / BOUNCE_LINES);
 #endif
+  // The second buffer is filled when the last line of a picture has been sent: the pause begins. The third is the first
+  // fill after it.
+  if (y0 == BOUNCE_LINES && hold_wanted) {
+    hold_wanted = false;
+    setFrameLines(HOLD_LINES);
+    hold_end = (micros() + HOLD_US) | 1;
+  } else if (y0 == 2 * BOUNCE_LINES && hold_end) {
+    hold_end = 0;
+    setFrameLines(FRAME_LINES);
+  }
   const uint32_t budget = AHEAD_US * (uint32_t)(F_CPU / 1000000);
   while (next_ahead < USED_LINES && next_ahead < next_out + AHEAD_LINES && esp_cpu_get_cycle_count() - t0 < budget) readAhead();
   return woken == pdTRUE;
@@ -221,6 +262,39 @@ static bool IRAM_ATTR onFill(esp_lcd_panel_handle_t, void *buf, int pos, int, vo
 // The firmware's battery saver slows the processor to 80 MHz, too slow for the fills, and there is no battery to save.
 // The linker sends its calls here (--wrap in platformio.ini).
 extern "C" bool __wrap_setCpuFrequencyMhz(uint32_t) { return true; }
+
+// Waits for a pause with need_us left in it. Short writes share one. Gives up after a while, as a flicker is better than
+// a setting that is not saved.
+static void waitForPause(int need_us)
+{
+  if (!rgb || xTaskGetSchedulerState() != taskSCHEDULER_RUNNING || xPortInIsrContext()) return;
+  for (const uint32_t t0 = millis(); millis() - t0 < 200;) {
+    const uint32_t end = hold_end;
+    if (end && (int32_t)(end - micros()) > need_us) return;
+    hold_wanted = true;
+    vTaskDelay(1);
+  }
+}
+
+// The linker sends the core's calls here, those of the settings and of the file system (--wrap in platformio.ini).
+extern "C" esp_err_t __real_esp_flash_erase_region(esp_flash_t *chip, uint32_t start, uint32_t len);
+extern "C" esp_err_t __wrap_esp_flash_erase_region(esp_flash_t *chip, uint32_t start, uint32_t len)
+{
+  esp_err_t err = ESP_OK;
+  if (len >= 0x10000 || len % 0x1000) return __real_esp_flash_erase_region(chip, start, len);  // an update, not a setting
+  for (uint32_t at = 0; at < len && err == ESP_OK; at += 0x1000) {
+    waitForPause(ERASE_US);
+    err = __real_esp_flash_erase_region(chip, start + at, 0x1000);
+  }
+  return err;
+}
+
+extern "C" esp_err_t __real_esp_flash_write(esp_flash_t *chip, const void *data, uint32_t address, uint32_t len);
+extern "C" esp_err_t __wrap_esp_flash_write(esp_flash_t *chip, const void *data, uint32_t address, uint32_t len)
+{
+  if (len < 0x1000) waitForPause(WRITE_US(len));  // an update writes whole sectors
+  return __real_esp_flash_write(chip, data, address, len);
+}
 
 static void beginPanel()
 {

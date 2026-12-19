@@ -4,7 +4,7 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 
 ---
 
-## [Unreleased] 19-12-2026
+## [Unreleased] 20-12-2026
 
 ### Added
 
@@ -30,6 +30,8 @@ Changes in this fork. Upstream's own history is in its releases and in `README.m
 
 ### Fixed
 
+- `lcd7/`: flicker when a setting is saved. Writing flash stops the panel's line buffers from being filled, so it now waits
+  for a pause between two refreshes, made long enough for it.
 - `lcd7/`: black lines while pages or the brightness change. The read-ahead gets more time, and a line is no longer
   cleared before it is filled.
 - `lcd7/`: flicker on the 7" panel. Its line buffers were often filled too late from PSRAM; lines are now read ahead into
