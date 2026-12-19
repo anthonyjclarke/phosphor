@@ -1,173 +1,190 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#F2EFE6">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 860" width="1280" height="860" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#F2EFE6">
   <title>Sound</title>
-  <desc>An I2S amplifier on the TF card contacts. The microSD sniffer connects CLK to BCLK, CMD to LRC, DAT0 to DIN and VSS to GND. UART2 supplies 3V3 to Vin and joins VSS at GND. The ground wire bridges over the power wire. The amplifier's + and - terminals connect to the matching speaker contacts.</desc>
+  <desc>Five wires from the TF card slot to the amplifier. CMD to LRC, CLK to BCLK, DAT0 to DIN, GND to GND, VCC to Vin. The amplifier connects to an 8 ohm, 1 W loudspeaker.</desc>
   <defs>
-    <linearGradient id="metal" x2="0" y2="1">
-      <stop stop-color="#E8E4DA"/>
-      <stop offset=".5" stop-color="#A9B0C0"/>
-      <stop offset="1" stop-color="#E8E4DA"/>
+    <linearGradient id="metal">
+      <stop stop-color="#929CA8"/>
+      <stop offset=".18" stop-color="#E8E4DA"/>
+      <stop offset=".68" stop-color="#BDC2C6"/>
+      <stop offset="1" stop-color="#F2EFE6"/>
     </linearGradient>
-    <radialGradient id="cone">
+    <radialGradient id="cone" cx=".42" cy=".3" r=".72">
       <stop stop-color="#12141C"/>
-      <stop offset=".92" stop-color="#363E50"/>
-      <stop offset="1" stop-color="#252B39"/>
+      <stop offset=".65" stop-color="#303849"/>
+      <stop offset="1" stop-color="#171B26"/>
     </radialGradient>
-    <radialGradient id="cap" cx=".34" cy=".26" r=".76">
-      <stop stop-color="#586174"/>
-      <stop offset=".65" stop-color="#303747"/>
-      <stop offset="1" stop-color="#161A24"/>
-    </radialGradient>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#646F82"/>
+      <stop offset="1" stop-color="#272E3C"/>
+    </linearGradient>
     <g id="pin">
-      <circle r="10" fill="#12141C" stroke="#E8E4DA" stroke-width="2"/>
-      <circle r="5" fill="currentColor"/>
-    </g>
-    <g id="idle">
-      <circle r="9" fill="#1B1F2B" stroke="#8B93A7" stroke-width="2"/>
-      <circle r="3" fill="#8B93A7"/>
-    </g>
-    <g id="screw">
-      <circle r="16" fill="#3A4256"/>
-      <circle r="13" fill="url(#metal)"/>
-      <path d="M-7 7 7-7" stroke="#3A4256" stroke-width="4" stroke-linecap="round"/>
+      <circle r="10" fill="#12141C" stroke="#E8E4DA" stroke-width="3"/>
+      <circle r="4" fill="currentColor"/>
     </g>
     <g id="bolt">
-      <circle r="6" fill="#12141C" stroke="#596278"/>
-      <path d="M-3 0H3" stroke="#8B93A7" stroke-width="2"/>
+      <circle r="6" fill="#12141C" stroke="#798494" stroke-width="1.5"/>
+      <path d="M-3 3L3 -3" stroke="#798494" stroke-width="2"/>
     </g>
+    <g id="screw">
+      <circle r="16" fill="#353E4D"/>
+      <circle r="13" fill="url(#metal)"/>
+      <path d="M-7 7L7 -7" stroke="#515865" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path id="blue" d="M455 417H554Q564 417 564 407V385
+      C547 385 547 365 564 365V343C547 343 547 323 564 323V266Q564 256 574 256H730"/>
+    <path id="yellow" d="M455 459H598Q608 459 608 449V385
+      C591 385 591 365 608 365V343C591 343 591 323 608 323V315Q608 305 618 305H730"/>
   </defs>
-  <rect width="1280" height="760" rx="18" fill="#12141C"/>
-  <text x="32" y="46" font-size="28" font-weight="bold">Sound</text>
-  <text x="32" y="80" font-size="21" fill="#A9B0C0">An I2S amplifier on the TF card contacts</text>
 
+  <rect width="1280" height="860" rx="18" fill="#12141C"/>
+  <g font-size="28" font-weight="bold">
+    <text x="40" y="48">Sound</text>
+  </g>
+  <text x="40" y="82" font-size="20" fill="#A9B0C0">Five wires from the TF card slot to the amplifier</text>
   <g fill="#1B1F2B" stroke="#3A4256" stroke-width="1.5">
-    <rect x="538" y="108" width="348" height="494" rx="16"/>
-    <rect x="944" y="108" width="304" height="494" rx="16"/>
-    <rect x="32" y="622" width="1216" height="116" rx="14"/>
+    <rect x="32" y="106" width="1216" height="452" rx="18"/>
+    <rect x="32" y="576" width="1216" height="180" rx="18"/>
   </g>
-  <!-- Card socket and inserted breakout -->
-  <g fill="#123C33" stroke="#2E7D6B" stroke-width="2">
-    <rect x="32" y="108" width="382" height="272" rx="16"/>
-    <rect x="32" y="400" width="382" height="202" rx="16"/>
-    <rect x="550" y="174" width="324" height="414" rx="10"/>
+  <g font-size="28" font-weight="bold">
+    <text x="54" y="151">TF card slot</text>
+    <text x="855" y="151" text-anchor="middle">MAX98357A amplifier</text>
+    <text x="1136" y="151" text-anchor="middle">8 ohm, 1 W</text>
   </g>
-  <text x="50" y="149" font-size="28" font-weight="bold">TF card slot</text>
-  <text x="398" y="148" text-anchor="end" font-size="16" fill="#FFB54A">microSD sniffer</text>
-  <rect x="48" y="180" width="94" height="184" rx="7" fill="#0C2824"/>
-  <path d="M97 206H130L147 177H395Q404 177 404 186V358Q404 367 395 367H147L130 338H97Z" fill="#102E2B" stroke="#2E7D6B" stroke-width="2"/>
-  <path d="M108 212H131M108 252H131M108 292H131M108 332H131" stroke="#FFB54A" stroke-width="4"/>
-  <path d="M54 186H127V221Q108 230 108 247V297Q108 314 127 323V358H54Z" fill="url(#metal)" stroke="#E8E4DA" stroke-width="2"/>
-  <path d="M65 203H88M65 341H88M68 229V315" stroke="#596278" stroke-width="5" stroke-linecap="round"/>
-  <path d="M148 225H376M148 272H376M148 319H376" stroke="#2E7D6B" opacity=".6"/>
-  <g font-weight="bold">
-    <text x="146" y="208">CLK</text>
-    <text x="146" y="255">CMD</text>
-    <text x="146" y="302">DAT0</text>
-    <text x="146" y="349">VSS</text>
-  </g>
-  <g fill="#A9B0C0" font-size="16">
-    <text x="204" y="208">contact 5, GPIO 12</text>
-    <text x="204" y="255">contact 3, GPIO 11</text>
-    <text x="204" y="302">contact 7, GPIO 13</text>
-    <text x="204" y="349">contact 6, ground</text>
-  </g>
-  <use href="#pin" x="394" y="202" color="#5AB0FF"/>
-  <use href="#pin" x="394" y="249" color="#7BE08A"/>
-  <use href="#pin" x="394" y="296" color="#5AB0FF"/>
-  <use href="#pin" x="394" y="343" color="#8B93A7"/>
 
-  <text x="50" y="438" font-size="28" font-weight="bold">UART2 header</text>
-  <path d="M50 450H354" stroke="#2E7D6B"/>
-  <rect x="372" y="451" width="36" height="143" rx="6" fill="#E8E4DA"/>
-  <path d="M374 488H406M374 524H406M374 560H406" stroke="#A9B0C0"/>
+  <!-- TF socket and inserted tongue -->
+  <rect x="52" y="238" width="118" height="236" rx="12" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+  <path d="M83 239V266L99 282V310M96 239V261L112 277V306M140 239V300M88 474V430L110 408M102 474V436L122 416M144 474V400" stroke="#2E7D6B" stroke-width="3" fill="none"/>
+  <use xlink:href="#bolt" x="68" y="255"/>
+  <use xlink:href="#bolt" x="68" y="457"/>
+  <rect x="65" y="294" width="90" height="124" rx="6" fill="url(#metal)"/>
+  <path d="M74 307H132V405H74Z" stroke="#86939D" fill="none"/>
+  <path d="M82 319H109M82 393H109" stroke="#596371" stroke-width="5"/>
+  <rect x="134" y="303" width="18" height="106" rx="3" fill="#12141C"/>
+  <path d="M139 313H168L179 324H200V399H139Z" fill="#8E2430" stroke="#CA5560" stroke-width="2"/>
+  <rect x="126" y="294" width="17" height="124" rx="3" fill="url(#metal)" stroke="#87939E"/>
+
+  <!-- Sniffer and empty socket -->
+  <rect x="185" y="178" width="290" height="356" rx="12" fill="#8E2430" stroke="#CF5863" stroke-width="2"/>
+  <text x="201" y="222" font-size="19" font-weight="bold">microSD sniffer</text>
+  <path d="M201 239H275M218 287V255M233 287V266M248 287V255M263 287V266M216 424V475L238 497H271M232 424V468L248 484H271M248 424V461L258 471H271" stroke="#B5404C" stroke-width="3" fill="none"/>
+  <g fill="#D77973">
+    <circle cx="218" cy="255" r="4"/><circle cx="233" cy="266" r="4"/>
+    <circle cx="248" cy="255" r="4"/><circle cx="263" cy="266" r="4"/>
+  </g>
+  <rect x="199" y="286" width="78" height="140" rx="6" fill="#292B34"/>
+  <path d="M200 294H276V416H250Q238 401 226 416H200Z" fill="url(#metal)" stroke="#E8E4DA"/>
+  <path d="M209 310H267V393H209ZM218 330V367L225 376M258 330V367L251 376" fill="none" stroke="#8A959E" stroke-width="2"/>
+  <path d="M205 421H271" stroke="#090C13" stroke-width="7" stroke-linecap="round"/>
   <g font-weight="bold">
-    <text x="52" y="476">3V3</text>
-    <text x="52" y="512">GND</text>
-    <text x="52" y="548" fill="#A9B0C0">RXD</text>
-    <text x="52" y="584" fill="#A9B0C0">TXD</text>
+    <g fill="#A9B0C0">
+      <text x="384" y="213">DAT2</text>
+      <text x="384" y="255">CD</text>
+      <text x="384" y="507">DAT1</text>
+    </g>
+    <text x="292" y="297">CMD</text>
+    <text x="292" y="339">GND</text>
+    <text x="292" y="381">VCC</text>
+    <text x="292" y="423">CLK</text>
+    <text x="292" y="465">DAT0</text>
   </g>
-  <g fill="#A9B0C0" font-size="16">
-    <text x="128" y="548">not used</text>
-    <text x="128" y="584">not used</text>
+  <g fill="#A9B0C0">
+    <text x="354" y="297">GPIO 11</text>
+    <text x="354" y="339">ground</text>
+    <text x="354" y="381">3.3 V</text>
+    <text x="354" y="423">GPIO 12</text>
+    <text x="354" y="465">GPIO 13</text>
   </g>
-  <use href="#pin" x="390" y="470" color="#FF5C5C"/>
-  <use href="#pin" x="390" y="506" color="#8B93A7"/>
-  <use href="#idle" x="390" y="542"/>
-  <use href="#idle" x="390" y="578"/>
 
   <!-- Amplifier -->
-  <text x="712" y="149" font-size="28" font-weight="bold" text-anchor="middle">MAX98357A amplifier</text>
+  <rect x="710" y="178" width="298" height="356" rx="12" fill="#16406B" stroke="#3976A6" stroke-width="2"/>
   <g font-weight="bold">
-    <text x="593" y="208">BCLK</text>
-    <text x="593" y="255">LRC</text>
-    <text x="593" y="302">DIN</text>
-    <text x="593" y="349">GND</text>
-    <text x="593" y="476">Vin</text>
-    <text x="593" y="526" fill="#A9B0C0">GAIN</text>
-    <text x="593" y="569" fill="#A9B0C0">SD</text>
+    <text x="754" y="213">LRC</text>
+    <text x="754" y="262">BCLK</text>
+    <text x="754" y="311">DIN</text>
+    <g fill="#A9B0C0">
+      <text x="754" y="360">GAIN</text>
+      <text x="754" y="409">SD</text>
+    </g>
+    <text x="754" y="458">GND</text>
+    <text x="754" y="507">Vin</text>
   </g>
-  <path d="M566 495H858" stroke="#2E7D6B"/>
-  <g fill="#A9B0C0" font-size="16">
-    <text x="669" y="526">leave open</text>
-    <text x="669" y="569">leave open</text>
+  <g fill="#A9B0C0">
+    <text x="820" y="360">leave open</text>
+    <text x="820" y="409">leave open</text>
   </g>
-  <use href="#pin" x="568" y="202" color="#5AB0FF"/>
-  <use href="#pin" x="568" y="249" color="#7BE08A"/>
-  <use href="#pin" x="568" y="296" color="#5AB0FF"/>
-  <use href="#pin" x="568" y="343" color="#8B93A7"/>
-  <use href="#pin" x="568" y="470" color="#FF5C5C"/>
-  <use href="#idle" x="568" y="520"/>
-  <use href="#idle" x="568" y="563"/>
-  <rect x="798" y="265" width="70" height="140" rx="7" fill="#E8E4DA"/>
-  <path d="M798 335H868" stroke="#8B93A7" stroke-width="2"/>
-  <use href="#screw" x="821" y="300"/>
-  <use href="#screw" x="821" y="370"/>
-  <use href="#pin" x="854" y="300" color="#FFB54A"/>
-  <use href="#pin" x="854" y="370" color="#E8E4DA"/>
-  <g font-size="26" font-weight="bold" text-anchor="middle">
-    <text x="776" y="309">+</text>
-    <text x="776" y="378">-</text>
+  <path d="M816 207H841L873 239M816 256H860M816 305H841L873 273M914 239H951L973 261V310M913 273H935L950 288V310M951 402V485H832M966 402V501H832" fill="none" stroke="#29608F" stroke-width="3"/>
+  <rect x="855" y="220" width="66" height="72" rx="5" fill="#12141C" stroke="#536379"/>
+  <circle cx="867" cy="232" r="3" fill="#798494"/>
+  <use xlink:href="#bolt" x="985" y="200"/>
+  <use xlink:href="#bolt" x="985" y="512"/>
+  <rect x="925" y="304" width="74" height="104" rx="6" fill="#E8E4DA" stroke="#ADB4BA" stroke-width="2"/>
+  <path d="M926 356H998" stroke="#939BA7" stroke-width="2"/>
+  <g font-size="22" font-weight="bold" fill="#12141C">
+    <text x="932" y="338">+</text>
+    <text x="935" y="389">-</text>
+  </g>
+  <use xlink:href="#screw" x="972" y="330"/>
+  <use xlink:href="#screw" x="972" y="382"/>
+
+  <!-- Speaker -->
+  <rect x="1042" y="308" width="38" height="96" rx="6" fill="#E8E4DA"/>
+  <circle cx="1142" cy="356" r="90" fill="url(#rim)" stroke="#8B93A7" stroke-width="2"/>
+  <circle cx="1142" cy="356" r="76" fill="#11151E" stroke="#202734" stroke-width="3"/>
+  <circle cx="1142" cy="356" r="64" fill="url(#cone)" stroke="#525C70" stroke-width="2"/>
+  <circle cx="1142" cy="356" r="29" fill="url(#rim)" stroke="#10141D" stroke-width="4"/>
+  <use xlink:href="#bolt" x="1142" y="273"/>
+  <use xlink:href="#bolt" x="1142" y="439"/>
+  <use xlink:href="#bolt" x="1225" y="356"/>
+  <use xlink:href="#pin" x="1058" y="330" color="#FFB54A"/>
+  <use xlink:href="#pin" x="1058" y="382" color="#F2EFE6"/>
+
+  <g opacity=".55" color="#8B93A7">
+    <use xlink:href="#pin" x="455" y="207"/>
+    <use xlink:href="#pin" x="455" y="249"/>
+    <use xlink:href="#pin" x="455" y="501"/>
+    <use xlink:href="#pin" x="730" y="354"/>
+    <use xlink:href="#pin" x="730" y="403"/>
+  </g>
+  <g color="#7BE08A"><use xlink:href="#pin" x="455" y="291"/><use xlink:href="#pin" x="730" y="207"/></g>
+  <g color="#5AB0FF"><use xlink:href="#pin" x="455" y="417"/><use xlink:href="#pin" x="730" y="256"/></g>
+  <g color="#F2C94C"><use xlink:href="#pin" x="455" y="459"/><use xlink:href="#pin" x="730" y="305"/></g>
+  <g color="#8B93A7"><use xlink:href="#pin" x="455" y="333"/><use xlink:href="#pin" x="730" y="452"/></g>
+  <g color="#FF5C5C"><use xlink:href="#pin" x="455" y="375"/><use xlink:href="#pin" x="730" y="501"/></g>
+
+  <g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#7BE08A" d="M455 291H508Q518 291 518 281V217Q518 207 528 207H730"/>
+    <path stroke="#8B93A7" d="M455 333H674Q684 333 684 343V442Q684 452 694 452H730"/>
+    <path stroke="#FF5C5C" d="M455 375H638Q648 375 648 385V491Q648 501 658 501H730"/>
+    <g stroke="#1B1F2B" stroke-width="14">
+      <use xlink:href="#blue"/><use xlink:href="#yellow"/>
+    </g>
+    <use xlink:href="#blue" stroke="#5AB0FF"/>
+    <use xlink:href="#yellow" stroke="#F2C94C"/>
+    <path stroke="#12141C" stroke-width="10" d="M972 330H1058M972 382H1058"/>
+    <path stroke="#FFB54A" d="M972 330H1058"/>
+    <path stroke="#F2EFE6" d="M972 382H1058"/>
   </g>
 
-  <!-- Speaker frame, surround, cone and dust cap -->
-  <g transform="translate(1110 335)">
-    <circle r="126" fill="#252B39" stroke="#596278" stroke-width="3"/>
-    <circle r="107" fill="#12141C" stroke="#3A4256" stroke-width="2"/>
-    <circle r="97" fill="url(#cone)" stroke="#252B39" stroke-width="9"/>
-    <circle r="90" fill="none" stroke="#596278" stroke-width="2"/>
-    <circle r="44" fill="#12141C"/>
-    <circle r="40" fill="url(#cap)" stroke="#596278"/>
-    <use href="#bolt" x="-82" y="-82"/>
-    <use href="#bolt" x="82" y="-82"/>
-    <use href="#bolt" x="-82" y="82"/>
-    <use href="#bolt" x="82" y="82"/>
+  <!-- Wiring table -->
+  <text x="70" y="675" font-size="28" font-weight="bold">Wire by wire</text>
+  <path stroke="#3A4256" d="M353 595V737M390 618H1206M390 650H1206M390 682H1206M390 714H1206"/>
+  <g stroke-linecap="round" stroke-width="6">
+    <path stroke="#7BE08A" d="M427 602H505"/>
+    <path stroke="#5AB0FF" d="M427 634H505"/>
+    <path stroke="#F2C94C" d="M427 666H505"/>
+    <path stroke="#8B93A7" d="M427 698H505"/>
+    <path stroke="#FF5C5C" d="M427 730H505"/>
   </g>
-  <rect x="958" y="280" width="50" height="110" rx="7" fill="#E8E4DA"/>
-  <use href="#pin" x="972" y="300" color="#FFB54A"/>
-  <use href="#pin" x="972" y="370" color="#E8E4DA"/>
-  <g fill="#12141C" font-size="22" text-anchor="middle" font-weight="bold">
-    <text x="995" y="308">+</text>
-    <text x="995" y="377">-</text>
+  <g font-size="18" font-weight="bold">
+    <text x="590" y="608">CMD <tspan x="805" fill="#A9B0C0" font-weight="normal">to</tspan> <tspan x="1010">LRC</tspan></text>
+    <text x="590" y="640">CLK <tspan x="805" fill="#A9B0C0" font-weight="normal">to</tspan> <tspan x="1010">BCLK</tspan></text>
+    <text x="590" y="672">DAT0 <tspan x="805" fill="#A9B0C0" font-weight="normal">to</tspan> <tspan x="1010">DIN</tspan></text>
+    <text x="590" y="704">GND <tspan x="805" fill="#A9B0C0" font-weight="normal">to</tspan> <tspan x="1010">GND</tspan></text>
+    <text x="590" y="736">VCC <tspan x="805" fill="#A9B0C0" font-weight="normal">to</tspan> <tspan x="1010">Vin</tspan></text>
   </g>
-  <text x="1096" y="526" font-size="22" text-anchor="middle" font-weight="bold">8 ohm, 1 W or more</text>
-
-  <!-- Wire centre lines terminate at contact centres. -->
-  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M394 202H568M394 296H568" stroke="#5AB0FF"/>
-    <path d="M394 249H568" stroke="#7BE08A"/>
-    <path d="M394 343H568" stroke="#8B93A7"/>
-    <path d="M390 470H568" stroke="#FF5C5C"/>
-    <path d="M510 484V482A12 12 0 0 0 510 458V456" stroke="#12141C" stroke-width="13"/>
-    <path d="M390 506H498Q510 506 510 494V482A12 12 0 0 0 510 458V343" stroke="#8B93A7"/>
-    <path d="M854 300H972" stroke="#FFB54A"/>
-    <path d="M854 370H972" stroke="#E8E4DA"/>
+  <path stroke="#FFB54A" stroke-width="4" stroke-linecap="round" d="M44 785V798M44 818V831"/>
+  <g font-size="19">
+    <text x="62" y="798" fill="#FFB54A" font-weight="bold">Neither speaker wire may touch ground.</text>
+    <text x="62" y="831">Leave the socket of the sniffer empty.</text>
   </g>
-  <circle cx="510" cy="343" r="7" fill="#8B93A7"/>
-  <g fill="#FFB54A">
-    <circle cx="57" cy="648" r="4"/>
-    <circle cx="57" cy="680" r="4"/>
-    <circle cx="57" cy="712" r="4"/>
-  </g>
-  <text x="76" y="654">Neither speaker wire may touch ground.</text>
-  <text x="76" y="686">No TF card while this is fitted: it uses the same contacts.</text>
-  <text x="76" y="718">The 3.3 V supply is shared with the processor: use an 8 ohm speaker.</text>
 </svg>

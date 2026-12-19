@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#F2EFE6">
+  <title>Battery level</title>
+  <desc>Right half of the back of the board. One amber wire connects TP1 to AD, the top pin of Sensor AD. The red battery lead connects to + and the black lead to -.</desc>
+  <defs>
+    <linearGradient id="foil" x2="1" y2=".2">
+      <stop stop-color="#8B93A7"/>
+      <stop offset=".08" stop-color="#CDD2DC"/>
+      <stop offset=".35" stop-color="#ECEEF1"/>
+      <stop offset=".9" stop-color="#BBC1CD"/>
+      <stop offset="1" stop-color="#838B9D"/>
+    </linearGradient>
+    <radialGradient id="solder" cx=".32" cy=".26" r=".76">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#CBD3DB"/>
+      <stop offset="1" stop-color="#717E91"/>
+    </radialGradient>
+    <pattern id="contacts" width="8" height="10" patternUnits="userSpaceOnUse">
+      <rect width="4" height="10" fill="#C29A61"/>
+    </pattern>
+    <g id="hole">
+      <circle r="28" fill="none" stroke="#2E7D6B" stroke-width="2"/>
+      <circle r="25" fill="#12141C"/>
+      <circle r="23" fill="none" stroke="#080B11" stroke-width="3"/>
+    </g>
+    <g id="pin">
+      <rect x="-11" y="-6" width="22" height="12" rx="2" fill="#575B60"/>
+      <rect x="-5" y="-3" width="10" height="6" rx="1" fill="#D8B579"/>
+    </g>
+    <g id="terminal">
+      <rect width="65" height="95" rx="4" fill="#0F2A26" stroke="#2E7D6B"/>
+      <rect x="5" y="7" width="55" height="39" rx="3" fill="#242A35"/>
+      <path d="M15 18H50" stroke="#BFA475" stroke-width="7" stroke-dasharray="7 7"/>
+      <rect x="9" y="10" width="29" height="29" rx="3" fill="#454D5D" stroke="#707989"/>
+      <path d="M16 17H31M16 23H31M16 29H31" stroke="#222733" stroke-width="3"/>
+      <rect x="5" y="51" width="55" height="44" rx="3" fill="#E8E4DA"/>
+      <path d="M11 57H54V88H11Z" fill="#777A77"/>
+      <path d="M22 66V80M43 66V80" stroke="#D8B579" stroke-width="6"/>
+    </g>
+  </defs>
+  <rect width="1280" height="760" rx="18" fill="#12141C"/>
+  <text x="36" y="50" font-size="28" font-weight="bold">Battery level</text>
+  <text x="36" y="81" fill="#A9B0C0" font-size="20">One wire from TP1 to AD</text>
+
+  <rect x="36" y="110" width="414" height="614" rx="16" fill="#1B1F2B" stroke="#3A4256"/>
+  <path d="M60 191H426M60 272H426M60 353H426M60 434H426M60 515H426" stroke="#3A4256"/>
+  <g fill="#FFB54A" fill-opacity=".1" stroke="#FFB54A" stroke-opacity=".55">
+    <circle cx="76" cy="151" r="17"/>
+    <circle cx="76" cy="232" r="17"/>
+    <circle cx="76" cy="313" r="17"/>
+    <circle cx="76" cy="394" r="17"/>
+    <circle cx="76" cy="475" r="17"/>
+    <circle cx="76" cy="556" r="17"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" fill="#FFB54A">
+    <text x="76" y="157">1</text>
+    <text x="76" y="238">2</text>
+    <text x="76" y="319">3</text>
+    <text x="76" y="400">4</text>
+    <text x="76" y="481">5</text>
+    <text x="76" y="562">6</text>
+  </g>
+  <g>
+    <text x="108" y="157">Unplug USB and the battery.</text>
+    <text x="108" y="226">Plug the 3-pin HY2.0 cable<tspan x="108" dy="24"> into Sensor AD.</tspan></text>
+    <text x="108" y="307">Find its AD wire with a<tspan x="108" dy="24"> multimeter.</tspan></text>
+    <text x="108" y="400">Solder that wire to TP1.</text>
+    <text x="108" y="481">Insulate the other two wires.</text>
+    <text x="108" y="550">Connect the battery, then<tspan x="108" dy="24"> start the board.</tspan></text>
+  </g>
+  <rect x="58" y="605" width="370" height="96" rx="10" fill="#12141C" stroke="#3A4256"/>
+  <text x="76" y="644" font-size="17">TP1 carries a third of the battery<tspan x="76" dy="25"> voltage: </tspan><tspan fill="#FFB54A" font-weight="bold">1.4 V when full.</tspan></text>
+
+  <!-- Board crop, drawing origin (780,18) maps to (490,110). -->
+  <path d="M490 110H834Q848 110 848 124V710Q848 724 834 724H490" fill="#123C33" stroke="#2E7D6B" stroke-width="2"/>
+  <path d="M490 110V724" stroke="#2E7D6B" stroke-width="2" stroke-dasharray="6 6"/>
+  <use href="#hole" x="718" y="150"/>
+  <use href="#hole" x="718" y="562"/>
+  <g fill="none" stroke="#226050" stroke-width="2" opacity=".7">
+    <path d="M492 143H609L645 179H679M492 153H603L639 189H679"/>
+    <path d="M491 267H526L552 293V427L521 458H491M491 277H522L542 297V423L517 448H491"/>
+    <path d="M800 325H746L709 362H651L620 393V435M800 341H744L713 372H655L630 397V435"/>
+    <path d="M491 608H582L643 547V527M491 620H586L653 553V527"/>
+  </g>
+  <!-- Edge of the display socket and the voltage jumper -->
+  <rect x="490" y="493" width="64" height="56" fill="#E8E4DA"/>
+  <rect x="490" y="497" width="58" height="9" fill="url(#contacts)"/>
+  <rect x="490" y="520" width="64" height="23" fill="#414855"/>
+  <rect x="519" y="189" width="45" height="46" rx="3" fill="#1B1F2B" stroke="#2E7D6B"/>
+  <path d="M526 200H558M526 224H558" stroke="#D8B579" stroke-width="6" stroke-dasharray="6 7"/>
+  <rect x="522" y="194" width="25" height="36" rx="3" fill="#485062"/>
+  <path d="M528 201H541M528 208H541M528 215H541M528 222H541" stroke="#272C36" stroke-width="3"/>
+
+  <!-- Right edge headers -->
+  <g fill="#E8E4DA" stroke="#B7B5AF">
+    <rect x="800" y="193" width="37" height="51" rx="4"/>
+    <rect x="800" y="259" width="37" height="40" rx="4"/>
+    <rect x="800" y="308" width="37" height="81" rx="4"/>
+    <rect x="800" y="397" width="37" height="39" rx="4"/>
+    <rect x="759" y="456" width="62" height="68" rx="5"/>
+  </g>
+  <g fill="#C4BFB5">
+    <path d="M797 210H804V227H797ZM797 271H804V287H797ZM797 335H804V362H797ZM797 409H804V424H797Z"/>
+    <rect x="765" y="464" width="13" height="52" rx="2"/>
+  </g>
+  <use href="#pin" x="819" y="202"/>
+  <use href="#pin" x="819" y="218.5"/>
+  <use href="#pin" x="819" y="235"/>
+  <use href="#pin" x="819" y="270"/>
+  <use href="#pin" x="819" y="288"/>
+  <use href="#pin" x="819" y="320"/>
+  <use href="#pin" x="819" y="339"/>
+  <use href="#pin" x="819" y="358"/>
+  <use href="#pin" x="819" y="377"/>
+  <use href="#pin" x="819" y="408"/>
+  <use href="#pin" x="819" y="425"/>
+  <use href="#pin" x="803" y="473"/>
+  <use href="#pin" x="803" y="507"/>
+  <g text-anchor="end" font-weight="bold">
+    <text x="784" y="234">Sensor AD</text>
+    <text x="784" y="285">CAN</text>
+    <text x="784" y="355">I2C</text>
+    <text x="784" y="423">RS-485</text>
+    <text x="725" y="496" font-size="16">battery socket</text>
+    <text x="747" y="480" font-size="23">+</text>
+    <text x="745" y="513" font-size="23">-</text>
+  </g>
+  <g font-size="16">
+    <path d="M850 202H865M850 218.5H858L865 225M850 235H856L865 248" fill="none" stroke="#687389" stroke-width="1.5"/>
+    <text x="875" y="207" fill="#FFB54A" font-weight="bold">AD</text>
+    <text x="911" y="207" fill="#A9B0C0">GPIO 6</text>
+    <text x="875" y="231">GND</text>
+    <text x="875" y="254">3V3</text>
+  </g>
+  <g fill="#C4BFB5" stroke="#414855" stroke-width="4">
+    <rect x="809" y="545" width="28" height="10" rx="2"/>
+    <rect x="809" y="563" width="28" height="10" rx="2"/>
+    <rect x="809" y="581" width="28" height="10" rx="2"/>
+  </g>
+  <use href="#terminal" x="659" y="625"/>
+  <use href="#terminal" x="757" y="625"/>
+  <rect x="505" y="680" width="77" height="31" rx="4" fill="#A9B0C0"/>
+  <rect x="512" y="686" width="63" height="19" rx="3" fill="#12141C"/>
+  <rect x="515" y="687" width="27" height="24" rx="2" fill="#444B59"/>
+  <path d="M521 691V707M528 691V707M535 691V707" stroke="#212531" stroke-width="3"/>
+
+  <!-- TP1 (905,560) to AD -->
+  <circle cx="577" cy="486" r="13" fill="none" stroke="#FFB54A" stroke-width="2"/>
+  <circle cx="577" cy="486" r="5" fill="#CF8753"/>
+  <text x="599" y="465" fill="#FFB54A" font-weight="bold">TP1</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="sense" d="M577 486V216Q577 202 591 202H819" stroke="#FFB54A" stroke-width="8"/>
+    <circle cx="577" cy="486" r="7" fill="url(#solder)" stroke="#CF8753" stroke-width="2"/>
+    <circle cx="819" cy="202" r="5" fill="#FFB54A"/>
+  </g>
+
+  <!-- Single cell and its two terminals -->
+  <text x="1124" y="310" text-anchor="middle" font-size="20" font-weight="bold">Li battery, 3.7 V</text>
+  <rect x="1024" y="334" width="200" height="286" rx="12" fill="url(#foil)" stroke="#B6BDCB" stroke-width="2"/>
+  <rect x="1034" y="345" width="180" height="264" rx="12" fill="url(#foil)" stroke="#F2EFE6" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M1045 357H1203M1045 597H1203" stroke="#8B93A7" stroke-width="3" stroke-dasharray="2 4"/>
+  <rect x="1020" y="374" width="34" height="212" rx="4" fill="#303440"/>
+  <rect x="1024" y="380" width="6" height="200" rx="3" fill="#454C5D"/>
+  <use href="#pin" x="1036" y="473"/>
+  <use href="#pin" x="1036" y="507"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M1036 473H803" stroke="#FF5C5C" stroke-width="9"/>
+    <path d="M1036 507H803" stroke="#A9B0C0" stroke-width="11"/>
+    <path d="M1036 507H803" stroke="#090A0D" stroke-width="7"/>
+  </g>
+</svg>

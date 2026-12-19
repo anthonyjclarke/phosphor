@@ -1,0 +1,18 @@
+Write one hand-made SVG technical illustration and save it as add-parts.svg in the current folder. Create no other file besides it (temporary files for checking are fine, delete them afterwards).
+Look: a polished technical illustration for a hardware guide. viewBox="0 0 1280 1060", with its own full-size opaque background (#12141C, rounded corners 18), so it reads on light and dark pages. Panels #1B1F2B with thin #3A4256 strokes; circuit board #123C33 with a #2E7D6B edge; connectors off-white #E8E4DA; text #F2EFE6, secondary text #A9B0C0; highlight amber #FFB54A. Wire colors: power #FF5C5C, ground #8B93A7, data #5AB0FF, second data #7BE08A. Font-family "Helvetica, Arial, sans-serif"; nothing smaller than 16 px; titles 28 px bold.
+Rules: plain SVG only: no scripts, no external files, no embedded bitmaps, no foreignObject. Wires are orthogonal paths with rounded corners that end EXACTLY on the pin they belong to; every wire joins two pins of the same signal; wires never run through text or through other parts; crossings as few as possible. No text overlaps anything or leaves its box: estimate text width as 0.58 x font size x characters and leave room. Use exactly the labels given, invent no facts, values, part numbers or extra warnings. Add <title> and <desc>. Check that the file is well-formed XML, and re-read your coordinates for overlaps before finishing.
+Draw: title 'What to buy', subtitle 'Everything for sound, motion, clock and battery level'. A tidy kit layout like a parts tray seen from above: twelve equal cards in a grid of 4 columns and 3 rows, each with a detailed, realistic flat drawing of the part in its upper two thirds, an amber number in a circle in the top left corner, the name in bold and one line of secondary text below.
+A small colored tag in the top right corner of each card says what it is for: 'SOUND' (blue), 'SENSORS' (green), 'BATTERY' (amber), 'COMES WITH THE BOARD' (grey).
+1 'microSD sniffer' / 'goes into the TF card slot' SOUND: a red circuit board with a narrow card-shaped tongue at one side and a wide part that carries a metal card socket and a row of 8 holes.
+2 'MAX98357A amplifier' / 'I2S, 3.3 V' SOUND: a small blue board with 7 holes along one edge and a 2-way screw terminal at the other edge.
+3 'Speaker' / '8 ohm, 1 W' SOUND: a small oval speaker with two short wires, red and black.
+4 'Pin header, 2.54 mm' / '8 pins and 7 pins' SOUND: two black strips with gold pins.
+5 'Jumper wires' / '5, socket to socket, 10 cm' SOUND: five colored wires with black sockets at both ends.
+6 'QMI8658 module' / 'motion sensor, address 0x6B' SENSORS: a small board with a tiny square chip and a small 4-contact socket at its left and at its right edge.
+7 'PCF85063A module' / 'clock, address 0x51' SENSORS: a board with a round coin cell holder and a small 4-contact socket at its left and right edge.
+8 'CR2032 coin cell' / 'keeps the clock running' SENSORS: a silver coin cell with '+'.
+9 'Qwiic cable to sockets' / '4 single sockets at one end' SENSORS: a small white 4-way plug, four wires (black, red, blue, yellow), four single black sockets.
+10 'Qwiic cable' / 'plug to plug, 5 to 10 cm' SENSORS: the same small plug at both ends.
+11 'HY2.0 cables' / '4-pin and 3-pin, 10 cm' COMES WITH THE BOARD: a white plug with 4 wires ending in single metal pins, and one with 3 wires.
+12 'Li battery, 3.7 V' / 'PH2.0 plug, under 2000 mAh' BATTERY: a flat silver pouch cell with a red and a black wire and a white 2-way plug.
+A strip at the bottom, one line: 'Tools: soldering iron for 1, 2 and the battery wire. Multimeter to check + and -.'

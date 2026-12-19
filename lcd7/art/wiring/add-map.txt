@@ -9,8 +9,8 @@ right edge, top to bottom: 'Sensor AD' header 3 pins (x 1226-1279, y 138-210; to
 bottom edge, left to right: RESET button (x 555-634, y 846-902); BOOT button (x 689-768); slide switch UART1 / UART2 (x 801-912, y 840-885, UART1 on the left); 'RS-485 120R / NC' jumper (x 1024-1118, y 760-900, 120R on the left); 'CAN 120R / NC' jumper (x 1165-1258, y 760-900, 120R on the left).
 Four round mounting holes: (406,76) (1108,76) (406,669) (1108,669), radius 36.
 Also on the board: a small round test point printed 'TP1' at (905,560).
-Draw: title 'Adding what the board lacks', subtitle 'Four parts, and where each one connects'. The simplified back of the board in the middle, showing only and naming: the TF card slot, the UART2 header, the Sensor AD header, the I2C header, the battery socket, TP1, the two USB-C sockets, the UART1 / UART2 switch and the ESP32-S3 module. Four cards around it, each with a simple drawing of the part, an amber number, and one colored line to its place on the board:
-left side: 1 'Sound' / 'I2S amplifier and speaker': one line to the TF card slot labelled 'signals' and one to the UART2 header labelled 'power'.
-right side, top: 4 'Battery level' / 'one wire': a line from TP1 to the pin AD of the Sensor AD header (drawn on the board; the card points at it).
-right side, middle: 2 'Motion' / 'QMI8658 sensor' and right side, lower: 3 'Clock' / 'PCF85063A with coin cell': both joined to one line to the I2C header.
+Draw: title 'Adding what the board lacks', subtitle 'Four parts, and where each one connects'. The simplified back of the board in the middle, showing only and naming: the TF card slot, the Sensor AD header, the I2C header, the battery socket, TP1, the two USB-C sockets, the UART1 / UART2 switch and the ESP32-S3 module. Cards around it, each with a simple drawing of the part and an amber number:
+left side: 1 'Sound' / 'amplifier and speaker': a blue line to the TF card slot labelled '5 wires'. The line ends on the upper edge of the slot.
+right side, middle: 2 'Clock' / 'PCF85063A with coin cell': a green line from the board's I2C header to it, labelled '4 wires'. Right side, lower: 3 'Motion' / 'QMI8658 sensor': a second green line from the clock module on to the motion module (a chain: header, clock, motion), labelled '4 wires'.
+right side, top: 4 'Battery level' / '1 wire from TP1 to AD': on the board an amber line from TP1 to the top pin (AD) of the Sensor AD header; a short dashed amber leader joins that pin to the card.
 A strip at the bottom: 'Not needed: a microphone. Phosphor has no code for one.'

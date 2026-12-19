@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 980" width="1280" height="980" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#F2EFE6">
+  <title>Every wire on one sheet</title>
+  <desc>Board on the left, added parts on the right. The TF card slot connects to the MAX98357A amplifier through the microSD sniffer. The amplifier connects to the 8 ohm speaker. The I2C header connects to the clock and motion blocks. The Sensor AD header connects to TP1, and the battery socket connects to the Li battery.</desc>
+  <defs>
+    <style>
+      .board {fill:#123C33;stroke:#2E7D6B;stroke-width:1.5}
+      .panel {fill:#1B1F2B;stroke:#3A4256;stroke-width:1.5}
+      .heading {font-size:20px;font-weight:bold}
+      .note {font-size:16px;fill:#A9B0C0}
+      .pin {font-weight:bold;fill:#E8E4DA}
+      .wire {fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+      .red {color:#FF5C5C}
+      .ground {color:#8B93A7}
+      .blue {color:#5AB0FF}
+      .green {color:#7BE08A}
+      .yellow {color:#F2C94C}
+      .amber {color:#FFB54A}
+    </style>
+    <g id="terminal">
+      <circle r="9" fill="#E8E4DA"/>
+      <circle r="6" fill="currentColor" stroke="#12141C" stroke-width="2"/>
+    </g>
+    <g id="link">
+      <path class="wire" d="M414 0H674"/>
+      <use xlink:href="#terminal" x="414"/>
+      <use xlink:href="#terminal" x="674"/>
+    </g>
+    <g id="bus">
+      <use xlink:href="#link"/>
+      <path class="wire" d="M930 0H992"/>
+      <use xlink:href="#terminal" x="930"/>
+      <use xlink:href="#terminal" x="992"/>
+    </g>
+    <g id="audio">
+      <path class="wire" d="M930 0H1030"/>
+      <use xlink:href="#terminal" x="930"/>
+      <use xlink:href="#terminal" x="1030"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="980" rx="18" fill="#12141C"/>
+  <text x="40" y="48" font-size="28" font-weight="bold">Every wire on one sheet</text>
+  <text x="40" y="80" fill="#A9B0C0">Board on the left, added parts on the right</text>
+
+  <!-- TF card slot and amplifier -->
+  <rect class="board" x="40" y="116" width="374" height="266" rx="14"/>
+  <rect class="panel" x="674" y="116" width="256" height="266" rx="14"/>
+  <path d="M41 178H413" stroke="#2E7D6B"/>
+  <path d="M675 178H929" stroke="#3A4256"/>
+  <g class="heading">
+    <text x="62" y="143">TF card slot</text>
+    <text x="696" y="154">MAX98357A amplifier</text>
+  </g>
+  <g class="note">
+    <text x="62" y="166">through the microSD sniffer</text>
+    <text x="62" y="210">GPIO 11, contact 3</text>
+    <text x="62" y="248">GPIO 12, contact 5</text>
+    <text x="62" y="286">GPIO 13, contact 7</text>
+    <text x="62" y="324">3.3 V, contact 4</text>
+    <text x="62" y="362">contact 6</text>
+  </g>
+  <g class="pin" text-anchor="end">
+    <text x="390" y="210">CMD</text>
+    <text x="390" y="248">CLK</text>
+    <text x="390" y="286">DAT0</text>
+    <text x="390" y="324">VCC</text>
+    <text x="390" y="362">GND</text>
+  </g>
+  <g class="pin">
+    <text x="698" y="210">LRC</text>
+    <text x="698" y="248">BCLK</text>
+    <text x="698" y="286">DIN</text>
+    <text x="698" y="324">Vin</text>
+    <text x="698" y="362">GND</text>
+  </g>
+  <use xlink:href="#link" class="green" y="204"/>
+  <use xlink:href="#link" class="blue" y="242"/>
+  <use xlink:href="#link" class="yellow" y="280"/>
+  <use xlink:href="#link" class="red" y="318"/>
+  <use xlink:href="#link" class="ground" y="356"/>
+
+  <!-- Speaker -->
+  <rect class="panel" x="1030" y="161" width="210" height="176" rx="14"/>
+  <g transform="translate(1144 234)">
+    <circle r="52" fill="#12141C" stroke="#E8E4DA" stroke-width="2"/>
+    <circle r="44" fill="#242A39" stroke="#3A4256" stroke-width="5"/>
+    <circle r="34" fill="#1B1F2B" stroke="#8B93A7" stroke-width="1.5"/>
+    <circle r="16" fill="#12141C" stroke="#E8E4DA" stroke-width="2"/>
+    <path d="M-9 -4Q-6 -11 2 -10" fill="none" stroke="#8B93A7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1144" y="316" text-anchor="middle" font-weight="bold">8 ohm</text>
+  <g class="pin" text-anchor="middle" font-size="22">
+    <text x="902" y="227">+</text>
+    <text x="902" y="289">-</text>
+    <text x="1058" y="227">+</text>
+    <text x="1058" y="289">-</text>
+  </g>
+  <use xlink:href="#audio" class="red" y="220"/>
+  <use xlink:href="#audio" class="ground" y="282"/>
+
+  <!-- I2C -->
+  <rect class="board" x="40" y="400" width="374" height="230" rx="14"/>
+  <rect class="panel" x="674" y="400" width="256" height="230" rx="14"/>
+  <rect class="panel" x="992" y="400" width="248" height="230" rx="14"/>
+  <path d="M41 462H413" stroke="#2E7D6B"/>
+  <path d="M675 462H929M993 462H1239" stroke="#3A4256"/>
+  <g class="heading">
+    <text x="62" y="427">I2C header</text>
+    <text x="696" y="427">PCF85063A clock</text>
+    <text x="1014" y="427">QMI8658 motion</text>
+  </g>
+  <g class="note">
+    <text x="62" y="450" fill="#FFB54A">jumper on 3V3</text>
+    <text x="696" y="450">0x51</text>
+    <text x="1014" y="450">0x6B</text>
+    <text x="62" y="494">GPIO 9</text>
+    <text x="62" y="532">GPIO 8</text>
+    <text x="62" y="608">3.3 V</text>
+  </g>
+  <g class="pin" text-anchor="end">
+    <text x="390" y="494">SCL</text>
+    <text x="390" y="532">SDA</text>
+    <text x="390" y="570">GND</text>
+    <text x="390" y="608">VCC</text>
+  </g>
+  <g class="pin" text-anchor="middle">
+    <text x="802" y="494">SCL</text>
+    <text x="802" y="532">SDA</text>
+    <text x="802" y="570">GND</text>
+    <text x="802" y="608">VCC</text>
+  </g>
+  <g class="pin">
+    <text x="1016" y="494">SCL</text>
+    <text x="1016" y="532">SDA</text>
+    <text x="1016" y="570">GND</text>
+    <text x="1016" y="608">VDD</text>
+  </g>
+  <use xlink:href="#bus" class="yellow" y="488"/>
+  <use xlink:href="#bus" class="blue" y="526"/>
+  <use xlink:href="#bus" class="ground" y="564"/>
+  <use xlink:href="#bus" class="red" y="602"/>
+
+  <!-- Sensor -->
+  <rect class="board" x="40" y="648" width="374" height="132" rx="14"/>
+  <rect class="panel" x="674" y="648" width="566" height="132" rx="14"/>
+  <path d="M41 710H413" stroke="#2E7D6B"/>
+  <path d="M675 710H1239" stroke="#3A4256"/>
+  <g class="heading">
+    <text x="62" y="686">Sensor AD header</text>
+    <text x="696" y="686" fill="#FFB54A">TP1</text>
+  </g>
+  <text class="note" x="62" y="756">GPIO 6</text>
+  <text class="pin" x="390" y="756" text-anchor="end">AD</text>
+  <text class="note" x="698" y="756">test point on the board, a third of the battery voltage</text>
+  <use xlink:href="#link" class="amber" y="750"/>
+
+  <!-- Battery -->
+  <rect class="panel" x="40" y="798" width="374" height="154" rx="14"/>
+  <rect class="panel" x="674" y="798" width="566" height="154" rx="14"/>
+  <path d="M41 854H413M675 854H1239" stroke="#3A4256"/>
+  <g class="heading">
+    <text x="62" y="833">Battery socket</text>
+    <text x="696" y="833">Li battery, 3.7 V</text>
+  </g>
+  <g class="pin" font-size="22" text-anchor="middle">
+    <text x="386" y="887">+</text>
+    <text x="386" y="927">-</text>
+    <text x="702" y="887">+</text>
+    <text x="702" y="927">-</text>
+  </g>
+  <use xlink:href="#link" class="red" y="880"/>
+  <use xlink:href="#link" class="ground" y="920"/>
+</svg>

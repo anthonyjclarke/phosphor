@@ -100,9 +100,10 @@ The small trimmer marked VCOM sets a display voltage. Leave it alone.
 
 ![I2C, Sensor AD, UART2, RS-485 and CAN, each wired to a device](../media/lcd7/wiring.svg)
 
-Phosphor uses none of these yet, so nothing you connect will show on its pages: they are for your own code, and for the
-parts in the next section. Unplug the
-power, battery included, before wiring. The colors are the drawing's; a ready-made cable may have others.
+Phosphor uses none of these, so nothing you connect will show on its pages: they are for your own code, and for the parts
+in the next section. Unplug the
+power, battery included, before wiring. The colors are the drawing's; the HY2.0 cables that come
+with the board (two 4-pin, one 3-pin, two 2-pin) may have others.
 
 | Header    | Pins, top to bottom   | GPIO                                  |
 |:----------|:----------------------|:--------------------------------------|
@@ -132,7 +133,7 @@ Phosphor was written for a board with more on it. This is what is missing here, 
 
 | On the 3.49 board        | Here, without it                       | Part to add              |
 |:-------------------------|:---------------------------------------|:-------------------------|
-| Sound chip and speaker   | No radio, beeps or alarm sound         | I2S amplifier, speaker   |
+| Sound chip and speaker   | No radio, beeps or alarm sound         | Amplifier and speaker    |
 | Motion sensor            | KNOCK, SHAKE and TILT on the glass     | QMI8658 module           |
 | Clock chip               | Wrong time until the network is up     | PCF85063A, coin cell     |
 | Battery measurement      | Always shown as full                   | One soldered wire        |
@@ -142,71 +143,152 @@ Phosphor was written for a board with more on it. This is what is missing here, 
 | Microphones              | Nothing: Phosphor has no code for them | Nothing                  |
 
 > [!IMPORTANT]
-> **The parts do nothing yet.** Phosphor's build for this board answers for the missing chips in software
-> (`lcd7/src/Services.cpp` and `Chips.cpp`) and has to be taught to use real ones. The wiring below was worked out from
-> the schematic and the makers' documents and has not been built.
+> **No part has been tried yet.** Phosphor has the code for all four, tested on the board without the parts, and the wiring
+> was worked out from the schematic and the makers' documents.
 
-The amplifier, the sensor and the clock can be fitted on their own, in any order. Unplug USB and the battery first.
+Phosphor looks for the motion sensor, the clock and the battery wire each time it starts, so there is nothing to set. What
+it does not find it makes up, as before. The log says what it found:
+
+| Log line                        | Without the part            |
+|:--------------------------------|:----------------------------|
+| `lcd7: motion sensor on`        | `... not fitted`            |
+| `lcd7: clock chip on`           | `... not fitted`            |
+| `lcd7: battery 3.92 V`          | `... not measured`          |
+
+Read it with `pio device monitor -e phosphor-lcd7`. The amplifier cannot be detected, so it has no line.
+
+Each part can be fitted on its own, in any order.
 
 ### What to buy
 
-| Part                     | Example                                                                | Check when buying another    |
-|:-------------------------|:-----------------------------------------------------------------------|:-----------------------------|
-| Amplifier                | [Adafruit MAX98357A, 3006](https://www.adafruit.com/product/3006)      | MAX98357A, with 3.3 V input  |
-| Speaker                  | Any small one                                                          | 8 Ω, 1 W or more             |
-| Way into the card slot   | [SparkFun microSD Sniffer](https://www.sparkfun.com/products/9419)     | Brings out CLK, CMD and DAT0 |
-| Motion sensor            | [CIC QMI8658 breakout][qmi]                                            | QMI8658 at address 0x6B      |
-| Clock                    | [Soldered PCF85063A][rtc]                                              | PCF85063A, battery holder    |
-| Cables                   | 2.0 mm 4-pin plug to loose wires, for I2C and UART2                    | Pin order: see above         |
+![The twelve parts, numbered as in the table](../media/lcd7/add-parts.svg)
 
+| No. | Part                   | Example                              | Price     | Check when buying another      |
+|:----|:-----------------------|:-------------------------------------|:----------|:-------------------------------|
+| 1   | microSD sniffer        | [SparkFun TOL-09419][sniffer]        | US$13.50  | Brings out all card contacts   |
+| 2   | I2S amplifier          | [Adafruit 3006][amp]                 | US$5.95   | MAX98357A, works at 3.3 V      |
+| 3   | Speaker                | [Adafruit 3923][speaker]             | US$1.95   | 8 Ω, 1 W or more               |
+| 4   | Pin header, 2.54 mm    | Any; comes with the amplifier        | –         | 8 pins for the sniffer         |
+| 5   | 5 jumper wires         | Any                                  | –         | Socket to socket, 10 cm        |
+| 6   | Motion sensor          | [AnalogLamb CIC QMI8658][qmi]        | US$4.99   | QMI8658, address 0x6B, Qwiic   |
+| 7   | Clock                  | [Soldered 333051][rtc]               | £4        | PCF85063A, cell holder, Qwiic  |
+| 8   | CR2032 coin cell       | Any                                  | –         | For the clock; not included    |
+| 9   | Qwiic cable to sockets | [Adafruit 4397][qsockets]            | US$0.95   | 4 single sockets at one end    |
+| 10  | Qwiic cable            | [Adafruit 4399][qwiic]               | US$0.95   | Also sold as STEMMA QT         |
+| 11  | HY2.0 cables           | Come with the board                  | –         | One 4-pin, one 3-pin           |
+| 12  | Battery                | Any; see [Battery](#battery)         | –         | One 3.7 V cell, PH2.0 plug     |
+
+[sniffer]: https://www.sparkfun.com/products/9419
+[amp]: https://www.adafruit.com/product/3006
+[speaker]: https://www.adafruit.com/product/3923
 [qmi]: https://www.analoglamb.com/products/cic-qmi8658-breakout-six-axis-imu-sensor-breakout
 [rtc]: https://thepihut.com/products/real-time-clock-rtc-pcf85063a-breakout
+[qsockets]: https://www.adafruit.com/product/4397
+[qwiic]: https://www.adafruit.com/product/4399
 
-Modules often come with loose pins, so expect a little soldering. Take the same two chips as the 3.49 board, the QMI8658
-and the PCF85063A: the firmware already has the code for them. The common MPU6050 and DS3231 would each need a driver.
+Prices are from December 2026. For **sound** you need 1 to 5, for the **clock** 7 to 9 and 11, for **motion** 6, 9 and 11,
+and 10 if you fit both. The **battery level** needs 11 and 12. Two warnings:
+
+- Take these two chips, the QMI8658 and the PCF85063A: the firmware has the code for them. The common MPU6050 and DS3231
+  would each need a driver.
+- A normal microSD *breakout* is a socket that takes a card. Here you need the reverse, a board with a card-shaped end. If
+  the sniffer is sold out, this [microSD breakout from Elecrow](https://www.elecrow.com/microsd-breakout-board.html) has one
+  too. I have not checked its pins, so go by the names printed on it.
+
+Tools: a soldering iron for the pins of the sniffer and the amplifier and for the battery wire, and a multimeter. The clock
+and the motion sensor need neither.
+
+### Every wire
+
+![All wires, board on the left, added parts on the right](../media/lcd7/add-wires.svg)
+
+| From the board             | GPIO  | Contact or pin   | To               |
+|:---------------------------|:------|:-----------------|:-----------------|
+| TF card slot, CMD          | 11    | Contact 3        | Amplifier LRC    |
+| TF card slot, CLK          | 12    | Contact 5        | Amplifier BCLK   |
+| TF card slot, DAT0         | 13    | Contact 7        | Amplifier DIN    |
+| TF card slot, VCC (3.3 V)  | –     | Contact 4        | Amplifier Vin    |
+| TF card slot, GND          | –     | Contact 6        | Amplifier GND    |
+| I2C header, SCL            | 9     | Pin 1, top       | Clock, sensor    |
+| I2C header, SDA            | 8     | Pin 2            | Clock, sensor    |
+| I2C header, GND            | –     | Pin 3            | Clock, sensor    |
+| I2C header, VCC (3.3 V)    | –     | Pin 4            | Clock, sensor    |
+| Sensor AD header, AD       | 6     | Pin 1, top       | TP1 on the board |
+
+> [!WARNING]
+> Unplug USB **and** the battery before you connect anything. Go by the names printed on the parts and not by the color of
+> a wire. Before you switch on, check with the multimeter that 3.3 V and GND are not joined.
 
 ### Sound
 
-![TF card contacts and UART2 power to a MAX98357A amplifier and a speaker](../media/lcd7/add-sound.svg)
+![Five wires from the microSD sniffer in the TF card slot to the amplifier, and the speaker](../media/lcd7/add-sound.svg)
 
-An I2S amplifier needs three signals, and the display leaves no pin free. The TF card slot has exactly three, and
-Phosphor does not use a card. A sniffer goes into the slot like a card and brings its contacts out to pins.
+An I2S amplifier needs three signals, and the display leaves no pin free. The TF card slot has exactly three, and power as
+well, and Phosphor does not use a card. The sniffer goes into the slot like a card and brings its contacts out.
 
-| Amplifier | Connect to                    | GPIO  |
-|:----------|:------------------------------|:------|
-| BCLK      | Card contact 5, CLK           | 12    |
-| LRC       | Card contact 3, CMD           | 11    |
-| DIN       | Card contact 7, DAT0          | 13    |
-| GND       | Card contact 6 and UART2 GND  | –     |
-| Vin       | UART2 3V3                     | –     |
-| GAIN, SD  | Leave open                    | –     |
+1. Solder the 8-pin header to the sniffer and the 7-pin header to the amplifier.
+2. Join them with the five jumper wires as in the drawing. Leave **GAIN** and **SD** open.
+3. Screw the speaker's two wires into **+** and **−** of the amplifier. If it has a small plug, cut that off.
+4. Push the sniffer into the TF card slot, the way round a card goes in. Leave its own socket empty.
+5. Plug in USB, open the radio page, tap a station and set the volume to 30.
 
-- Go by the contact numbers if the adapter is labelled differently. Leave the slot of the sniffer empty.
-- The speaker goes between **+** and **−** of the amplifier. Neither wire may touch ground.
-- At 3.3 V an 8 Ω speaker gets about 0.6 W, enough for a desk. That supply also feeds the processor, so do not use a 4 Ω
-  speaker, which draws twice as much.
-- For more volume the amplifier can run on 5 V (1.4 W): take Vin from VCC on the I2C header with its jumper on **5V**. Only
-  do this with **nothing else** on that header, as the jumper raises its signals to 5 V too.
-- Keep the three signal wires short, 10 cm or so.
+- **Neither speaker wire may touch ground.** Both carry the sound.
+- **Use an 8 Ω speaker.** At 3.3 V it gets about 0.6 W, enough for a desk. A 4 Ω one draws twice as much from the supply that
+  also feeds the processor.
+- **Keep the wires short,** 10 cm or so.
+- **Louder:** the amplifier gives 1.4 W at 5 V. Take Vin from VCC on the I2C header instead of the sniffer, with that header's
+  jumper on **5V**. Only do this with **nothing else** on the header, as the jumper raises its signals to 5 V too.
 
 The other pins that reach a header are worse: GPIO 43 and 44 carry the log and flashing, 15 and 16 end in the RS-485 chip,
 and 19 and 20 are only two.
 
 ### Motion and clock
 
-![Clock and motion modules side by side on the I2C header, the battery wire, and how the sensor sits](../media/lcd7/add-sensors.svg)
+![The I2C header, the clock and the motion sensor in one chain of cables, and how the sensor sits](../media/lcd7/add-sensors.svg)
 
-Both modules share the four wires of the I2C header. Leave its jumper on **3V3**: the motion sensor takes 3.6 V at most.
-Their addresses, 0x51 and 0x6B, are free. Leave the modules' other pins open, and put a coin cell in the clock.
+Both modules have two Qwiic sockets, so they form a chain and nothing has to be soldered.
 
-The motion sensor must be fixed to the board or its case, with its X, Y and Z arrows as in the drawing: the chip faces the
-glass and Y points down. On loose wires it feels neither a knock nor the tilt.
+1. Leave the I2C jumper on **3V3**: the motion sensor takes 3.6 V at most.
+2. Put the coin cell into the clock, the way round its holder is marked.
+3. Plug the board's 4-pin HY2.0 cable into the I2C header.
+4. Push its four pins into the sockets of the Qwiic cable, by the header's names: SCL yellow, SDA blue, GND black, VCC red.
+   Trace each wire from its pin, as the board's cable may have other colors.
+5. Plug the Qwiic end into the clock, and the second Qwiic cable from the clock to the motion sensor. For one module alone,
+   plug the first cable straight into it.
+6. Fix the motion sensor to the board or its case. On loose wires it feels neither a knock nor the tilt.
+
+The sensor's axes must lie as in the drawing, seen from the front: **X** to the left, **Y** down, **Z** out of the glass. Its
+board or data sheet shows them. If tilting moves the picture the wrong way, it sits turned. KNOCK, SHAKE and TILT on the
+glass keep working, on top of what it feels.
+
+The clock is set from the network, so let the board go online once after fitting it.
 
 ### Battery level
 
+![TP1 on the back of the board wired to the AD pin, with the steps](../media/lcd7/add-battery.svg)
+
 Only useful with a battery. The test point **TP1**, in the middle of the right half of the board, carries a third of the
-battery's voltage, 1.4 V when full. Solder a thin wire from it to the **AD** pin of the Sensor AD header (GPIO 6). It is
-the same ratio as on the 3.49 board.
+battery's voltage, 1.4 V when full. That is the same ratio as on the 3.49 board.
+
+1. Plug the 3-pin HY2.0 cable into the Sensor AD header and find the wire of its top pin, **AD**, with the multimeter.
+2. Solder the other end of that wire to TP1. Use little heat; it is a bare dot and nothing holds the wire but the solder.
+3. Insulate the ends of the other two wires, one of which carries 3.3 V.
+4. Connect the battery, **+** and **−** checked, and then start the board: it looks for the wire only then.
+
+There is no signal for charging: Phosphor guesses it from the voltage, as on the 3.49 board, and may take some minutes.
+With a real reading its battery saver also works, and dims the picture below 20 %.
+
+### If it does not work
+
+| What you see                   | Check                                        |
+|:-------------------------------|:---------------------------------------------|
+| No sound, station playing      | Volume; CLK and CMD swapped; sniffer seated  |
+| Crackling                      | Short wires; GND; a 128 kbit/s station       |
+| Board restarts when loud       | 8 Ω speaker; a stronger USB supply           |
+| `clock chip not fitted`        | SCL and SDA swapped; VCC and GND             |
+| `motion sensor not fitted`     | The same; its address jumper on 0x6B         |
+| No touch since you wired I2C   | Unplug the modules: SCL or SDA is shorted    |
+| `battery not measured`         | Battery connected first; AD wire, not GND    |
 
 ---
 
@@ -263,7 +345,9 @@ unplug it.
 - [Schematic V1.2 (PDF)](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-7/ESP32-S3-Touch-LCD-7-Sch.pdf), with the
   layout of the back on page 2
 - Add-on parts: [MAX98357A pins](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts),
-  [PCF85063A module](https://docs.soldered.com/pcf85063a/overview/), and the QMI8658 module's shop page above
+  [sniffer schematic](https://cdn.sparkfun.com/datasheets/Tools/SparkFun_MicroSD_Sniffer_v10.pdf),
+  [PCF85063A module](https://docs.soldered.com/pcf85063a/overview/),
+  [QMI8658 module schematic](https://xpulabs.github.io/files/schematic/schematic__cic_sen0002_qmi8658_breakout_v10.pdf)
 
 The wiki's table says 8 MB of flash; the rest of their pages say 16 MB, and so does the board this was written with. The
 drawings were made with an AI model from those pins (the prompts are in [art/wiring/](art/wiring)) and checked against
